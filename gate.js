@@ -11,7 +11,7 @@
    ===================================================================== */
 (function(){
   "use strict";
-  const PASSWORT = "Ra_110";          // <— HIER das Klassen-Passwort ändern
+  const PASSWORT = "Ra110";          // <— HIER das Klassen-Passwort ändern
   const KEY = "mcg_unlocked";
 
   // Schon in dieser Sitzung freigeschaltet? Dann nichts tun.
@@ -36,6 +36,7 @@
       '<div class="box">' +
         '<h2>🔒 Geschützter Bereich</h2>' +
         '<p>Bitte das Klassen-Passwort eingeben.</p>' +
+        '<input type="text" name="username" autocomplete="username" value="Klasse" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
         '<input id="mcg-pw" type="password" autocomplete="off" placeholder="Passwort">' +
         '<div class="err" id="mcg-err"></div>' +
         '<button id="mcg-go">Öffnen</button>' +
@@ -47,6 +48,7 @@
       if (inp.value === PASSWORT){
         try { sessionStorage.setItem(KEY, "1"); } catch(e){}
         g.remove();
+        try { document.dispatchEvent(new Event("mcg-freigeschaltet")); } catch(e){}
       } else {
         err.textContent = "Falsches Passwort. Bitte nochmal versuchen.";
         inp.value = ""; inp.focus();

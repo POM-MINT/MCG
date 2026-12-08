@@ -51,7 +51,7 @@
       </select>
     </label>
     <label>Suche:
-      <input type="search" id="suche" placeholder="Titel oder Thema …">
+      <input type="search" id="suche" name="blattsuche" autocomplete="off" placeholder="Titel oder Thema …">
     </label>
   </div>
 
@@ -75,8 +75,8 @@
       datei: "Ch7_1/Arbeitsblatt_verbrennung_zerteilungsgrad.html",
       klasse: 7,
       fach: "Chemie",
-      datum: "2026-06-08",
-      beschreibung: "Verbrennung & Zerteilungsgrad: interaktive Teilchen-Simulationen, Temperatur, Reaktionswärme, Chemiker-Mikroskop und Quiz."
+      datum: "2026-06-18",
+      beschreibung: "Verbrennung & Zerteilungsgrad in klar gegliederten Reitern: Alltag, Versuche, Teilchen-Simulation, Chemiker-Mikroskop (C + O₂ → CO₂), das allgemeine Oberflächen-Prinzip (auch Verdunsten/Physik mit Tropfen-Animation) sowie Üben & Quiz."
     },
     {
       titel: "KI & kluge Entscheidungen: Der Entscheidungsbaum",
@@ -85,6 +85,14 @@
       fach: "Informatik",
       datum: "2026-06-08",
       beschreibung: "Was ist ein Entscheidungsbaum? Wurzel, Knoten, Ast & Blatt – mit interaktivem Tier-Ratespiel, KI-Bezug (Akinator) und Scratch-Transfer."
+    },
+    {
+      titel: "Auf- und Entladen von Kondensatoren – Übung und Abiturtraining",
+      datei: "Ph_Q2/Arbeitsblatt_kondensator_entladung.html",
+      klasse: "Q2",
+      fach: "Physik",
+      datum: "2026-12-08",
+      beschreibung: "Doppelstunde zur Klausurvorbereitung: Entladung in einer Simulation untersuchen, echte Messwerte eines Rücklicht-Kondensators auswerten (Halbwertszeit, τ = R·C, Ladung aus der Fläche), Laden/Entladen zuordnen, Defibrillator-Aufgabe im Abiturformat und Selbsttest."
     },
     // { titel:"…", datei:"Ordner/datei.html", klasse:7, fach:"Chemie", datum:"2026-06-15", beschreibung:"…" },
   ];
@@ -113,7 +121,8 @@
     items.forEach(b => { (gruppen[b.klasse] = gruppen[b.klasse] || []).push(b); });
 
     // Klassen aufsteigend
-    const klassen = Object.keys(gruppen).map(Number).sort((a,b)=>a-b);
+    const rang = k => isNaN(k) ? ({EF:11, Q1:12, Q2:13}[k] || 99) : Number(k);
+    const klassen = Object.keys(gruppen).sort((a,b)=>rang(a)-rang(b));
 
     elListe.innerHTML = '';
     if(klassen.length === 0){
@@ -131,7 +140,7 @@
 
       const g = document.createElement('section');
       g.className = 'gruppe';
-      g.innerHTML = '<h2><span class="kpill">Klasse ' + k + '</span></h2>';
+      g.innerHTML = '<h2><span class="kpill">' + (isNaN(k) ? k : 'Klasse ' + k) + '</span></h2>';
 
       arr.forEach(b => {
         const a = document.createElement('a');
@@ -151,10 +160,18 @@
     });
   }
 
+  // Schlüsselbund/Autofill kann Benutzernamen (E-Mail) ins Suchfeld setzen: entfernen
+  function sucheBereinigen(){
+    if ((elSuche.value || '').includes('@')) { elSuche.value = ''; render(); }
+  }
+  window.addEventListener('pageshow', sucheBereinigen);
+  document.addEventListener('mcg-freigeschaltet', () => setTimeout(sucheBereinigen, 50));
+  elSuche.addEventListener('change', sucheBereinigen);
+
   elSort.addEventListener('change', render);
   elSuche.addEventListener('input', render);
   render();
 </script>
-<script src="gate.js?v=2"></script>
+<script src="gate.js?v=3"></script>
 </body>
 </html>
