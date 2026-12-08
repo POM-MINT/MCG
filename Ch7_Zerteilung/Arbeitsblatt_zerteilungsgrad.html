@@ -13,7 +13,7 @@ Richtzeiten: Tab 1 ca. 10, Tab 2 ca. 30, Tab 3 ca. 15, Tab 4 ca. 10, Tab 5 ca. 1
 OFFEN (ToDo): gesamtcheck.py und Browser-Test; KLP-Bezug im JSON-LD aus v3 übernommen, nicht geprüft;
 kein Merksatz aus der Datenbank (Merk-/Grundprinzip-Kästen stammen aus v3); Simulationen Tropfen/Kohle
 unverändert aus v3 (Modellzeiten 3,8 s / 11,8 s); Versuche A/B noch nicht im Unterricht erprobt;
-Bonus Bunsenbrenner (Tab 5, freiwillig): Gasart der Schule (Erdgas oder Propan-Butan), Flammenbeschreibung und KLP-Einordnung nicht geprüft; Sicherheitshinweis ist ein Mindestvorschlag.
+Bonus Bunsenbrenner (Tab 5, freiwillig): Gas ist laut Lehrkraft Erdgas (Methan); Flammenbeschreibung und KLP-Einordnung nicht geprüft; Sicherheitshinweis ist ein Mindestvorschlag.
 Freigabe nur nach Durchsicht durch die Lehrkraft.
 -->
 <head>
@@ -1701,9 +1701,9 @@ document.getElementById('teilung').addEventListener('change',zeigeTeilung);zeige
 
   <details class="mehr"><summary>Bonus: Der Bunsenbrenner – Gas ist schon fein zerteilt. Was dann? (freiwillig)</summary>
     <div class="inhalt">
-      <p>Ein Brenngas besteht schon aus einzelnen Teilchen. Feiner zerteilen geht nicht mehr. Trotzdem brennt dasselbe Gas am Bunsenbrenner ganz unterschiedlich, je nachdem, ob die Luftzufuhr am Rohr <b>zu</b> oder <b>offen</b> ist.</p>
+      <p>Erdgas (Methan) besteht schon aus einzelnen Teilchen. Feiner zerteilen geht nicht mehr. Trotzdem brennt dasselbe Gas am Bunsenbrenner ganz unterschiedlich, je nachdem, ob die Luftzufuhr am Rohr <b>zu</b> oder <b>offen</b> ist.</p>
       <div class="sicher"><b>Sicherheit (nur wenn ihr es ausprobiert):</b> Schutzbrille tragen, lange Haare zusammenbinden, Brenner nur mit Anleitung der Lehrkraft anzünden und nie unbeaufsichtigt lassen. Alternativ: Die Lehrkraft zeigt es vor.</div>
-      <label class="antwortfeld">Vorhersage: Was ändert sich an der Flamme, wenn du die Luftzufuhr öffnest? Wo treffen Brenngas-Teilchen und Sauerstoff-Teilchen aufeinander?<textarea rows="2"></textarea></label>
+      <label class="antwortfeld">Vorhersage: Was ändert sich an der Flamme, wenn du die Luftzufuhr öffnest? Wo treffen Methan-Teilchen und Sauerstoff-Teilchen aufeinander?<textarea rows="2"></textarea></label>
       <fieldset style="border:0;padding:0;margin:.6rem 0;"><legend style="font-weight:700;">Stelle die Luftzufuhr ein:</legend>
         <label style="margin-right:1rem;"><input type="radio" name="bb-luft" value="zu" checked> Luftzufuhr zu</label>
         <label><input type="radio" name="bb-luft" value="offen"> Luftzufuhr offen</label>
@@ -1711,11 +1711,11 @@ document.getElementById('teilung').addEventListener('change',zeigeTeilung);zeige
       <figure class="modellbild" style="max-width:26rem;margin:.4rem 0;">
       <svg viewBox="0 0 360 200" role="img" aria-labelledby="bb-t bb-d" style="width:100%;height:auto">
         <title id="bb-t">Bunsenbrennerrohr mit Brenngas und Luft</title>
-        <desc id="bb-d">Senkrechtes Brennerrohr. Braune Punkte sind Brenngas-Teilchen, blaue Punkte sind Sauerstoff-Teilchen. Bei zugedrehter Luftzufuhr sind im Rohr nur Brenngas-Teilchen, Sauerstoff gibt es erst außerhalb an der Flamme. Bei offener Luftzufuhr strömt Luft ins Rohr und mischt sich mit dem Gas, noch bevor es die Flamme erreicht.</desc>
+        <desc id="bb-d">Senkrechtes Brennerrohr. Braune Punkte sind Methan-Teilchen, blaue Punkte sind Sauerstoff-Teilchen. Bei zugedrehter Luftzufuhr sind im Rohr nur Methan-Teilchen, Sauerstoff gibt es erst außerhalb an der Flamme. Bei offener Luftzufuhr strömt Luft ins Rohr und mischt sich mit dem Gas, noch bevor es die Flamme erreicht.</desc>
         <rect x="150" y="76" width="40" height="92" fill="#f4f1ea" stroke="#6b6b6b" stroke-width="2"/>
         <rect x="128" y="168" width="84" height="14" rx="3" fill="#cfcfcf" stroke="#6b6b6b"/>
         <path d="M170 196 L170 184" stroke="#8a5a2b" stroke-width="3"/><polygon points="164,188 176,188 170,198" fill="#8a5a2b" transform="translate(0,-4) rotate(180 170 193)"/>
-        <text x="182" y="196" font-size="10" fill="#555">Brenngas</text>
+        <text x="182" y="196" font-size="10" fill="#555">Erdgas (Methan)</text>
         <g id="bb-zu">
           <path d="M170 76 C138 56 148 24 170 6 C192 24 202 56 170 76 Z" fill="#ffd54a" stroke="#e0a800" stroke-width="1.5"/>
           <g fill="#1e72d6"><circle cx="128" cy="62" r="3.5"/><circle cx="214" cy="56" r="3.5"/><circle cx="120" cy="90" r="3.5"/><circle cx="224" cy="88" r="3.5"/><circle cx="132" cy="34" r="3.5"/><circle cx="212" cy="30" r="3.5"/></g>
@@ -1730,13 +1730,13 @@ document.getElementById('teilung').addEventListener('change',zeigeTeilung);zeige
           <g fill="#1e72d6"><circle cx="176" cy="94" r="3.5"/><circle cx="164" cy="108" r="3.5"/><circle cx="172" cy="130" r="3.5"/><circle cx="160" cy="146" r="3.5"/><circle cx="180" cy="162" r="3.5"/><circle cx="168" cy="120" r="3.5"/></g>
           <text x="30" y="132" font-size="10" fill="#1e72d6">Luft strömt ein</text>
         </g>
-        <g font-size="10" fill="#555"><circle cx="240" cy="30" r="3.5" fill="#8a5a2b"/><text x="248" y="34">Brenngas-Teilchen</text><circle cx="240" cy="50" r="3.5" fill="#1e72d6"/><text x="248" y="54">Sauerstoff-Teilchen</text></g>
+        <g font-size="10" fill="#555"><circle cx="240" cy="30" r="3.5" fill="#8a5a2b"/><text x="248" y="34">Methan-Teilchen</text><circle cx="240" cy="50" r="3.5" fill="#1e72d6"/><text x="248" y="54">Sauerstoff-Teilchen</text></g>
       </svg>
-      <figcaption id="bb-text" role="status"><b>Luftzufuhr zu:</b> Im Rohr sind nur Brenngas-Teilchen. Sauerstoff trifft erst außen an der Flamme auf das Gas. Die Flamme ist gelb und leuchtend und rußt eine Porzellanschale.</figcaption>
+      <figcaption id="bb-text" role="status"><b>Luftzufuhr zu:</b> Im Rohr sind nur Methan-Teilchen. Sauerstoff trifft erst außen an der Flamme auf das Gas. Die Flamme ist gelb und leuchtend und rußt eine Porzellanschale.</figcaption>
       </figure>
       <label class="antwortfeld">Erkläre mit dem Teilchenmodell, warum die beiden Flammen verschieden sind.<textarea rows="3"></textarea></label>
-      <details class="vergleich"><summary>Antwort vergleichen</summary><p>Das Gas ist schon in einzelne Teilchen zerteilt. Entscheidend ist hier, wie gut sich Brenngas und Sauerstoff <b>durchmischen</b>. Bei zugedrehter Luftzufuhr treffen sie sich nur außen an der Flamme, ähnlich wie beim Staub-Haufen, wo nur außen Sauerstoff hinkommt. Bei offener Luftzufuhr sind die Teilchen schon im Rohr gemischt. Dann reagieren viele Teilchen gleichzeitig: Die Flamme ist blau, rauscht und ist heißer. Bei Sauerstoffmangel bilden sich dagegen kleine Rußteilchen, die glühen und die Flamme gelb leuchten lassen.</p></details>
-      <script>(function(){var t={zu:'<b>Luftzufuhr zu:</b> Im Rohr sind nur Brenngas-Teilchen. Sauerstoff trifft erst außen an der Flamme auf das Gas. Die Flamme ist gelb und leuchtend und rußt eine Porzellanschale.',offen:'<b>Luftzufuhr offen:</b> Luft strömt ins Rohr und mischt sich mit dem Gas, bevor es die Flamme erreicht. Die Flamme ist blau, rauscht und ist heißer.'};document.querySelectorAll('input[name=bb-luft]').forEach(function(r){r.addEventListener('change',function(){var v=document.querySelector('input[name=bb-luft]:checked').value;document.getElementById('bb-zu').style.display=v==='zu'?'':'none';document.getElementById('bb-offen').style.display=v==='offen'?'':'none';document.getElementById('bb-text').innerHTML=t[v];});});})();</script>
+      <details class="vergleich"><summary>Antwort vergleichen</summary><p>Das Gas ist schon in einzelne Teilchen zerteilt. Entscheidend ist hier, wie gut sich Methan und Sauerstoff <b>durchmischen</b>. Bei zugedrehter Luftzufuhr treffen sie sich nur außen an der Flamme, ähnlich wie beim Staub-Haufen, wo nur außen Sauerstoff hinkommt. Bei offener Luftzufuhr sind die Teilchen schon im Rohr gemischt. Dann reagieren viele Teilchen gleichzeitig: Die Flamme ist blau, rauscht und ist heißer. Bei Sauerstoffmangel bilden sich dagegen kleine Rußteilchen, die glühen und die Flamme gelb leuchten lassen.</p></details>
+      <script>(function(){var t={zu:'<b>Luftzufuhr zu:</b> Im Rohr sind nur Methan-Teilchen. Sauerstoff trifft erst außen an der Flamme auf das Gas. Die Flamme ist gelb und leuchtend und rußt eine Porzellanschale.',offen:'<b>Luftzufuhr offen:</b> Luft strömt ins Rohr und mischt sich mit dem Gas, bevor es die Flamme erreicht. Die Flamme ist blau, rauscht und ist heißer.'};document.querySelectorAll('input[name=bb-luft]').forEach(function(r){r.addEventListener('change',function(){var v=document.querySelector('input[name=bb-luft]:checked').value;document.getElementById('bb-zu').style.display=v==='zu'?'':'none';document.getElementById('bb-offen').style.display=v==='offen'?'':'none';document.getElementById('bb-text').innerHTML=t[v];});});})();</script>
     </div>
   </details>
 
