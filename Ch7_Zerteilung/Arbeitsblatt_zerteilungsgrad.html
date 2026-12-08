@@ -12,7 +12,7 @@ entfernt; Videos nur noch optional (Internet nötig); zweites Quizitem; Richtzei
 Richtzeiten: Tab 1 ca. 10, Tab 2 ca. 30, Tab 3 ca. 15, Tab 4 ca. 10, Tab 5 ca. 17, Tab 6 ca. 8 Minuten.
 OFFEN (ToDo): gesamtcheck.py und Browser-Test; KLP-Bezug im JSON-LD aus v3 übernommen, nicht geprüft;
 kein Merksatz aus der Datenbank (Merk-/Grundprinzip-Kästen stammen aus v3); Simulationen Tropfen/Kohle
-unverändert aus v3 (Modellzeiten 3,8 s / 11,8 s); Versuche A/B noch nicht im Unterricht erprobt;
+unverändert aus v3 (Modellzeiten 3,8 s / 11,8 s); Versuche A/B laut Lehrkraft erprobt (A dauert lange, daher parallel mit B); Passung zum Lehrplan laut Lehrkraft bestätigt (Wortlaut des Inhaltsfelds steht nicht im Blatt, daher meldet gesamtcheck 2.2);
 Bonus Bunsenbrenner (Tab 5, freiwillig): Gas ist laut Lehrkraft Erdgas (Methan); Flammenbeschreibung und KLP-Einordnung nicht geprüft; Sicherheitshinweis verweist auf den (verpflichtenden) Brennerführerschein der Schüler.
 Freigabe nur nach Durchsicht durch die Lehrkraft.
 -->
@@ -201,6 +201,7 @@ Freigabe nur nach Durchsicht durch die Lehrkraft.
   .exp{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:10px 0;}
   .exp .karte h3{margin-top:0;}
   .mat{font-size:.9rem; background:var(--soft); border-radius:8px; padding:8px 10px; margin:8px 0;}
+  .tipp{font-size:.86rem; color:#7a6c4f; font-style:italic;}
   .zeit{font-size:.85rem; color:var(--muted); margin:-4px 0 10px;}
   .sicher{border:1px solid #e6b800; background:#fff8e1; border-radius:10px; padding:8px 12px; margin:10px 0; font-size:.92rem;}
   .ziel{font-size:.95rem; margin:6px 0 0;}
@@ -312,14 +313,14 @@ Freigabe nur nach Durchsicht durch die Lehrkraft.
 <h2><span class="et">Versuche</span> Gleiche Menge, anders verteilt</h2>
 <p class="zeit">Richtzeit: ca. 30 Minuten (Versuche 12, Tropfen-Modell 18)</p>
 <div class="sicher"><b>Sicherheit:</b> Nichts probieren und nichts trinken. Brausetabletten gehören nicht in den Mund. Verschüttetes Wasser sofort aufwischen.</div>
-<p>Arbeitet zu zweit. Nehmt immer die <b>gleiche Menge</b> und die <b>gleiche Wassermenge</b> und verändert jeweils nur <b>eine</b> Sache. Schreibt zuerst eure Vorhersage auf, dann beobachtet ihr.</p>
+<p>Arbeitet zu zweit und startet Versuch A zuerst. Nehmt immer die <b>gleiche Menge</b> und die <b>gleiche Wassermenge</b> und verändert jeweils nur <b>eine</b> Sache. Schreibt zuerst eure Vorhersage auf, dann beobachtet ihr.</p>
 <div class="exp">
   <div class="karte">
     <h3>💧 Versuch A – Zucker auflösen</h3>
     <div class="mat"><b>Material:</b> 2 Gläser mit gleich viel kaltem Wasser, 2 gleich schwere Zuckerwürfel, davon einer zerdrückt, Uhr.</div>
-    <p><b>So geht's:</b> Würfel in Glas 1, Krümel des zweiten Würfels in Glas 2 (gleiche Masse!). <b>Nicht umrühren.</b> Zeit bis alles gelöst ist stoppen.</p>
+    <p><b>So geht's:</b> Würfel in Glas 1, Krümel des zweiten Würfels in Glas 2 (gleiche Masse!). <b>Nicht umrühren.</b> Zeit stoppen, bis die Krümel gelöst sind. <span class="tipp">Der ganze Würfel braucht deutlich länger: Startet A zuerst, macht B währenddessen und beschreibt am Ende, wie weit der Würfel gelöst ist.</span></p>
     <label class="antwortfeld">Vorhersage: Welcher Zucker löst sich zuerst? Warum?<textarea rows="2"></textarea></label>
-    <label class="antwortfeld">Beobachtung (beide Zeiten)<textarea rows="2"></textarea></label>
+    <label class="antwortfeld">Beobachtung (Zeit der Krümel, Zustand des Würfels)<textarea rows="2"></textarea></label>
     <details class="vergleich"><summary>Antwort vergleichen</summary><p>Fein verteilter Zucker löst sich bei gleichen Bedingungen meist schneller. Er bleibt im Wasser gelöst. Prüfe bei einer Abweichung zuerst Masse, Temperatur und Rühren.</p></details>
   </div>
   <div class="karte">
