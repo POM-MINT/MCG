@@ -1,0 +1,2400 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="version" content="2026 · Version 1.23">
+<title>Schaltkreis-Baukasten · Physik Klasse 10</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Schaltkreis-Baukasten mit Eimerchen-Modell (Physik Klasse 10)",
+  "educationalLevel": "Klasse 10 (Sek I)",
+  "learningResourceType": "Simulation",
+  "dateCreated": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "version": "1.23",
+  "inLanguage": "de",
+  "creator": {"@type": "Organization", "name": "MINT-Lernwerkstatt"}
+}
+</script>
+<style>
+  :root{
+    --bg:#f8f7f3; --card:#ffffff; --ink:#243847; --muted:#506472;
+    --head:#203c4a; --line:#d5dfe3;
+    --accent:#1064ac; --accent-soft:#e5f3ff;
+    --teal:#00766c; --teal-soft:#dcf6ef;
+    --amber:#995900; --amber-soft:#fff0d9;
+    --warn:#b42318; --warn-soft:#fee4e2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+
+  header{background:var(--head);color:#fff;padding:14px max(3%,(100% - 1220px)/2)}
+  .head-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.93rem}
+  header h1{margin:.25rem 0 .15rem;font-size:clamp(1.3rem,2.6vw,1.8rem)}
+  header p{margin:0;color:#d6e5ee;font-size:.96rem}
+
+  main{max-width:1220px;margin:0 auto;padding:14px 14px 36px}
+
+  button,select,input{font:inherit;color:var(--ink)}
+  button{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    background:#fff;border:1px solid #70808c;border-radius:9px;
+    padding:7px 12px;min-height:44px;cursor:pointer;touch-action:manipulation;
+    transition:background .12s,border-color .12s;
+  }
+  button:hover{background:var(--accent-soft);border-color:var(--accent)}
+  button[aria-pressed="true"]{
+    background:var(--accent-soft);border-color:var(--accent);
+    box-shadow:inset 0 0 0 2px var(--accent);font-weight:700;
+  }
+  .btn-print{background:#fff;color:var(--head);border:1px solid #fff;font-weight:650}
+  .btn-model[aria-pressed="true"]{
+    background:var(--amber-soft);border-color:var(--amber);
+    box-shadow:inset 0 0 0 2px var(--amber);color:var(--amber);
+  }
+  .btn-danger{border-color:#c96b63;color:var(--warn)}
+  .btn-danger:hover{background:var(--warn-soft);border-color:var(--warn)}
+  button.inaktiv{opacity:.42;cursor:default}
+  button.inaktiv:hover{background:#fff;border-color:#70808c}
+
+  /* Kopf-Steuerleiste (kompakt, einzeilig & relativ skalierend) */
+  .top-bar{
+    display:flex;flex-wrap:wrap;gap:.4rem;align-items:stretch;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:.45rem .6rem;margin-bottom:.75rem;
+  }
+  .top-bar button{
+    min-height:2.75rem;line-height:1.25;padding:.45rem .7rem;
+    font-size:.93rem;white-space:nowrap;
+  }
+  .top-bar .btn-ico{min-width:2.75rem;padding:.45rem .6rem;font-size:1.05rem}
+  .bar-spacer{flex:1 1 .25rem}
+  .bar-group{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+  select{
+    appearance:none;-webkit-appearance:none;
+    min-height:2.75rem;line-height:1.25;padding:.45rem 1.9rem .45rem .7rem;
+    border:1px solid #70808c;border-radius:9px;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 L6 7.5 L9 4.5' fill='none' stroke='%23243847' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .65rem center;
+    font-size:.93rem;max-width:14rem;cursor:pointer;touch-action:manipulation;
+  }
+
+  /* Hauptlayout: Werkzeugleiste + Rasterplatte */
+  .workspace{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;align-items:start}
+  @media (max-width:920px){
+    .workspace{grid-template-columns:1fr}
+  }
+
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;
+  }
+  .panel h2{margin:0 0 8px;font-size:1.02rem;color:var(--head)}
+
+  .tool-grid{display:grid;grid-template-columns:1fr;gap:6px}
+  @media (max-width:920px){
+    .tool-grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}
+  }
+  .tool-btn{justify-content:flex-start;text-align:left;padding:7px 10px;font-size:.95rem}
+  .tool-ico{width:28px;height:22px;flex:0 0 28px;display:inline-flex;align-items:center;justify-content:center}
+  .marker-box{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .marker-box h3{margin:0 0 6px;font-size:.92rem;color:var(--muted)}
+  .marker-row{display:flex;flex-wrap:wrap;gap:6px}
+  .marker-btn{flex:1 1 38%;min-height:2.4rem;padding:.3rem .5rem;font-size:.88rem}
+  .marker-dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.22)}
+
+  /* Rasterplatte */
+  .board-wrap{
+    background:var(--card);border:1px solid var(--line);border-radius:13px;padding:8px;
+  }
+  .board-hint{
+    font-size:.93rem;color:var(--muted);margin:0 0 4px;
+    display:flex;justify-content:flex-end;align-items:center;
+  }
+  .status-pill{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+    font-size:.9rem;font-weight:650;background:var(--teal-soft);color:var(--teal);
+  }
+  .status-pill.warn{background:var(--warn-soft);color:var(--warn)}
+  .status-pill.neutral{background:#eef3f6;color:var(--muted)}
+
+  svg#board{
+    display:block;width:100%;height:auto;max-height:66vh;
+    background:#fcfcfa;border:1.5px solid #cfdbe0;border-radius:10px;
+    touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;
+  }
+
+  /* Eigenschaften-Leiste unter der Platte */
+  .inspector{
+    margin-top:12px;background:var(--card);border:1.5px solid var(--line);
+    border-left:5px solid var(--accent);border-radius:12px;padding:12px 14px;
+  }
+  .insp-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .insp-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+  .insp-ctrl input[type="range"]{min-width:170px;height:36px;accent-color:var(--accent)}
+  .val-badge{
+    display:inline-block;min-width:74px;text-align:center;font-weight:700;
+    background:var(--accent-soft);color:var(--accent);padding:6px 10px;border-radius:8px;
+  }
+  .meas-line{margin-top:8px;font-size:.95rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  .meas-line strong{color:var(--ink)}
+  .meas-item{white-space:nowrap}
+
+  /* Messwert-Tabelle */
+  .meas-panel{
+    margin-top:12px;background:var(--card);border:1px solid var(--line);
+    border-left:5px solid var(--teal);border-radius:12px;padding:12px 14px;
+  }
+  .meas-panel-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .meas-panel h3{margin:0;font-size:1rem;color:var(--head)}
+  .meter-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+  .meter-chip{
+    min-height:2.4rem;padding:.3rem .75rem;font-size:.9rem;border-radius:999px;
+  }
+  .meter-chip[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal);color:var(--teal)}
+  .meas-table-wrap{overflow-x:auto}
+  table.meas-tbl{width:100%;border-collapse:collapse;font-size:.94rem}
+  table.meas-tbl th,table.meas-tbl td{padding:7px 10px;border-bottom:1px solid #e5ecee;text-align:left;white-space:nowrap}
+  table.meas-tbl th{background:#f5f8fa;color:var(--muted);font-weight:700}
+  .btn-del-row{min-height:2rem;padding:2px 8px;font-size:.85rem}
+
+  /* Modell-Legende & Grenzen */
+  .legend{
+    margin-top:12px;background:#fffaf0;border:1.5px solid #e6c98e;border-left:5px solid var(--amber);
+    border-radius:12px;padding:12px 14px;font-size:.95rem;
+  }
+  .legend h3{margin:0 0 6px;font-size:1rem;color:var(--amber)}
+  .legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+  details.grenzen{margin-top:10px;background:#fff;border:1px solid #e6d5b3;border-radius:9px;padding:8px 12px}
+  details.grenzen summary{cursor:pointer;font-weight:650;min-height:36px;display:flex;align-items:center}
+
+  @media print{
+    body{background:#fff;font-size:10.5pt}
+    header{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 8px}
+    header p{color:#333}
+    .btn-print,.top-bar,.panel,.inspector button,.meas-panel button,.meter-chips{display:none!important}
+    .workspace{display:block}
+    .board-wrap,.inspector,.meas-panel,.legend{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-top">
+    <span>PHYSIK KLASSE 10 · ELEKTRIZITÄT · 2026 · Version 1.23</span>
+    <button type="button" class="btn-print" onclick="window.print()">Drucken / als PDF sichern</button>
+  </div>
+  <h1>⚡ Schaltkreis-Baukasten mit Eimerchen-Modell</h1>
+  <p>Baue einfache und verzweigte Stromkreise auf der Rasterplatte, verändere Werte durch Antippen und vergleiche Schaltplan und Modell.</p>
+</header>
+
+<main>
+  <!-- Obere Steuerleiste (einzeilig kompakt) -->
+  <div class="top-bar">
+    <button type="button" id="btn-ansicht-plan" aria-pressed="true">📐 Schaltplan</button>
+    <button type="button" id="btn-ansicht-modell" class="btn-model" aria-pressed="false">🪣 Eimerchen</button>
+    <button type="button" id="btn-werte-toggle" aria-pressed="true">🔢 Werte</button>
+    <button type="button" id="btn-undo" class="btn-ico inaktiv" title="Rückgängig (Strg+Z / ⌘Z)" aria-label="Rückgängig">↩</button>
+    <button type="button" id="btn-redo" class="btn-ico inaktiv" title="Wiederherstellen (Strg+Y / ⌘Y)" aria-label="Wiederherstellen">↪</button>
+    <span class="bar-spacer"></span>
+    <select id="sel-vorlage" aria-label="Beispielschaltung wählen">
+      <option value="einfach">Vorlage: einfach</option>
+      <option value="reihe">Vorlage: Reihenschaltung</option>
+      <option value="parallel">Vorlage: Parallelschaltung</option>
+      <option value="teiler">Vorlage: Spannungsteiler</option>
+      <option value="led">Vorlage: LED + 220 Ω</option>
+      <option value="leer">Vorlage: Leere Platte</option>
+    </select>
+    <button type="button" id="btn-reparieren" hidden>🔧 Reparatur</button>
+    <button type="button" id="btn-leeren" class="btn-danger" title="Platte leeren">Leeren</button>
+  </div>
+
+  <!-- Arbeitsbereich -->
+  <div class="workspace">
+    <!-- Werkzeug-Baukasten -->
+    <aside class="panel" aria-label="Bauteil-Auswahl">
+      <h2>Baukasten</h2>
+      <div id="tool-list" class="tool-grid"></div>
+      <div class="marker-box" aria-label="Textmarker zum Nachzeichnen von Stromkreisen">
+        <h3>🖍 Textmarker (Nachzeichnen)</h3>
+        <div id="marker-list" class="marker-row"></div>
+      </div>
+    </aside>
+
+    <!-- Rasterplatte + Eigenschaften -->
+    <div>
+      <section class="board-wrap" aria-label="Rasterplatte">
+        <div id="board-warn-bar" class="board-hint" hidden>
+          <span id="status-pill" class="status-pill warn"></span>
+        </div>
+        <svg id="board" viewBox="0 0 804 534" role="img" aria-label="Interaktive Schaltkreis-Rasterplatte">
+          <title>Interaktive Schaltkreis-Rasterplatte</title>
+          <desc>Rasterplatte mit 8 mal 5 Feldern zum Einsetzen von Batterien, Schaltern, Glühlampen, Widerständen, LEDs, Drähten, Amperemetern und Voltmetern.</desc>
+        </svg>
+      </section>
+
+      <!-- Eigenschaften-Inspektor -->
+      <section id="inspector" class="inspector" aria-live="polite">
+        <div class="insp-row">
+          <strong id="insp-titel">Kein Bauteil ausgewählt</strong>
+          <div id="insp-actions" class="bar-group"></div>
+        </div>
+        <div id="insp-ctrl" class="insp-ctrl"></div>
+        <div id="insp-meas" class="meas-line">Tippe auf ein eingebautes Bauteil, um seine Werte zu verändern, die Polung zu drehen oder den Schalter umzulegen.</div>
+      </section>
+
+      <!-- Messwert-Tabelle -->
+      <section id="meas-panel" class="meas-panel" aria-label="Messwert-Tabelle">
+        <div class="meas-panel-head">
+          <h3>📊 Messwert-Tabelle</h3>
+          <div class="bar-group">
+            <button type="button" id="btn-rec-row">＋ Messwert aufnehmen</button>
+            <button type="button" id="btn-clear-tbl" class="btn-danger">Tabelle leeren</button>
+          </div>
+        </div>
+        <div id="meter-chips" class="meter-chips"></div>
+        <div id="meas-table-wrap" class="meas-table-wrap"></div>
+      </section>
+
+      <!-- Legende zum Eimerchen-Modell -->
+      <section id="modell-legende" class="legend" hidden>
+        <h3>🪣 So liest du das Eimerchen-Modell</h3>
+        <div class="legend-grid">
+          <div><strong>Füllstand der Eimerchen ≙ Energie pro Ladung (Spannung):</strong> In der Elektronenpumpe (Batterie) werden die Eimerchen randvoll gefüllt. An Glühlampe, Widerstand oder LED geben sie Energie ab und werden leerer.</div>
+          <div><strong>Tempo &amp; Anzahl pro Sekunde ≙ Stromstärke I:</strong> Je mehr Eimerchen pro Sekunde vorbeiziehen, desto größer ist die Stromstärke. Im unverzweigten Kreis ziehen sie überall gleich schnell – <em>Ladung wird nur verschoben, nie verbraucht</em>.</div>
+          <div><strong>Richtung:</strong> Die Eimerchen zeigen den <strong>Elektronenfluss</strong> (vom Minuspol durch den Stromkreis zum Pluspol). Bei offenem Schalter bleiben sie stehen.</div>
+        </div>
+        <details class="grenzen">
+          <summary>Wo endet dieses Modell? (Modellgrenzen)</summary>
+          <p style="margin:6px 0 0">Im echten Kupferdraht gibt es keine Eimer: Elektronen driften dort sogar sehr langsam (Bruchteile von Millimetern pro Sekunde), während der elektrische Antrieb sich fast mit Lichtgeschwindigkeit durch den ganzen Kreis ausbreitet. Das Modell hilft dir aber genau dabei, <strong>Stromstärke</strong> (wie viele pro Sekunde) und <strong>Spannung</strong> (wie voll bzw. wie groß der Füllstandsunterschied) sauber auseinanderzuhalten.</p>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =========================================================================
+     1. RASTER-GEOMETRIE (9 x 6 Knoten -> 8 x 5 Kanten)
+     ========================================================================= */
+  var COLS = 9;
+  var ROWS = 6;
+  var PAD_X = 42;
+  var PAD_Y = 42;
+  var STEP = 90;
+  var VB_W = PAD_X * 2 + (COLS - 1) * STEP;
+  var VB_H = PAD_Y * 2 + (ROWS - 1) * STEP;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function nodePos(r, c){
+    return { x: PAD_X + c * STEP, y: PAD_Y + r * STEP };
+  }
+
+  function edgeKey(r1, c1, r2, c2){
+    if (r1 > r2 || (r1 === r2 && c1 > c2)) {
+      var tr = r1, tc = c1; r1 = r2; c1 = c2; r2 = tr; c2 = tc;
+    }
+    return r1 + ',' + c1 + '-' + r2 + ',' + c2;
+  }
+
+  // Alle gültigen Gitterkanten erzeugen
+  var ALL_EDGES = [];
+  var EDGE_MAP = {};
+  (function buildGrid(){
+    var r, c, k;
+    for (r = 0; r < ROWS; r++) {
+      for (c = 0; c < COLS - 1; c++) {
+        k = edgeKey(r, c, r, c + 1);
+        var eh = { key: k, r1: r, c1: c, r2: r, c2: c + 1, horiz: true };
+        ALL_EDGES.push(eh); EDGE_MAP[k] = eh;
+      }
+    }
+    for (r = 0; r < ROWS - 1; r++) {
+      for (c = 0; c < COLS; c++) {
+        k = edgeKey(r, c, r + 1, c);
+        var ev = { key: k, r1: r, c1: c, r2: r + 1, c2: c, horiz: false };
+        ALL_EDGES.push(ev); EDGE_MAP[k] = ev;
+      }
+    }
+  })();
+
+  /* =========================================================================
+     2. BAUTEILE & STANDARDWERTE
+     ========================================================================= */
+  var LED_FARBEN = {
+    rot:  { name: 'Rot',  uf: 1.8, hex: '#e53935', glow: '#ff6f60' },
+    gelb: { name: 'Gelb', uf: 2.0, hex: '#f9a825', glow: '#ffd54f' },
+    gruen:{ name: 'Grün', uf: 2.2, hex: '#2e7d32', glow: '#66bb6a' },
+    blau: { name: 'Blau', uf: 3.0, hex: '#1565c0', glow: '#64b5f6' }
+  };
+
+  var TOOLS = [
+    { id: 'select',  name: 'Auswählen / Werte',  ico: '<svg width="24" height="20" viewBox="0 0 24 20"><path d="M5 2 L17 10 L11 11 L13 17 L10 18 L8 12 L5 15 Z" fill="#243847"/></svg>' },
+    { id: 'wire',    name: 'Draht',              ico: '<svg width="26" height="20" viewBox="0 0 26 20"><line x1="2" y1="10" x2="24" y2="10" stroke="#243847" stroke-width="3" stroke-linecap="round"/></svg>' },
+    { id: 'battery', name: 'Batterie',           ico: '<svg width="26" height="20" viewBox="0 0 26 20"><line x1="1" y1="10" x2="10" y2="10" stroke="#243847" stroke-width="2"/><line x1="10" y1="3" x2="10" y2="17" stroke="#243847" stroke-width="2.2"/><line x1="16" y1="6" x2="16" y2="14" stroke="#243847" stroke-width="3.6"/><line x1="16" y1="10" x2="25" y2="10" stroke="#243847" stroke-width="2"/></svg>' },
+    { id: 'switch',  name: 'Schalter',           ico: '<svg width="26" height="20" viewBox="0 0 26 20"><line x1="1" y1="13" x2="8" y2="13" stroke="#243847" stroke-width="2"/><line x1="8" y1="13" x2="18" y2="5" stroke="#243847" stroke-width="2.3"/><line x1="18" y1="13" x2="25" y2="13" stroke="#243847" stroke-width="2"/><circle cx="8" cy="13" r="2" fill="#243847"/><circle cx="18" cy="13" r="2" fill="#243847"/></svg>' },
+    { id: 'bulb',    name: 'Glühlampe',          ico: '<svg width="26" height="20" viewBox="0 0 26 20"><line x1="1" y1="10" x2="6" y2="10" stroke="#243847" stroke-width="2"/><line x1="20" y1="10" x2="25" y2="10" stroke="#243847" stroke-width="2"/><circle cx="13" cy="10" r="7" fill="#fff" stroke="#243847" stroke-width="2"/><line x1="8.2" y1="5.2" x2="17.8" y2="14.8" stroke="#243847" stroke-width="1.8"/><line x1="17.8" y1="5.2" x2="8.2" y2="14.8" stroke="#243847" stroke-width="1.8"/></svg>' },
+    { id: 'resistor',name: 'Widerstand',         ico: '<svg width="26" height="20" viewBox="0 0 26 20"><line x1="1" y1="10" x2="6" y2="10" stroke="#243847" stroke-width="2"/><rect x="6" y="5" width="14" height="10" fill="#fff" stroke="#243847" stroke-width="2"/><line x1="20" y1="10" x2="25" y2="10" stroke="#243847" stroke-width="2"/></svg>' },
+    { id: 'led',     name: 'LED',                ico: '<svg width="26" height="20" viewBox="0 0 26 20"><line x1="1" y1="11" x2="8" y2="11" stroke="#243847" stroke-width="2"/><polygon points="8,5 8,17 17,11" fill="#e53935" stroke="#243847" stroke-width="1.7"/><line x1="17" y1="5" x2="17" y2="17" stroke="#243847" stroke-width="2.2"/><line x1="17" y1="11" x2="25" y2="11" stroke="#243847" stroke-width="2"/></svg>' },
+    { id: 'ammeter', name: 'Amperemeter (A)',    ico: '<svg width="26" height="20" viewBox="0 0 26 20"><line x1="1" y1="10" x2="6" y2="10" stroke="#243847" stroke-width="2"/><line x1="20" y1="10" x2="25" y2="10" stroke="#243847" stroke-width="2"/><circle cx="13" cy="10" r="7.5" fill="#e5f3ff" stroke="#1064ac" stroke-width="2"/><text x="13" y="13.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1064ac">A</text></svg>' },
+    { id: 'voltmeter',name:'Voltmeter (V)',      ico: '<svg width="26" height="20" viewBox="0 0 26 20"><line x1="1" y1="10" x2="6" y2="10" stroke="#243847" stroke-width="2"/><line x1="20" y1="10" x2="25" y2="10" stroke="#243847" stroke-width="2"/><circle cx="13" cy="10" r="7.5" fill="#fff0d9" stroke="#995900" stroke-width="2"/><text x="13" y="13.5" text-anchor="middle" font-size="10" font-weight="700" fill="#995900">V</text></svg>' },
+    { id: 'erase',   name: 'Entfernen',          ico: '<svg width="24" height="20" viewBox="0 0 24 20"><line x1="5" y1="4" x2="19" y2="16" stroke="#b42318" stroke-width="2.5" stroke-linecap="round"/><line x1="19" y1="4" x2="5" y2="16" stroke="#b42318" stroke-width="2.5" stroke-linecap="round"/></svg>' }
+  ];
+
+  var BULB_PRESETS = [
+    { label: '3,5 V · 0,7 W', u: 3.5, p: 0.7 },
+    { label: '6 V · 2 W',     u: 6.0, p: 2.0 },
+    { label: '6 V · 6 W',     u: 6.0, p: 6.0 },
+    { label: '12 V · 21 W',   u: 12.0, p: 21.0 },
+    { label: '6 V · 60 W',    u: 6.0, p: 60.0 }
+  ];
+
+  function bulbResistance(c){
+    var u = c.ratedV || 6.0;
+    var p = Math.max(0.2, c.ratedP || 2.0);
+    return (u * u) / p;
+  }
+
+  // Physikalische Lichtstrom-Kurven (Phi/Phi_n) + Augenempfindlichkeit (Stevens ~ Phi^0.45)
+  function bulbOptical(P, ratedP){
+    var pRel = Math.max(0, P / Math.max(0.2, ratedP || 2.0));
+    var phiRel = Math.pow(pRel, 2.2); // Wolfram-Temperaturstrahler: stark überlinear
+    var eye = Math.min(1, Math.pow(phiRel, 0.45));
+    return { pRel: pRel, phiRel: phiRel, eye: eye };
+  }
+
+  function ledOptical(iFwd){
+    if (iFwd <= 0.0002) return { iRel: 0, phiRel: 0, eye: 0 };
+    var iRel = iFwd / 0.02; // Standard-5-mm-LED: I_n = 20 mA
+    var phiRel = (iRel <= 1) ? iRel : Math.pow(iRel, 0.85); // linear, dann Efficiency Droop
+    var eye = Math.min(1, Math.pow(phiRel, 0.45));
+    return { iRel: iRel, phiRel: phiRel, eye: eye };
+  }
+
+  var AMMETER_RANGES = {
+    '1mA': { label: 'bis 1 mA', short: '1 mA', maxA: 0.001, fuseA: 0.0015, r: 10.0 },
+    '1A':  { label: 'bis 1 A',  short: '1 A',  maxA: 1.0,   fuseA: 1.2,    r: 0.05 },
+    '10A': { label: 'bis 10 A', short: '10 A', maxA: 10.0,  fuseA: 12.0,   r: 0.01 }
+  };
+
+  var VOLTMETER_RANGES = {
+    '2V':  { label: 'bis 2 V',  short: '2 V',  maxV: 2.0 },
+    '20V': { label: 'bis 20 V', short: '20 V', maxV: 20.0 }
+  };
+
+  function ammeterSpec(c){
+    return AMMETER_RANGES[c.range || '1A'] || AMMETER_RANGES['1A'];
+  }
+
+  function voltmeterSpec(c){
+    return VOLTMETER_RANGES[c.range || '20V'] || VOLTMETER_RANGES['20V'];
+  }
+
+  var BATTERY_TYPES = {
+    aa:    { name: '1,5 V AA',    u0: 1.5,  ri: 0.25, ah: 2.5,  pWarn: 1.2, pHeat: 2.5,  cTherm: 28 },
+    a:     { name: '1,5 V A',     u0: 1.5,  ri: 0.18, ah: 4.0,  pWarn: 1.8, pHeat: 3.5,  cTherm: 22 },
+    flach: { name: '4,5 V Flach', u0: 4.5,  ri: 0.80, ah: 5.5,  pWarn: 3.0, pHeat: 6.0,  cTherm: 16 },
+    block: { name: '9 V Block',   u0: 9.0,  ri: 2.00, ah: 0.55, pWarn: 2.2, pHeat: 4.5,  cTherm: 20 },
+    auto:  { name: '12 V Auto',   u0: 12.0, ri: 0.02, ah: 60.0, pWarn: 25,  pHeat: 45,   cTherm: 2.2 }
+  };
+
+  function batteryParams(c){
+    if (!c.realMode) {
+      return { u0: c.voltage || 4.5, ri: 0.08, real: false, spec: null };
+    }
+    var sp = BATTERY_TYPES[c.batType || 'flach'] || BATTERY_TYPES.flach;
+    var soc = (c.soc !== undefined) ? c.soc : 1.0;
+    if (soc <= 0.001) {
+      return { u0: 0, ri: sp.ri * 10, real: true, spec: sp, empty: true };
+    }
+    // Realistische Entladekurve: Spannung fällt leicht ab, Innenwiderstand steigt gegen Ende deutlich
+    var uEff = sp.u0 * (0.82 + 0.18 * Math.pow(soc, 0.35));
+    var riEff = sp.ri * (1 + 2.5 * Math.pow(1 - soc, 3));
+    return { u0: uEff, ri: riEff, real: true, spec: sp, empty: false };
+  }
+
+  function createComp(type){
+    if (type === 'wire')      return { type: 'wire', dir: 1 };
+    if (type === 'battery')   return { type: 'battery', voltage: 4.5, realMode: false, batType: 'flach', soc: 1.0, temp: 22, dir: 1 };
+    if (type === 'switch')    return { type: 'switch', closed: true, dir: 1 };
+    if (type === 'bulb')      return { type: 'bulb', ratedV: 6.0, ratedP: 2.0, dir: 1 }; // Standard: 6 V / 2 W (R = 18 Ohm)
+    if (type === 'resistor')  return { type: 'resistor', resistance: 100, dir: 1 };
+    if (type === 'led')       return { type: 'led', color: 'rot', dir: 1 }; // dir=1: Anode an Knoten 1 -> Kathode an Knoten 2
+    if (type === 'ammeter')   return { type: 'ammeter', range: '1A', dir: 1 };
+    if (type === 'voltmeter') return { type: 'voltmeter', range: '20V', dir: 1 };
+    return { type: 'wire', dir: 1 };
+  }
+
+  /* =========================================================================
+     3. ZUSTAND
+     ========================================================================= */
+  var MARKER_COLORS = {
+    gelb: { name: 'Gelb', hex: '#facc15' },
+    blau: { name: 'Blau', hex: '#38bdf8' },
+    pink: { name: 'Pink', hex: '#f472b6' }
+  };
+
+  var state = {
+    tool: 'select',
+    mode: 'plan',      // 'plan' | 'modell'
+    showValues: true,
+    fastTime: false,   // Standard: Echtzeit (1x); optional Zeitraffer (1s = 30 min)
+    selectedKey: null,
+    comps: {},         // edgeKey -> component object
+    markers: {},       // edgeKey -> array of marker color keys, e.g. ['gelb','blau']
+    meterLabels: {},   // edgeKey -> { base: 'A'|'V', idx: null|1|2..., text: 'A'|'A₁' }
+    selectedMeters: {},// edgeKey -> boolean (false = abgewählt, undefined/true = ausgewählt)
+    measRows: [],      // [{ cols: [{ label, val }] }]
+    sim: { potentials: {}, currents: {}, voltages: {}, minV: 0, maxV: 1, warnings: [] }
+  };
+
+  var SUB_DIGITS = ['₀','₁','₂','₃','₄','₅','₆','₇','₈','₉'];
+  function toSubscript(n){
+    return String(n).split('').map(function(ch){ return SUB_DIGITS[parseInt(ch, 10)] || ch; }).join('');
+  }
+
+  function updateMeterLabels(){
+    var amms = [], volts = [];
+    Object.keys(state.comps).sort().forEach(function(k){
+      var c = state.comps[k];
+      if (c.type === 'ammeter') amms.push(k);
+      else if (c.type === 'voltmeter') volts.push(k);
+    });
+    var map = {};
+    amms.forEach(function(k, i){
+      var idx = amms.length > 1 ? (i + 1) : null;
+      map[k] = { base: 'A', idx: idx, text: idx ? ('A' + toSubscript(idx)) : 'A' };
+    });
+    volts.forEach(function(k, i){
+      var idx = volts.length > 1 ? (i + 1) : null;
+      map[k] = { base: 'V', idx: idx, text: idx ? ('V' + toSubscript(idx)) : 'V' };
+    });
+    state.meterLabels = map;
+  }
+
+  /* =========================================================================
+     3b. UNDO / REDO (Strg/Cmd+Z & Y + iPad-Buttons)
+     ========================================================================= */
+  var undoStack = [];
+  var redoStack = [];
+  var MAX_HIST = 60;
+  var lastHistTime = 0;
+
+  function makeSnapshot(){
+    return JSON.stringify({ comps: state.comps, markers: state.markers, selectedKey: state.selectedKey });
+  }
+
+  function updateUndoButtons(){
+    var bu = document.getElementById('btn-undo');
+    var br = document.getElementById('btn-redo');
+    if (bu) {
+      bu.classList.toggle('inaktiv', undoStack.length === 0);
+      bu.setAttribute('aria-disabled', undoStack.length === 0 ? 'true' : 'false');
+    }
+    if (br) {
+      br.classList.toggle('inaktiv', redoStack.length === 0);
+      br.setAttribute('aria-disabled', redoStack.length === 0 ? 'true' : 'false');
+    }
+  }
+
+  function pushHistory(throttleMs){
+    var now = Date.now();
+    if (throttleMs && (now - lastHistTime) < throttleMs) return;
+    var snap = makeSnapshot();
+    if (undoStack.length && undoStack[undoStack.length - 1] === snap) return;
+    undoStack.push(snap);
+    if (undoStack.length > MAX_HIST) undoStack.shift();
+    redoStack = [];
+    lastHistTime = now;
+    updateUndoButtons();
+  }
+
+  function applySnapshot(snap){
+    var data = JSON.parse(snap);
+    state.comps = data.comps || {};
+    state.markers = data.markers || {};
+    state.selectedKey = data.selectedKey || null;
+    recalcAndRender();
+    updateUndoButtons();
+  }
+
+  function doUndo(){
+    if (!undoStack.length) return;
+    redoStack.push(makeSnapshot());
+    applySnapshot(undoStack.pop());
+  }
+
+  function doRedo(){
+    if (!redoStack.length) return;
+    undoStack.push(makeSnapshot());
+    applySnapshot(redoStack.pop());
+  }
+
+  /* =========================================================================
+     4. PHYSIK-ENGINE: MODIFIZIERTE KNOTENANALYSE (MNA) + ITERATIVE LED-LÖSUNG
+     ========================================================================= */
+  function solveLinear(A, b){
+    var n = b.length;
+    var i, j, k, maxRow, maxVal, tmp, factor;
+    for (i = 0; i < n; i++) {
+      maxRow = i;
+      maxVal = Math.abs(A[i][i]);
+      for (k = i + 1; k < n; k++) {
+        if (Math.abs(A[k][i]) > maxVal) { maxVal = Math.abs(A[k][i]); maxRow = k; }
+      }
+      if (maxVal < 1e-12) continue;
+      if (maxRow !== i) {
+        tmp = A[i]; A[i] = A[maxRow]; A[maxRow] = tmp;
+        tmp = b[i]; b[i] = b[maxRow]; b[maxRow] = tmp;
+      }
+      for (k = i + 1; k < n; k++) {
+        factor = A[k][i] / A[i][i];
+        if (Math.abs(factor) < 1e-15) continue;
+        for (j = i; j < n; j++) A[k][j] -= factor * A[i][j];
+        b[k] -= factor * b[i];
+      }
+    }
+    var x = new Array(n);
+    for (i = n - 1; i >= 0; i--) {
+      var sum = b[i];
+      for (j = i + 1; j < n; j++) sum -= A[i][j] * x[j];
+      x[i] = Math.abs(A[i][i]) < 1e-12 ? 0 : (sum / A[i][i]);
+    }
+    return x;
+  }
+
+  function solveCircuit(){
+    var result = solveCircuitOnce();
+    // Prüfen, ob intakte Bauteile ihren realistischen Grenzwert überschritten haben -> Durchbrennen!
+    var newlyBurned = false;
+    Object.keys(state.comps).forEach(function(k){
+      var comp = state.comps[k];
+      if (comp.burned) return;
+      var I = result.currents[k] || 0;
+      var U = result.voltages[k] || 0;
+      var P = Math.abs(U * I);
+      if (comp.type === 'led' && I * comp.dir > 0.045) {
+        comp.burned = true;
+        comp.burnReason = 'LED durchgebrannt (' + formatCurrent(Math.abs(I)) + ' > 45 mA) – Vorwiderstand fehlte oder war zu klein!';
+        newlyBurned = true;
+      } else if (comp.type === 'bulb' && P > (comp.ratedP || 2.0) * 1.5) {
+        comp.burned = true;
+        comp.burnReason = 'Glühlampe (' + fmtNum(comp.ratedV || 6, 1) + ' V / ' + fmtNum(comp.ratedP || 2, 1) + ' W) durchgebrannt bei ' + formatPower(P) + ' (> 150 % Nennleistung)!';
+        newlyBurned = true;
+      } else if (comp.type === 'resistor' && P > 3.0) {
+        comp.burned = true;
+        comp.burnReason = 'Widerstand durchgebrannt (' + formatPower(P) + ' > 3,0 W) – zu hohe Leistung!';
+        newlyBurned = true;
+      } else if (comp.type === 'battery' && comp.realMode && (comp.temp || 22) >= 85) {
+        comp.burned = true;
+        var bsp = BATTERY_TYPES[comp.batType || 'flach'] || BATTERY_TYPES.flach;
+        comp.burnReason = 'Batterie (' + bsp.name + ') überhitzt (' + Math.round(comp.temp) + ' °C)! Kurzschluss oder zu hoher Strom – Schaltung prüfen & Batterie erneuern.';
+        newlyBurned = true;
+      } else if (comp.type === 'ammeter') {
+        var aspec = ammeterSpec(comp);
+        if (Math.abs(I) > aspec.fuseA) {
+          comp.burned = true;
+          comp.burnReason = 'Sicherung im Amperemeter (' + aspec.label + ') durchgebrannt bei ' + formatCurrent(Math.abs(I)) + '! Größeren Messbereich wählen oder nicht parallel schalten.';
+          newlyBurned = true;
+        }
+      }
+    });
+    if (newlyBurned) {
+      // Nach dem Durchbrennen sind die defekten Bauteile unterbrochen -> neu berechnen!
+      result = solveCircuitOnce();
+    }
+    state.sim = result;
+  }
+
+  function solveCircuitOnce(){
+    var keys = Object.keys(state.comps);
+    var potentials = {};
+    var currents = {};
+    var voltages = {};
+    var warnings = [];
+
+    if (!keys.length) {
+      return { potentials: potentials, currents: currents, voltages: voltages, minV: 0, maxV: 1, warnings: warnings };
+    }
+
+    // Aktive Knoten sammeln
+    var nodeIds = {};
+    var nodeList = [];
+    function getNodeIdx(r, c){
+      var id = r + ',' + c;
+      if (nodeIds[id] === undefined) {
+        nodeIds[id] = nodeList.length;
+        nodeList.push(id);
+      }
+      return nodeIds[id];
+    }
+
+    var activeEdges = [];
+    keys.forEach(function(k){
+      var c = state.comps[k];
+      var e = EDGE_MAP[k];
+      var n1 = getNodeIdx(e.r1, e.c1);
+      var n2 = getNodeIdx(e.r2, e.c2);
+      activeEdges.push({ key: k, comp: c, n1: n1, n2: n2 });
+    });
+
+    var N = nodeList.length;
+
+    // Zusammenhangskomponenten finden, damit jeder getrennte Teilkreis eine Referenzmasse bekommt
+    var adj = [];
+    var i;
+    for (i = 0; i < N; i++) adj.push([]);
+    activeEdges.forEach(function(ae){
+      if ((ae.comp.type === 'switch' && !ae.comp.closed) || ae.comp.burned) return;
+      adj[ae.n1].push(ae.n2);
+      adj[ae.n2].push(ae.n1);
+    });
+
+    var visited = new Array(N);
+    var groundNodes = {};
+    // Bevorzuge Minuspol einer Batterie als Masse (0 V) in jeder Komponente
+    for (i = 0; i < N; i++) {
+      if (visited[i]) continue;
+      var compNodes = [];
+      var q = [i];
+      visited[i] = true;
+      while (q.length) {
+        var u = q.shift();
+        compNodes.push(u);
+        for (var j = 0; j < adj[u].length; j++) {
+          var v = adj[u][j];
+          if (!visited[v]) { visited[v] = true; q.push(v); }
+        }
+      }
+      var refNode = compNodes[0];
+      var inComp = {};
+      compNodes.forEach(function(idx){ inComp[idx] = true; });
+      for (var ei = 0; ei < activeEdges.length; ei++) {
+        var ae = activeEdges[ei];
+        if (ae.comp.type === 'battery' && inComp[ae.n1] && inComp[ae.n2]) {
+          // Minuspol wählen: bei dir=1 ist n1=Plus, n2=Minus; bei dir=-1 ist n1=Minus, n2=Plus
+          refNode = (ae.comp.dir === 1) ? ae.n2 : ae.n1;
+          break;
+        }
+      }
+      groundNodes[refNode] = true;
+    }
+
+    // LED-Zustände iterativ bestimmen (leitend ja/nein)
+    var ledOn = {};
+    activeEdges.forEach(function(ae){
+      if (ae.comp.type === 'led') ledOn[ae.key] = false;
+    });
+
+    var solV = new Array(N);
+    for (var iter = 0; iter < 10; iter++) {
+      var A = [];
+      var b = [];
+      for (i = 0; i < N; i++) {
+        var row = new Array(N);
+        for (var c2 = 0; c2 < N; c2++) row[c2] = 0;
+        A.push(row);
+        b.push(0);
+      }
+
+      // Sehr kleiner Ableitwiderstand zur numerischen Stabilität bei schwebenden Knoten
+      for (i = 0; i < N; i++) A[i][i] += 1e-10;
+
+      // Leitwerte & Norton-Äquivalente für Batterien und leitende LEDs
+      activeEdges.forEach(function(ae){
+        var comp = ae.comp;
+        var u = ae.n1, v = ae.n2;
+        var R, G, Usrc, Inorton;
+
+        if ((comp.type === 'switch' && !comp.closed) || comp.burned) {
+          return; // offen oder durchgebrannt -> kein Leitwert
+        } else if (comp.type === 'wire') {
+          R = 0.02;
+        } else if (comp.type === 'switch') {
+          R = 0.02;
+        } else if (comp.type === 'ammeter') {
+          R = ammeterSpec(comp).r;
+        } else if (comp.type === 'voltmeter') {
+          R = 1e7;
+        } else if (comp.type === 'bulb') {
+          R = Math.max(0.2, bulbResistance(comp));
+        } else if (comp.type === 'resistor') {
+          R = Math.max(0.5, comp.resistance);
+        } else if (comp.type === 'battery') {
+          var bpM = batteryParams(comp);
+          R = bpM.ri;
+          G = 1 / R;
+          Usrc = bpM.u0 * (comp.dir === 1 ? 1 : -1); // V(n1) - V(n2) = Usrc im Leerlauf
+          Inorton = Usrc * G;
+          A[u][u] += G; A[v][v] += G; A[u][v] -= G; A[v][u] -= G;
+          b[u] += Inorton;
+          b[v] -= Inorton;
+          return;
+        } else if (comp.type === 'led') {
+          var ledSpec = LED_FARBEN[comp.color] || LED_FARBEN.rot;
+          if (ledOn[ae.key]) {
+            // Durchlassbereich: Gegenspannung Uf + Bahnwiderstand Rd = 15 Ohm
+            R = 15;
+            G = 1 / R;
+            var Uf = ledSpec.uf * (comp.dir === 1 ? 1 : -1); // Anode positiv gegenüber Kathode
+            Inorton = Uf * G;
+            A[u][u] += G; A[v][v] += G; A[u][v] -= G; A[v][u] -= G;
+            b[u] += Inorton;
+            b[v] -= Inorton;
+            return;
+          } else {
+            R = 1e7; // gesperrt
+          }
+        } else {
+          R = 1e7;
+        }
+
+        G = 1 / R;
+        A[u][u] += G; A[v][v] += G; A[u][v] -= G; A[v][u] -= G;
+      });
+
+      // Masseknoten auf 0 V fixieren
+      Object.keys(groundNodes).forEach(function(gStr){
+        var gIdx = parseInt(gStr, 10);
+        for (var j2 = 0; j2 < N; j2++) A[gIdx][j2] = 0;
+        A[gIdx][gIdx] = 1;
+        b[gIdx] = 0;
+      });
+
+      solV = solveLinear(A, b);
+
+      // LED-Zustände prüfen und ggf. umschalten
+      var changed = false;
+      activeEdges.forEach(function(ae){
+        if (ae.comp.type !== 'led') return;
+        var ledSpec = LED_FARBEN[ae.comp.color] || LED_FARBEN.rot;
+        var uDrop = (solV[ae.n1] - solV[ae.n2]) * (ae.comp.dir === 1 ? 1 : -1);
+        var wasOn = ledOn[ae.key];
+        var shouldBeOn = wasOn ? (uDrop >= ledSpec.uf - 1e-4) : (uDrop > ledSpec.uf);
+        if (shouldBeOn !== wasOn) {
+          ledOn[ae.key] = shouldBeOn;
+          changed = true;
+        }
+      });
+      if (!changed) break;
+    }
+
+    // Potentiale speichern
+    var minV = Infinity, maxV = -Infinity;
+    for (i = 0; i < N; i++) {
+      var vVal = Math.abs(solV[i]) < 1e-6 ? 0 : solV[i];
+      potentials[nodeList[i]] = vVal;
+      if (vVal < minV) minV = vVal;
+      if (vVal > maxV) maxV = vVal;
+    }
+    if (!isFinite(minV) || maxV - minV < 0.05) { minV = 0; maxV = 4.5; }
+
+    // Zweigströme (konventionell von n1 nach n2) & Spannungen berechnen
+    activeEdges.forEach(function(ae){
+      var comp = ae.comp;
+      var uDiff = solV[ae.n1] - solV[ae.n2];
+      var cur = 0;
+      if ((comp.type === 'switch' && !comp.closed) || comp.burned) {
+        cur = 0;
+      } else if (comp.type === 'wire' || comp.type === 'switch') {
+        cur = uDiff / 0.02;
+      } else if (comp.type === 'ammeter') {
+        cur = uDiff / ammeterSpec(comp).r;
+      } else if (comp.type === 'voltmeter') {
+        cur = uDiff / 1e7;
+      } else if (comp.type === 'bulb') {
+        cur = uDiff / Math.max(0.2, bulbResistance(comp));
+      } else if (comp.type === 'resistor') {
+        cur = uDiff / Math.max(0.5, comp.resistance);
+      } else if (comp.type === 'battery') {
+        var bpC = batteryParams(comp);
+        var Usrc = bpC.u0 * (comp.dir === 1 ? 1 : -1);
+        cur = (uDiff - Usrc) / bpC.ri;
+      } else if (comp.type === 'led') {
+        var ledSpec = LED_FARBEN[comp.color] || LED_FARBEN.rot;
+        if (ledOn[ae.key]) {
+          var Uf = ledSpec.uf * (comp.dir === 1 ? 1 : -1);
+          cur = (uDiff - Uf) / 15;
+          if (cur * comp.dir < 0) cur = 0;
+        } else {
+          cur = 0;
+        }
+      }
+      if (Math.abs(cur) < 1e-6) cur = 0;
+      if (Math.abs(uDiff) < 1e-5) uDiff = 0;
+      currents[ae.key] = cur;
+      voltages[ae.key] = uDiff;
+
+      if (comp.burned && comp.burnReason) {
+        warnings.push(comp.burnReason);
+      } else {
+        if (comp.type === 'ammeter') {
+          var aspecW = ammeterSpec(comp);
+          if (Math.abs(cur) > aspecW.maxA) {
+            warnings.push('Messbereich am Amperemeter (' + aspecW.label + ') überschritten (' + formatCurrent(Math.abs(cur)) + ') – größeren Bereich wählen!');
+          }
+        }
+        if (comp.type === 'battery') {
+          var bpW = batteryParams(comp);
+          if (bpW.real) {
+            var pInt = cur * cur * bpW.ri;
+            if (bpW.empty) {
+              warnings.push('Batterie (' + bpW.spec.name + ') ist leer – bitte erneuern!');
+            } else if ((comp.temp || 22) >= 55 || pInt > bpW.spec.pWarn) {
+              warnings.push('Batterie (' + bpW.spec.name + ') wird heiß (' + Math.round(comp.temp || 22) + ' °C, Pᵢ = ' + formatPower(pInt) + ') – Überhitzungsgefahr!');
+            }
+          } else if (Math.abs(cur) > 15.0) {
+            warnings.push('Kurzschluss! Sehr hoher Strom an der Batterie (' + formatCurrent(Math.abs(cur)) + ').');
+          }
+        }
+        if (comp.type === 'voltmeter') {
+          var vspecW = voltmeterSpec(comp);
+          if (Math.abs(uDiff) > vspecW.maxV + 0.005) {
+            warnings.push('Messbereich am Voltmeter (' + vspecW.label + ') überschritten – auf „bis 20 V“ umschalten!');
+          }
+        }
+        if (comp.type === 'bulb') {
+          var pNennW = Math.max(0.2, comp.ratedP || 2.0);
+          var pAktW = Math.abs(uDiff * cur);
+          if (pAktW > pNennW * 1.15 && pAktW <= pNennW * 1.5) {
+            warnings.push('Glühlampe überlastet (' + Math.round(pAktW / pNennW * 100) + ' % Nennleistung – brennt ab 150 % durch!).');
+          }
+        }
+        if (comp.type === 'led' && cur * comp.dir > 0.03 && cur * comp.dir <= 0.045) {
+          warnings.push('LED nahe an der Belastungsgrenze (' + formatCurrent(Math.abs(cur)) + ') – Vorwiderstand vergrößern!');
+        }
+        if (comp.type === 'resistor' && Math.abs(uDiff * cur) > 1.5 && Math.abs(uDiff * cur) <= 3.0) {
+          warnings.push('Widerstand wird sehr heiß (' + formatPower(Math.abs(uDiff * cur)) + ')!');
+        }
+      }
+    });
+
+    return {
+      potentials: potentials,
+      currents: currents,
+      voltages: voltages,
+      minV: minV,
+      maxV: maxV,
+      warnings: warnings
+    };
+  }
+
+  /* =========================================================================
+     5. FORMATIERUNG
+     ========================================================================= */
+  function fmtNum(v, dec){
+    return v.toFixed(dec).replace('.', ',');
+  }
+
+  function formatAmmeterReading(a, rangeKey){
+    var abs = Math.abs(a);
+    if (rangeKey === '10A') {
+      // Grober Messbereich (bis 10 A): Auflösung 0,1 A
+      return fmtNum(Math.round(abs * 10) / 10, 1) + ' A';
+    }
+    if (rangeKey === '1mA') {
+      // Feiner Messbereich (bis 1 mA): Auflösung 0,01 mA
+      return fmtNum(Math.round(abs * 100000) / 100, 2) + ' mA';
+    }
+    // Standard-Messbereich (bis 1 A): Auflösung 0,01 A (= 10 mA)
+    return fmtNum(Math.round(abs * 100) / 100, 2) + ' A';
+  }
+
+  function formatCurrent(a){
+    var abs = Math.abs(a);
+    if (abs < 0.000005) return '0 mA';
+    if (abs < 0.001) return fmtNum(abs * 1000, 2) + ' mA';
+    if (abs < 1) return fmtNum(abs * 1000, abs < 0.1 ? 1 : 0) + ' mA';
+    return fmtNum(abs, 2) + ' A';
+  }
+
+  function formatVoltmeterReading(v, rangeKey){
+    var abs = Math.abs(v);
+    var sp = VOLTMETER_RANGES[rangeKey || '20V'] || VOLTMETER_RANGES['20V'];
+    if (abs > sp.maxV + 0.005) return 'OL';
+    if (rangeKey === '2V') {
+      // Feiner Messbereich (bis 2 V): Auflösung 0,01 V
+      return fmtNum(Math.round(abs * 100) / 100, 2) + ' V';
+    }
+    // Grober Messbereich (bis 20 V): Auflösung 0,1 V
+    return fmtNum(Math.round(abs * 10) / 10, 1) + ' V';
+  }
+
+  function formatVoltage(v){
+    var abs = Math.abs(v);
+    if (abs < 0.005) return '0,0 V';
+    return fmtNum(abs, abs < 10 ? 2 : 1) + ' V';
+  }
+
+  function formatPower(p){
+    if (p < 0.001) return '0 mW';
+    if (p < 1) return fmtNum(p * 1000, 0) + ' mW';
+    return fmtNum(p, 2) + ' W';
+  }
+
+  function compTitle(c){
+    var map = {
+      wire: 'Draht (Leitung)',
+      battery: 'Batterie (Elektronenpumpe)',
+      switch: 'Schalter',
+      bulb: 'Glühlampe',
+      resistor: 'Widerstand',
+      led: 'Leuchtdiode (LED)',
+      ammeter: 'Amperemeter (Stromstärke)',
+      voltmeter: 'Voltmeter (Spannung)'
+    };
+    return map[c.type] || 'Bauteil';
+  }
+
+  /* =========================================================================
+     6. SVG-ZEICHNUNG DER RASTERPLATTE & DIN-SCHALTZEICHEN
+     ========================================================================= */
+  var svg = document.getElementById('board');
+  var bucketLayer = null;
+  var bucketItems = [];
+  var dragState = null;   // { fromKey, comp, curX, curY, targetKey, moved }
+  var markerStroke = null;// { pointerId, color, addMode, touched: {} }
+
+  function svgEl(tag, attrs, parent){
+    var el = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function(k){ el.setAttribute(k, attrs[k]); });
+    }
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  function clientToSvg(clientX, clientY){
+    var rect = svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return { x: 0, y: 0 };
+    return {
+      x: (clientX - rect.left) * (VB_W / rect.width),
+      y: (clientY - rect.top) * (VB_H / rect.height)
+    };
+  }
+
+  function nearestEdge(pt){
+    var bestKey = null;
+    var bestDist = 30; // Maximalabstand zur Kante in SVG-Einheiten
+    for (var i = 0; i < ALL_EDGES.length; i++) {
+      var e = ALL_EDGES[i];
+      var p1 = nodePos(e.r1, e.c1);
+      var p2 = nodePos(e.r2, e.c2);
+      var dx = p2.x - p1.x;
+      var dy = p2.y - p1.y;
+      var len2 = dx * dx + dy * dy;
+      var t = ((pt.x - p1.x) * dx + (pt.y - p1.y) * dy) / len2;
+      // Leicht von den Ecken fernhalten, damit waagerecht & senkrecht klar getrennt bleiben
+      var tClamped = Math.max(0.12, Math.min(0.88, t));
+      var px = p1.x + tClamped * dx;
+      var py = p1.y + tClamped * dy;
+      var d = Math.hypot(pt.x - px, pt.y - py);
+      if (d < bestDist) {
+        bestDist = d;
+        bestKey = e.key;
+      }
+    }
+    return bestKey;
+  }
+
+  function drawBoard(){
+    svg.innerHTML = '';
+    bucketItems = [];
+
+    // 1. Gitter-Hintergrund (leere Kanten)
+    var gridG = svgEl('g', { id: 'layer-grid', 'pointer-events': 'none' }, svg);
+    ALL_EDGES.forEach(function(e){
+      var p1 = nodePos(e.r1, e.c1);
+      var p2 = nodePos(e.r2, e.c2);
+      var hasComp = !!state.comps[e.key];
+      if (!hasComp) {
+        svgEl('line', {
+          x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+          stroke: '#d6e0e4', 'stroke-width': 2.2, 'stroke-dasharray': '4 5'
+        }, gridG);
+      }
+    });
+
+    // Drag-Ziel-Highlight
+    if (dragState && dragState.moved && dragState.targetKey) {
+      var te = EDGE_MAP[dragState.targetKey];
+      var tp1 = nodePos(te.r1, te.c1);
+      var tp2 = nodePos(te.r2, te.c2);
+      svgEl('line', {
+        x1: tp1.x, y1: tp1.y, x2: tp2.x, y2: tp2.y,
+        stroke: '#1064ac', 'stroke-width': 20, 'stroke-opacity': 0.25, 'stroke-linecap': 'round'
+      }, gridG);
+      svgEl('line', {
+        x1: tp1.x, y1: tp1.y, x2: tp2.x, y2: tp2.y,
+        stroke: '#1064ac', 'stroke-width': 3.5, 'stroke-dasharray': '6 4', 'stroke-linecap': 'round'
+      }, gridG);
+    }
+
+    // 1b. Textmarker-Linien (hinter den Bauteilen; mehrere Farben parallel nebeneinander!)
+    var markG = svgEl('g', { id: 'layer-markers', 'pointer-events': 'none' }, svg);
+    Object.keys(state.markers).forEach(function(k){
+      var cols = state.markers[k];
+      if (!cols || !cols.length) return;
+      var e = EDGE_MAP[k];
+      if (!e) return;
+      var p1 = nodePos(e.r1, e.c1);
+      var p2 = nodePos(e.r2, e.c2);
+      var n = cols.length;
+      // Normalenvektor senkrecht zur Kante für parallele Farblinien
+      var nx = e.horiz ? 0 : 1;
+      var ny = e.horiz ? 1 : 0;
+      var width = (n === 1) ? 14 : (n === 2 ? 8.5 : 6);
+      var spacing = (n === 1) ? 0 : (n === 2 ? 9.5 : 7);
+      for (var mi = 0; mi < n; mi++) {
+        var sp = MARKER_COLORS[cols[mi]];
+        if (!sp) continue;
+        var off = (mi - (n - 1) / 2) * spacing;
+        svgEl('line', {
+          x1: (p1.x + nx * off).toFixed(1),
+          y1: (p1.y + ny * off).toFixed(1),
+          x2: (p2.x + nx * off).toFixed(1),
+          y2: (p2.y + ny * off).toFixed(1),
+          stroke: sp.hex,
+          'stroke-width': width,
+          'stroke-opacity': 0.5,
+          'stroke-linecap': 'round'
+        }, markG);
+      }
+    });
+
+    // 2. Eingebaute Bauteile
+    var compG = svgEl('g', { id: 'layer-comps', 'pointer-events': 'none' }, svg);
+    Object.keys(state.comps).forEach(function(k){
+      var isDragged = dragState && dragState.moved && dragState.fromKey === k;
+      drawComponent(compG, EDGE_MAP[k], state.comps[k], isDragged ? 0.3 : 1);
+    });
+
+    // 3. Eimerchen-Layer (nur im Modell-Modus)
+    bucketLayer = svgEl('g', { id: 'layer-buckets', 'pointer-events': 'none' }, svg);
+    if (state.mode === 'modell') {
+      prepareBuckets();
+    }
+
+    // 4. Raster-Knotenpunkte (Anschlussbuchsen)
+    var nodeG = svgEl('g', { id: 'layer-nodes', 'pointer-events': 'none' }, svg);
+    var r, c;
+    for (r = 0; r < ROWS; r++) {
+      for (c = 0; c < COLS; c++) {
+        var pos = nodePos(r, c);
+        var connected = isNodeConnected(r, c);
+        svgEl('circle', {
+          cx: pos.x, cy: pos.y,
+          r: connected ? 5.5 : 3.5,
+          fill: connected ? '#243847' : '#b7c6ce',
+          stroke: '#ffffff', 'stroke-width': 1.5
+        }, nodeG);
+      }
+    }
+
+    // 5. Schwebendes Bauteil beim Drag
+    if (dragState && dragState.moved) {
+      var ghostG = svgEl('g', { id: 'layer-ghost', 'pointer-events': 'none', opacity: '0.88' }, svg);
+      var pillBg = svgEl('rect', {
+        x: dragState.curX - 44, y: dragState.curY - 18, width: 88, height: 36, rx: 10,
+        fill: '#e5f3ff', stroke: '#1064ac', 'stroke-width': 2
+      }, ghostG);
+      var lbl = svgEl('text', {
+        x: dragState.curX, y: dragState.curY + 5, 'text-anchor': 'middle',
+        'font-size': 13, 'font-weight': '700', fill: '#1064ac'
+      }, ghostG);
+      lbl.textContent = compTitle(dragState.comp).split(' ')[0];
+      if (!pillBg) return;
+    }
+
+    updateStatusBar();
+  }
+
+  function isNodeConnected(r, c){
+    var keys = Object.keys(state.comps);
+    for (var i = 0; i < keys.length; i++) {
+      var e = EDGE_MAP[keys[i]];
+      if ((e.r1 === r && e.c1 === c) || (e.r2 === r && e.c2 === c)) return true;
+    }
+    return false;
+  }
+
+  function drawComponent(parent, edge, comp, alpha){
+    var p1 = nodePos(edge.r1, edge.c1);
+    var p2 = nodePos(edge.r2, edge.c2);
+    var mx = (p1.x + p2.x) / 2;
+    var my = (p1.y + p2.y) / 2;
+    var angle = edge.horiz ? 0 : 90;
+    var selected = (state.selectedKey === edge.key);
+
+    var g = svgEl('g', { 'pointer-events': 'none', opacity: (alpha !== undefined ? alpha : 1) }, parent);
+
+    // Auswahl-Rahmen
+    if (selected) {
+      svgEl('line', {
+        x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+        stroke: '#1064ac', 'stroke-width': 26, 'stroke-opacity': 0.16, 'stroke-linecap': 'round'
+      }, g);
+    }
+
+    var I = state.sim.currents[edge.key] || 0;
+    var U = state.sim.voltages[edge.key] || 0;
+    var P = Math.abs(U * I);
+
+    // Lokales Koordinatensystem: Ursprung = Kantenmitte, Länge = STEP (90), -45 .. +45
+    var sym = svgEl('g', { transform: 'translate(' + mx + ',' + my + ') rotate(' + angle + ')' }, g);
+
+    if (comp.type === 'wire') {
+      svgEl('line', { x1: -45, y1: 0, x2: 45, y2: 0, stroke: '#243847', 'stroke-width': 3.5 }, sym);
+    } else if (comp.type === 'battery') {
+      // dir=1: Plus links (-45), Minus rechts (+45); dir=-1: gespiegelt
+      var sgn = comp.dir;
+      svgEl('line', { x1: -45, y1: 0, x2: -8, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      svgEl('line', { x1: 8, y1: 0, x2: 45, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      // Lange dünne Platte = Plus, kurze dicke Platte = Minus
+      var xPlus = -8 * sgn;
+      var xMinus = 8 * sgn;
+      svgEl('line', { x1: xPlus, y1: -18, x2: xPlus, y2: 18, stroke: '#b42318', 'stroke-width': 2.6 }, sym);
+      svgEl('line', { x1: xMinus, y1: -10, x2: xMinus, y2: 10, stroke: '#1064ac', 'stroke-width': 5 }, sym);
+      // Plus-/Minus-Zeichen lesbar (aufrecht gedreht)
+      var pPlus = svgEl('text', {
+        x: xPlus - 11 * sgn, y: -12, 'text-anchor': 'middle',
+        'font-size': 13, 'font-weight': '700', fill: '#b42318',
+        transform: 'rotate(' + (-angle) + ',' + (xPlus - 11 * sgn) + ',-12)'
+      }, sym);
+      pPlus.textContent = '+';
+      var pMinus = svgEl('text', {
+        x: xMinus + 11 * sgn, y: -12, 'text-anchor': 'middle',
+        'font-size': 14, 'font-weight': '700', fill: '#1064ac',
+        transform: 'rotate(' + (-angle) + ',' + (xMinus + 11 * sgn) + ',-12)'
+      }, sym);
+      pMinus.textContent = '−';
+    } else if (comp.type === 'switch') {
+      svgEl('line', { x1: -45, y1: 0, x2: -16, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      svgEl('line', { x1: 16, y1: 0, x2: 45, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      svgEl('circle', { cx: -16, cy: 0, r: 3.5, fill: '#243847' }, sym);
+      svgEl('circle', { cx: 16, cy: 0, r: 3.5, fill: '#243847' }, sym);
+      if (comp.closed) {
+        svgEl('line', { x1: -16, y1: 0, x2: 16, y2: 0, stroke: '#00766c', 'stroke-width': 3.6 }, sym);
+      } else {
+        svgEl('line', { x1: -16, y1: 0, x2: 13, y2: -16, stroke: '#b42318', 'stroke-width': 3.4, 'stroke-linecap': 'round' }, sym);
+      }
+    } else if (comp.type === 'bulb') {
+      // Standard-Schaltzeichen: Kreis mit X + physikalische Wolfram-Kennlinie (Phi ~ (P/P_n)^2,2)
+      var bOpt = comp.burned ? { pRel: 0, phiRel: 0, eye: 0 } : bulbOptical(P, comp.ratedP);
+      var bright = bOpt.eye;
+      var dimOrange = (!comp.burned && bOpt.pRel >= 0.05 && bOpt.pRel < 0.35);
+      var hotWhite = (!comp.burned && bOpt.pRel > 1.15);
+      if (bright > 0.03) {
+        svgEl('circle', {
+          cx: 0, cy: 0, r: 20 + bright * 17,
+          fill: dimOrange ? '#ff8a00' : (hotWhite ? '#fff59d' : '#ffd54f'),
+          'fill-opacity': (0.14 + bright * 0.56).toFixed(2)
+        }, sym);
+      }
+      svgEl('line', { x1: -45, y1: 0, x2: -17, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      svgEl('line', { x1: 17, y1: 0, x2: 45, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      svgEl('circle', {
+        cx: 0, cy: 0, r: 17,
+        fill: comp.burned ? '#e5e7eb'
+            : (bright > 0.03
+              ? (dimOrange ? ('rgba(255,152,0,' + (0.2 + bright * 0.65).toFixed(2) + ')')
+                : (hotWhite ? 'rgba(255,250,185,0.98)' : ('rgba(255,224,102,' + (0.2 + bright * 0.78).toFixed(2) + ')')))
+              : '#ffffff'),
+        stroke: comp.burned ? '#b42318' : '#243847', 'stroke-width': comp.burned ? 3 : 2.6
+      }, sym);
+      svgEl('line', { x1: -11.5, y1: -11.5, x2: 11.5, y2: 11.5, stroke: comp.burned ? '#b42318' : '#243847', 'stroke-width': 2.3, 'stroke-dasharray': comp.burned ? '4 4' : '' }, sym);
+      svgEl('line', { x1: 11.5, y1: -11.5, x2: -11.5, y2: 11.5, stroke: comp.burned ? '#b42318' : '#243847', 'stroke-width': 2.3, 'stroke-dasharray': comp.burned ? '4 4' : '' }, sym);
+    } else if (comp.type === 'resistor') {
+      var rHot = !comp.burned && P > 1.5;
+      svgEl('line', { x1: -45, y1: 0, x2: -21, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      svgEl('line', { x1: 21, y1: 0, x2: 45, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      svgEl('rect', {
+        x: -21, y: -10, width: 42, height: 20,
+        fill: comp.burned ? '#d6d3d1' : (rHot ? '#fee4e2' : '#ffffff'),
+        stroke: comp.burned ? '#b42318' : (rHot ? '#d92d20' : '#243847'), 'stroke-width': 2.5
+      }, sym);
+      if (comp.burned) {
+        svgEl('line', { x1: -14, y1: -8, x2: 14, y2: 8, stroke: '#b42318', 'stroke-width': 2.5 }, sym);
+      }
+    } else if (comp.type === 'led') {
+      var spec = LED_FARBEN[comp.color] || LED_FARBEN.rot;
+      var iFwd = comp.burned ? 0 : (I * comp.dir);
+      var lOpt = ledOptical(iFwd);
+      var ledBright = lOpt.eye;
+      if (ledBright > 0.02) {
+        svgEl('circle', {
+          cx: 0, cy: 0, r: 17 + ledBright * 15,
+          fill: spec.glow, 'fill-opacity': (0.2 + ledBright * 0.55).toFixed(2)
+        }, sym);
+      }
+      svgEl('line', { x1: -45, y1: 0, x2: -12, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      svgEl('line', { x1: 12, y1: 0, x2: 45, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      var d = comp.dir;
+      svgEl('polygon', {
+        points: (-12 * d) + ',-12 ' + (-12 * d) + ',12 ' + (12 * d) + ',0',
+        fill: comp.burned ? '#374151' : (ledBright > 0.02 ? spec.hex : '#ffffff'),
+        stroke: comp.burned ? '#b42318' : spec.hex, 'stroke-width': 2.4
+      }, sym);
+      svgEl('line', { x1: 12 * d, y1: -12, x2: 12 * d, y2: 12, stroke: comp.burned ? '#b42318' : '#243847', 'stroke-width': 3 }, sym);
+      if (comp.burned) {
+        svgEl('line', { x1: -12, y1: -12, x2: 12, y2: 12, stroke: '#b42318', 'stroke-width': 2.5 }, sym);
+      } else {
+        svgEl('line', { x1: 2, y1: -14, x2: 10, y2: -22, stroke: spec.hex, 'stroke-width': 1.8 }, sym);
+        svgEl('line', { x1: 9, y1: -10, x2: 17, y2: -18, stroke: spec.hex, 'stroke-width': 1.8 }, sym);
+      }
+    } else if (comp.type === 'ammeter' || comp.type === 'voltmeter') {
+      var isA = comp.type === 'ammeter';
+      var mLab = state.meterLabels[edge.key] || { base: isA ? 'A' : 'V', idx: null };
+      var aOver = isA && (comp.burned || Math.abs(I) > ammeterSpec(comp).maxA);
+      var vOver = !isA && (Math.abs(U) > voltmeterSpec(comp).maxV + 0.005);
+      var warnM = aOver || vOver;
+      svgEl('line', { x1: -45, y1: 0, x2: -18, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      svgEl('line', { x1: 18, y1: 0, x2: 45, y2: 0, stroke: '#243847', 'stroke-width': 3 }, sym);
+      svgEl('circle', {
+        cx: 0, cy: 0, r: 18,
+        fill: warnM ? '#fee4e2' : (isA ? '#e5f3ff' : '#fff0d9'),
+        stroke: warnM ? '#b42318' : (isA ? '#1064ac' : '#995900'),
+        'stroke-width': warnM ? 3.5 : 2.6
+      }, sym);
+      var letter = svgEl('text', {
+        x: 0, y: 5, 'text-anchor': 'middle',
+        'font-size': 14, 'font-weight': '800',
+        fill: warnM ? '#b42318' : (isA ? '#1064ac' : '#995900'),
+        transform: 'rotate(' + (-angle) + ',0,0)'
+      }, sym);
+      if (comp.burned) {
+        letter.textContent = 'A!';
+      } else {
+        letter.textContent = mLab.base;
+        if (mLab.idx !== null) {
+          var sub = svgEl('tspan', { dy: '3.5', 'font-size': '10' }, letter);
+          sub.textContent = String(mLab.idx);
+        }
+      }
+    }
+
+    // Werte-Etikett neben dem Bauteil (immer aufrecht)
+    if (state.showValues && comp.type !== 'wire') {
+      var label = '';
+      if (comp.burned) label = (comp.type === 'ammeter') ? 'Sicherung durch!' : ((comp.type === 'battery') ? 'überhitzt!' : 'durchgebrannt!');
+      else if (comp.type === 'battery') {
+        if (comp.realMode) {
+          var bpL = batteryParams(comp);
+          var pct = Math.round(Math.max(0, (comp.soc !== undefined ? comp.soc : 1)) * 100);
+          label = bpL.empty ? 'leer (0 %)' : (formatVoltage(U) + ' · ' + pct + '%');
+        } else {
+          label = fmtNum(comp.voltage, 1) + ' V';
+        }
+      }
+      else if (comp.type === 'resistor') label = comp.resistance + ' Ω';
+      else if (comp.type === 'bulb') label = edge.horiz ? formatPower(P) : (fmtNum(comp.ratedV || 6, 1) + 'V/' + fmtNum(comp.ratedP || 2, (comp.ratedP || 2) < 10 ? 1 : 0) + 'W · ' + formatPower(P));
+      else if (comp.type === 'led') label = (LED_FARBEN[comp.color] ? LED_FARBEN[comp.color].name : 'LED') + ' (' + formatCurrent(I * comp.dir > 0 ? I : 0) + ')';
+      else if (comp.type === 'ammeter') label = formatAmmeterReading(I, comp.range || '1A');
+      else if (comp.type === 'voltmeter') label = formatVoltmeterReading(U, comp.range || '20V');
+      else if (comp.type === 'switch') label = comp.closed ? 'zu' : 'offen';
+
+      if (label) {
+        var lx = edge.horiz ? mx : (mx + 26);
+        var ly = edge.horiz ? (my + 31) : (my + 4);
+        var anchor = edge.horiz ? 'middle' : 'start';
+        var bgCol = comp.burned ? '#fee4e2'
+                  : ((comp.type === 'ammeter') ? '#e5f3ff'
+                  : ((comp.type === 'voltmeter') ? '#fff0d9' : '#ffffff'));
+        var txtCol = comp.burned ? '#b42318'
+                   : ((comp.type === 'ammeter') ? '#1064ac'
+                   : ((comp.type === 'voltmeter') ? '#995900' : '#243847'));
+        var tEl = svgEl('text', {
+          x: lx, y: ly, 'text-anchor': anchor,
+          'font-size': 12.5, 'font-weight': '700', fill: txtCol,
+          stroke: bgCol, 'stroke-width': 3.5, 'paint-order': 'stroke'
+        }, g);
+        tEl.textContent = label;
+      }
+    }
+  }
+
+  /* =========================================================================
+     7. EIMERCHEN-MODELL (ANIMATION ENTLANG ALLER STROMZWEIGE)
+     ========================================================================= */
+  function prepareBuckets(){
+    var keys = Object.keys(state.comps);
+    var spanV = Math.max(0.1, state.sim.maxV - state.sim.minV);
+
+    keys.forEach(function(k){
+      var comp = state.comps[k];
+      if (comp.type === 'voltmeter') return; // Voltmeter zieht praktisch keinen Strom
+      if (comp.type === 'switch' && !comp.closed) return;
+
+      var e = EDGE_MAP[k];
+      var I = state.sim.currents[k] || 0; // konventionell n1 -> n2
+      var absI = Math.abs(I);
+
+      // Elektronen fließen entgegengesetzt zur technischen Stromrichtung:
+      // Wenn I > 0 (techn. n1 -> n2), fließen Elektronen von n2 nach n1.
+      var pStart = nodePos(e.r1, e.c1);
+      var pEnd = nodePos(e.r2, e.c2);
+      var vStart = state.sim.potentials[e.r1 + ',' + e.c1] || 0;
+      var vEnd = state.sim.potentials[e.r2 + ',' + e.c2] || 0;
+
+      if (I > 0) {
+        var tp = pStart; pStart = pEnd; pEnd = tp;
+        var tv = vStart; vStart = vEnd; vEnd = tv;
+      }
+
+      // Anzahl der Eimerchen pro Kante (1 bei kleinem Strom, bis 3 bei großem Strom)
+      var count = absI < 0.0005 ? 1 : (absI < 0.06 ? 1 : (absI < 0.35 ? 2 : 3));
+      // Geschwindigkeit (Kantenlängen pro Sekunde), logarithmisch-sanft skaliert
+      var speed = absI < 0.0005 ? 0 : Math.min(2.2, 0.14 + 0.55 * Math.pow(absI, 0.45));
+
+      for (var bi = 0; bi < count; bi++) {
+        var grp = svgEl('g', {}, bucketLayer);
+        // Eimerkörper (kleines Trapez)
+        svgEl('path', {
+          d: 'M -6,-5 L 6,-5 L 4.5,6 L -4.5,6 Z',
+          fill: '#ffffff', stroke: '#5c3c00', 'stroke-width': 1.5
+        }, grp);
+        // Füllung (wird dynamisch in Höhe angepasst)
+        var fillRect = svgEl('rect', {
+          x: -4.4, y: -4, width: 8.8, height: 9, rx: 1,
+          fill: '#f59e0b'
+        }, grp);
+        // Henkel
+        svgEl('path', {
+          d: 'M -5,-5 Q 0,-10 5,-5',
+          fill: 'none', stroke: '#5c3c00', 'stroke-width': 1.2
+        }, grp);
+
+        bucketItems.push({
+          grp: grp,
+          fillRect: fillRect,
+          x1: pStart.x, y1: pStart.y,
+          x2: pEnd.x, y2: pEnd.y,
+          // Energie pro Elektron: am Minuspol (niedriges Potential) RANDVOLL (1.0),
+          // am Pluspol (hohes Potential) LEER (0.08)!
+          fillStart: 1 - (vStart - state.sim.minV) / spanV,
+          fillEnd: 1 - (vEnd - state.sim.minV) / spanV,
+          phase: bi / count,
+          speed: speed
+        });
+      }
+    });
+    stepBuckets(0);
+  }
+
+  function stepBuckets(dt){
+    for (var i = 0; i < bucketItems.length; i++) {
+      var b = bucketItems[i];
+      b.phase = (b.phase + b.speed * dt) % 1;
+      var t = b.phase;
+      var x = b.x1 + (b.x2 - b.x1) * t;
+      var y = b.y1 + (b.y2 - b.y1) * t;
+      b.grp.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')');
+
+      var lvl = b.fillStart + (b.fillEnd - b.fillStart) * t;
+      lvl = Math.max(0.06, Math.min(1, lvl));
+      var h = 9.2 * lvl;
+      b.fillRect.setAttribute('y', (5.2 - h).toFixed(1));
+      b.fillRect.setAttribute('height', h.toFixed(1));
+    }
+  }
+
+  var lastTime = 0;
+  var batAccum = 0;
+
+  function stepRealBatteries(dt){
+    var anyReal = false;
+    var needRedraw = false;
+    // Standard: Echtzeit (dt / 3600 h); optional Zeitraffer (1 s = 30 min = 0.5 h)
+    var simHours = state.fastTime ? (dt * 0.5) : (dt / 3600);
+
+    Object.keys(state.comps).forEach(function(k){
+      var c = state.comps[k];
+      if (c.type !== 'battery' || !c.realMode) return;
+      anyReal = true;
+      var bp = batteryParams(c);
+      var sp = bp.spec;
+      var I = Math.abs(state.sim.currents[k] || 0);
+
+      if (!c.burned && I > 0.0005 && (c.soc === undefined ? 1 : c.soc) > 0) {
+        var oldPct = Math.round((c.soc !== undefined ? c.soc : 1) * 100);
+        var dSoc = (I * simHours) / sp.ah;
+        c.soc = Math.max(0, (c.soc !== undefined ? c.soc : 1) - dSoc);
+        var newPct = Math.round(c.soc * 100);
+        if (state.fastTime || newPct !== oldPct) needRedraw = true;
+      }
+
+      // Thermisches Modell: Erwärmung durch P_i = I^2 * R_i, langsame Abkühlung auf 22 °C
+      var pInt = c.burned ? 0 : (I * I * bp.ri);
+      var tCur = (c.temp !== undefined) ? c.temp : 22;
+      var tTarget = 22 + pInt * sp.cTherm;
+      var tau = (tTarget > tCur) ? 1.8 : 4.0;
+      var tNext = tCur + (tTarget - tCur) * Math.min(1, dt / tau);
+      if (Math.abs(tNext - tCur) > 0.05) {
+        c.temp = tNext;
+        needRedraw = true;
+      }
+      if (!c.burned && c.temp >= 85) {
+        needRedraw = true;
+      }
+    });
+
+    if (anyReal && needRedraw) {
+      solveCircuit();
+      drawBoard();
+      renderInspector();
+      renderMeasPanel();
+    }
+  }
+
+  function animate(ts){
+    if (!lastTime) lastTime = ts;
+    var dt = Math.min(0.05, (ts - lastTime) / 1000);
+    lastTime = ts;
+    if (state.mode === 'modell' && bucketItems.length) {
+      stepBuckets(dt);
+    }
+    batAccum += dt;
+    if (batAccum >= 0.25) {
+      stepRealBatteries(batAccum);
+      batAccum = 0;
+    }
+    window.requestAnimationFrame(animate);
+  }
+
+  /* =========================================================================
+     8. INTERAKTION: WERKZEUGE, DRAG & DROP, 90°-DREHEN, INSPEKTOR
+     ========================================================================= */
+  function rotateSelected90(){
+    var key = state.selectedKey;
+    if (!key || !state.comps[key]) return;
+    var e = EDGE_MAP[key];
+    var comp = state.comps[key];
+
+    // Mögliche 90°-geschwenkte Nachbarkanten am selben Knoten sammeln
+    var candidates = [];
+    if (e.horiz) {
+      // waagerecht (r, c)-(r, c+1) -> senkrechte Kanten an (r,c) oder (r,c+1)
+      if (e.r1 + 1 < ROWS) candidates.push(edgeKey(e.r1, e.c1, e.r1 + 1, e.c1));
+      if (e.r1 - 1 >= 0)   candidates.push(edgeKey(e.r1 - 1, e.c1, e.r1, e.c1));
+      if (e.r1 + 1 < ROWS) candidates.push(edgeKey(e.r1, e.c2, e.r1 + 1, e.c2));
+      if (e.r1 - 1 >= 0)   candidates.push(edgeKey(e.r1 - 1, e.c2, e.r1, e.c2));
+    } else {
+      // senkrecht (r, c)-(r+1, c) -> waagerechte Kanten an (r,c) oder (r+1,c)
+      if (e.c1 + 1 < COLS) candidates.push(edgeKey(e.r1, e.c1, e.r1, e.c1 + 1));
+      if (e.c1 - 1 >= 0)   candidates.push(edgeKey(e.r1, e.c1 - 1, e.r1, e.c1));
+      if (e.c1 + 1 < COLS) candidates.push(edgeKey(e.r2, e.c1, e.r2, e.c1 + 1));
+      if (e.c1 - 1 >= 0)   candidates.push(edgeKey(e.r2, e.c1 - 1, e.r2, e.c1));
+    }
+
+    // Zuerst freie Kante bevorzugen, sonst Kante mit Draht/anderem Bauteil (Platztausch!)
+    var target = null;
+    var i;
+    for (i = 0; i < candidates.length; i++) {
+      if (!state.comps[candidates[i]]) { target = candidates[i]; break; }
+    }
+    if (!target) {
+      for (i = 0; i < candidates.length; i++) {
+        if (state.comps[candidates[i]] && state.comps[candidates[i]].type === 'wire') { target = candidates[i]; break; }
+      }
+    }
+    if (!target && candidates.length) target = candidates[0];
+    if (!target) return;
+
+    pushHistory();
+
+    // Bei gepolten Bauteilen (Batterie/LED) beim Wechsel senkrecht->waagerecht auch Polung weiterdrehen (0->90->180->270)
+    if (!e.horiz && (comp.type === 'battery' || comp.type === 'led')) {
+      comp.dir = comp.dir === 1 ? -1 : 1;
+    }
+
+    var other = state.comps[target];
+    state.comps[target] = comp;
+    if (other) {
+      state.comps[key] = other;
+    } else {
+      delete state.comps[key];
+    }
+    state.selectedKey = target;
+    recalcAndRender();
+  }
+
+  function moveOrSwapEdge(fromKey, toKey){
+    if (!fromKey || !toKey || fromKey === toKey) return;
+    var comp = state.comps[fromKey];
+    if (!comp) return;
+    pushHistory();
+    var targetComp = state.comps[toKey];
+    state.comps[toKey] = comp;
+    if (targetComp) {
+      state.comps[fromKey] = targetComp; // Smart-Swap (z. B. Draht schließt die alte Lücke)
+    } else {
+      delete state.comps[fromKey];
+    }
+    state.selectedKey = toKey;
+    recalcAndRender();
+  }
+
+  function applyMarkerToEdge(key, colorKey, addMode){
+    var arr = state.markers[key] ? state.markers[key].slice() : [];
+    var idx = arr.indexOf(colorKey);
+    if (addMode) {
+      if (idx < 0) arr.push(colorKey);
+    } else {
+      if (idx >= 0) arr.splice(idx, 1);
+    }
+    if (arr.length) state.markers[key] = arr;
+    else delete state.markers[key];
+  }
+
+  svg.addEventListener('pointerdown', function(ev){
+    var pt = clientToSvg(ev.clientX, ev.clientY);
+    var key = nearestEdge(pt);
+    if (!key) {
+      state.selectedKey = null;
+      renderInspector();
+      drawBoard();
+      return;
+    }
+
+    // Textmarker-Modus: Kante direkt einfärben (oder ausradieren) und durch Ziehen weiterzeichnen!
+    if (state.tool.indexOf('marker_') === 0) {
+      var colKey = state.tool.slice(7);
+      var curArr = state.markers[key] || [];
+      var addMode = (curArr.indexOf(colKey) < 0);
+      pushHistory();
+      applyMarkerToEdge(key, colKey, addMode);
+      markerStroke = { pointerId: ev.pointerId, color: colKey, addMode: addMode, touched: {} };
+      markerStroke.touched[key] = true;
+      try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
+      drawBoard();
+      return;
+    }
+
+    // Im Entfernen-Modus direkt löschen (kein Drag)
+    if (state.tool === 'erase') {
+      onEdgeClick(key);
+      return;
+    }
+
+    // Wenn ein Bauteil an dieser Kante liegt: Drag vorbereiten (funktioniert im Auswählen-Modus UND bei bereits ausgewähltem Bauteil)
+    if (state.comps[key] && (state.tool === 'select' || state.selectedKey === key)) {
+      dragState = {
+        pointerId: ev.pointerId,
+        fromKey: key,
+        comp: state.comps[key],
+        startX: pt.x,
+        startY: pt.y,
+        curX: pt.x,
+        curY: pt.y,
+        targetKey: key,
+        moved: false
+      };
+      try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
+      return;
+    }
+
+    onEdgeClick(key);
+  });
+
+  svg.addEventListener('pointermove', function(ev){
+    if (markerStroke && ev.pointerId === markerStroke.pointerId) {
+      var mpt = clientToSvg(ev.clientX, ev.clientY);
+      var mkey = nearestEdge(mpt);
+      if (mkey && !markerStroke.touched[mkey]) {
+        markerStroke.touched[mkey] = true;
+        applyMarkerToEdge(mkey, markerStroke.color, markerStroke.addMode);
+        drawBoard();
+      }
+      return;
+    }
+    if (!dragState || ev.pointerId !== dragState.pointerId) return;
+    var pt = clientToSvg(ev.clientX, ev.clientY);
+    dragState.curX = pt.x;
+    dragState.curY = pt.y;
+    if (!dragState.moved && Math.hypot(pt.x - dragState.startX, pt.y - dragState.startY) > 10) {
+      dragState.moved = true;
+    }
+    if (dragState.moved) {
+      dragState.targetKey = nearestEdge(pt);
+      drawBoard();
+    }
+  });
+
+  function finishDrag(ev){
+    if (markerStroke && ev.pointerId === markerStroke.pointerId) {
+      markerStroke = null;
+      try { svg.releasePointerCapture(ev.pointerId); } catch (e) {}
+      return;
+    }
+    if (!dragState || ev.pointerId !== dragState.pointerId) return;
+    var ds = dragState;
+    dragState = null;
+    try { svg.releasePointerCapture(ev.pointerId); } catch (e) {}
+    if (ds.moved) {
+      if (ds.targetKey && ds.targetKey !== ds.fromKey) {
+        moveOrSwapEdge(ds.fromKey, ds.targetKey);
+      } else {
+        drawBoard();
+      }
+    } else {
+      onEdgeClick(ds.fromKey);
+    }
+  }
+  svg.addEventListener('pointerup', finishDrag);
+  svg.addEventListener('pointercancel', finishDrag);
+
+  function onEdgeClick(key){
+    var existing = state.comps[key];
+
+    if (state.tool === 'erase') {
+      if (existing) {
+        pushHistory();
+        delete state.comps[key];
+        if (state.selectedKey === key) state.selectedKey = null;
+        recalcAndRender();
+      }
+      return;
+    }
+
+    if (state.tool === 'select') {
+      if (existing) {
+        // Schalter direkt per Einzeltipp umlegen & auswählen
+        if (existing.type === 'switch') {
+          pushHistory();
+          existing.closed = !existing.closed;
+        }
+        state.selectedKey = key;
+        recalcAndRender();
+      } else {
+        state.selectedKey = null;
+        renderInspector();
+        drawBoard();
+      }
+      return;
+    }
+
+    // Bauteil einsetzen oder (bei gleichem Typ) auswählen / umschalten
+    var placedTool = state.tool;
+    if (existing && existing.type === state.tool) {
+      if (existing.type === 'switch') {
+        pushHistory();
+        existing.closed = !existing.closed;
+      }
+      state.selectedKey = key;
+    } else {
+      pushHistory();
+      state.comps[key] = createComp(state.tool);
+      state.selectedKey = key;
+    }
+    if (placedTool !== 'wire') {
+      setTool('select');
+    }
+    recalcAndRender();
+  }
+
+  function renderInspector(){
+    var titleEl = document.getElementById('insp-titel');
+    var actEl = document.getElementById('insp-actions');
+    var ctrlEl = document.getElementById('insp-ctrl');
+    var measEl = document.getElementById('insp-meas');
+
+    actEl.innerHTML = '';
+    ctrlEl.innerHTML = '';
+
+    var key = state.selectedKey;
+    var comp = key ? state.comps[key] : null;
+    if (!comp) {
+      titleEl.textContent = 'Kein Bauteil ausgewählt';
+      measEl.textContent = 'Tippe auf ein eingebautes Bauteil (oder wähle „Auswählen / Werte“), um Werte einzustellen, die Polung zu drehen oder Schalter umzulegen.';
+      return;
+    }
+
+    var mLabTitle = state.meterLabels[key] ? (' ' + state.meterLabels[key].text) : '';
+    titleEl.textContent = compTitle(comp) + mLabTitle + (comp.burned ? ' (defekt / durchgebrannt)' : '');
+
+    // Reparieren-Button falls durchgebrannt
+    if (comp.burned) {
+      var btnFix = document.createElement('button');
+      btnFix.type = 'button';
+      btnFix.textContent = (comp.type === 'ammeter') ? '🔧 Sicherung' : ((comp.type === 'battery') ? '🔋 Neue Batterie' : '🔧 Reparatur');
+      btnFix.onclick = function(){
+        pushHistory();
+        comp.burned = false;
+        comp.burnReason = '';
+        if (comp.type === 'battery') { comp.soc = 1.0; comp.temp = 22; }
+        recalcAndRender();
+      };
+      actEl.appendChild(btnFix);
+    }
+
+    // 90°-Drehen-Button für JEDES ausgewählte Bauteil
+    var btnRot = document.createElement('button');
+    btnRot.type = 'button';
+    btnRot.textContent = '↻ 90° drehen';
+    btnRot.onclick = function(){ rotateSelected90(); };
+    actEl.appendChild(btnRot);
+
+    // Dreh-/Umpol-Button für Batterie & LED
+    if (comp.type === 'battery' || comp.type === 'led') {
+      var btnFlip = document.createElement('button');
+      btnFlip.type = 'button';
+      btnFlip.textContent = '⇄ Umpolen';
+      btnFlip.onclick = function(){
+        pushHistory();
+        comp.dir = comp.dir === 1 ? -1 : 1;
+        recalcAndRender();
+      };
+      actEl.appendChild(btnFlip);
+    }
+
+    // Löschen-Button
+    var btnDel = document.createElement('button');
+    btnDel.type = 'button';
+    btnDel.className = 'btn-danger';
+    btnDel.textContent = '✕ Bauteil entfernen';
+    btnDel.onclick = function(){
+      pushHistory();
+      delete state.comps[key];
+      state.selectedKey = null;
+      recalcAndRender();
+    };
+    actEl.appendChild(btnDel);
+
+    // Spezifische Wert-Regler
+    if (comp.type === 'battery') {
+      var modeRow = document.createElement('div');
+      modeRow.className = 'bar-group';
+      modeRow.style.width = '100%';
+      var mLbl = document.createElement('span');
+      mLbl.innerHTML = '<strong>Modus:</strong>';
+      modeRow.appendChild(mLbl);
+
+      var bIdeal = document.createElement('button');
+      bIdeal.type = 'button';
+      bIdeal.setAttribute('aria-pressed', !comp.realMode ? 'true' : 'false');
+      bIdeal.textContent = 'Ideal (frei einstellbar)';
+      bIdeal.onclick = function(){
+        pushHistory();
+        comp.realMode = false;
+        comp.burned = false;
+        comp.burnReason = '';
+        recalcAndRender();
+      };
+      var bReal = document.createElement('button');
+      bReal.type = 'button';
+      bReal.setAttribute('aria-pressed', comp.realMode ? 'true' : 'false');
+      bReal.textContent = '🔋 Realmodus (Rᵢ, Kapazität, Hitze)';
+      bReal.onclick = function(){
+        pushHistory();
+        comp.realMode = true;
+        if (!comp.batType) comp.batType = 'flach';
+        if (comp.soc === undefined) comp.soc = 1.0;
+        if (comp.temp === undefined) comp.temp = 22;
+        recalcAndRender();
+      };
+      modeRow.appendChild(bIdeal);
+      modeRow.appendChild(bReal);
+      ctrlEl.appendChild(modeRow);
+
+      if (!comp.realMode) {
+        addSliderControl(ctrlEl, 'Spannung U:', 0.5, 12.0, 0.1, comp.voltage, function(val){
+          return fmtNum(val, 1) + ' V';
+        }, function(val){
+          comp.voltage = val;
+          recalcAndRender();
+        });
+      } else {
+        var tRow = document.createElement('div');
+        tRow.className = 'bar-group';
+        tRow.style.width = '100%';
+        var tLbl = document.createElement('span');
+        tLbl.innerHTML = '<strong>Batterietyp:</strong>';
+        tRow.appendChild(tLbl);
+        ['aa', 'a', 'flach', 'block', 'auto'].forEach(function(tk){
+          var sp = BATTERY_TYPES[tk];
+          var tb = document.createElement('button');
+          tb.type = 'button';
+          tb.setAttribute('aria-pressed', (comp.batType || 'flach') === tk ? 'true' : 'false');
+          tb.textContent = sp.name;
+          tb.onclick = function(){
+            pushHistory();
+            comp.batType = tk;
+            comp.voltage = sp.u0;
+            comp.soc = 1.0;
+            comp.temp = 22;
+            comp.burned = false;
+            comp.burnReason = '';
+            recalcAndRender();
+          };
+          tRow.appendChild(tb);
+        });
+        var bFast = document.createElement('button');
+        bFast.type = 'button';
+        bFast.setAttribute('aria-pressed', state.fastTime ? 'true' : 'false');
+        bFast.textContent = state.fastTime ? '⏩ Zeitraffer an (1 s = 30 min)' : '⏱ Echtzeit (Zeitraffer aus)';
+        bFast.onclick = function(){
+          state.fastTime = !state.fastTime;
+          renderInspector();
+        };
+        tRow.appendChild(bFast);
+        var bNew = document.createElement('button');
+        bNew.type = 'button';
+        bNew.textContent = '🔋 Voll laden';
+        bNew.onclick = function(){
+          pushHistory();
+          comp.soc = 1.0;
+          comp.temp = 22;
+          comp.burned = false;
+          comp.burnReason = '';
+          recalcAndRender();
+        };
+        tRow.appendChild(bNew);
+        ctrlEl.appendChild(tRow);
+      }
+    } else if (comp.type === 'bulb') {
+      addSliderControl(ctrlEl, 'Nennspannung Uₙ:', 1.0, 12.0, 0.1, comp.ratedV || 6.0, function(val){
+        return fmtNum(val, 1) + ' V';
+      }, function(val){
+        comp.ratedV = val;
+        recalcAndRender();
+      });
+      addSliderControl(ctrlEl, 'Nennleistung Pₙ:', 0.5, 60.0, 0.5, comp.ratedP || 2.0, function(val){
+        return fmtNum(val, val < 10 ? 1 : 0) + ' W';
+      }, function(val){
+        comp.ratedP = val;
+        recalcAndRender();
+      });
+      var preRow = document.createElement('div');
+      preRow.className = 'bar-group';
+      preRow.style.width = '100%';
+      preRow.style.marginTop = '4px';
+      var preLbl = document.createElement('span');
+      preLbl.innerHTML = '<strong>Typische Lampen:</strong>';
+      preRow.appendChild(preLbl);
+      BULB_PRESETS.forEach(function(bp){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = bp.label;
+        b.onclick = function(){
+          pushHistory();
+          comp.ratedV = bp.u;
+          comp.ratedP = bp.p;
+          comp.burned = false;
+          comp.burnReason = '';
+          recalcAndRender();
+        };
+        preRow.appendChild(b);
+      });
+      ctrlEl.appendChild(preRow);
+    } else if (comp.type === 'resistor') {
+      addSliderControl(ctrlEl, 'Widerstand R:', 10, 1000, 10, comp.resistance, function(val){
+        return val + ' Ω';
+      }, function(val){
+        comp.resistance = val;
+        recalcAndRender();
+      });
+    } else if (comp.type === 'switch') {
+      var btnSw = document.createElement('button');
+      btnSw.type = 'button';
+      btnSw.textContent = comp.closed ? '🔓 Schalter öffnen' : '🔒 Schalter schließen';
+      btnSw.onclick = function(){
+        pushHistory();
+        comp.closed = !comp.closed;
+        recalcAndRender();
+      };
+      ctrlEl.appendChild(btnSw);
+    } else if (comp.type === 'led') {
+      var lbl = document.createElement('span');
+      lbl.innerHTML = '<strong>LED-Farbe (Schwellenspannung):</strong>';
+      ctrlEl.appendChild(lbl);
+      Object.keys(LED_FARBEN).forEach(function(ck){
+        var sp = LED_FARBEN[ck];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', comp.color === ck ? 'true' : 'false');
+        b.textContent = sp.name + ' (' + fmtNum(sp.uf, 1) + ' V)';
+        b.onclick = function(){
+          pushHistory();
+          comp.color = ck;
+          recalcAndRender();
+        };
+        ctrlEl.appendChild(b);
+      });
+    } else if (comp.type === 'ammeter') {
+      var curRange = comp.range || '1A';
+      var rLbl = document.createElement('span');
+      rLbl.innerHTML = '<strong>Messbereich:</strong>';
+      ctrlEl.appendChild(rLbl);
+      ['1mA', '1A', '10A'].forEach(function(rk){
+        var sp = AMMETER_RANGES[rk];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', curRange === rk ? 'true' : 'false');
+        b.textContent = sp.label;
+        b.onclick = function(){
+          pushHistory();
+          comp.range = rk;
+          recalcAndRender();
+        };
+        ctrlEl.appendChild(b);
+      });
+      var infoA = document.createElement('span');
+      infoA.style.width = '100%';
+      infoA.innerHTML = '<strong>Merksatz:</strong> Sehr kleiner Innenwiderstand (' + fmtNum(ammeterSpec(comp).r, 2) + ' Ω) – immer <strong>in Reihe</strong> schalten, nie parallel (sonst brennt die Sicherung durch!).';
+      ctrlEl.appendChild(infoA);
+    } else if (comp.type === 'voltmeter') {
+      var curVRange = comp.range || '20V';
+      var vLbl = document.createElement('span');
+      vLbl.innerHTML = '<strong>Messbereich:</strong>';
+      ctrlEl.appendChild(vLbl);
+      ['2V', '20V'].forEach(function(vk){
+        var sp = VOLTMETER_RANGES[vk];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', curVRange === vk ? 'true' : 'false');
+        b.textContent = sp.label;
+        b.onclick = function(){
+          pushHistory();
+          comp.range = vk;
+          recalcAndRender();
+        };
+        ctrlEl.appendChild(b);
+      });
+      var infoV = document.createElement('span');
+      infoV.style.width = '100%';
+      infoV.innerHTML = '<strong>Merksatz:</strong> Sehr großer Innenwiderstand (10 MΩ) – immer <strong>parallel</strong> zum Bauteil schalten (in Reihe sperrt es den Stromfluss).';
+      ctrlEl.appendChild(infoV);
+    }
+
+    // Aktuelle Messwerte + realistischer Zustand am Bauteil (jede Einheit umbruchsicher)
+    var I = state.sim.currents[key] || 0;
+    var U = state.sim.voltages[key] || 0;
+    var P = Math.abs(U * I);
+    var iText = (comp.type === 'ammeter' && !comp.burned)
+      ? formatAmmeterReading(I, comp.range || '1A')
+      : formatCurrent(I);
+    var uText = (comp.type === 'voltmeter')
+      ? formatVoltmeterReading(U, comp.range || '20V')
+      : formatVoltage(U);
+    var items = [
+      'Aktuell: <strong>U = ' + uText + '</strong>',
+      '<strong>I = ' + iText + '</strong>',
+      '<strong>P = ' + formatPower(P) + '</strong>'
+    ];
+    if (comp.burned) {
+      items.push('<strong style="color:#b42318">' + (comp.burnReason || 'Durchgebrannt – Stromkreis unterbrochen.') + '</strong>');
+    } else if (comp.type === 'battery' && comp.realMode) {
+      var bpI = batteryParams(comp);
+      var spI = bpI.spec;
+      var pctI = Math.round(Math.max(0, (comp.soc !== undefined ? comp.soc : 1)) * 100);
+      var capStr = spI.ah >= 10 ? (fmtNum(spI.ah, 0) + ' Ah') : (Math.round(spI.ah * 1000) + ' mAh');
+      var tVal = Math.round(comp.temp !== undefined ? comp.temp : 22);
+      var remAh = spI.ah * Math.max(0, (comp.soc !== undefined ? comp.soc : 1));
+      var absI = Math.abs(I);
+      var laufzeit = '∞';
+      if (absI > 0.0005 && remAh > 0) {
+        var hRem = remAh / absI;
+        if (hRem >= 2) laufzeit = 'ca. ' + fmtNum(hRem, hRem < 10 ? 1 : 0) + ' Std.';
+        else if (hRem * 60 >= 2) laufzeit = 'ca. ' + Math.round(hRem * 60) + ' min';
+        else laufzeit = 'ca. ' + Math.max(1, Math.round(hRem * 3600)) + ' s';
+      } else if (remAh <= 0) {
+        laufzeit = '0 min';
+      }
+      items.push('Typ: ' + spI.name + ' (' + capStr + ')');
+      items.push('Rᵢ ≈ ' + fmtNum(bpI.ri, 2) + ' Ω');
+      items.push('Ladung: ' + (pctI <= 15 ? '<strong style="color:#b42318">' + pctI + ' %</strong>' : '<strong>' + pctI + ' %</strong>'));
+      items.push('Restlaufzeit: ' + laufzeit);
+      items.push('Temperatur: ' + (tVal >= 55 ? '<strong style="color:#b42318">' + tVal + ' °C (heiß!)</strong>' : (tVal + ' °C')));
+    } else if (comp.type === 'led') {
+      var ledSpec = LED_FARBEN[comp.color] || LED_FARBEN.rot;
+      var uPol = U * comp.dir;
+      var lInfo = ledOptical(I * comp.dir);
+      if (uPol < -0.2) items.push('<strong style="color:#995900">Gesperrt (falsche Polung – nutze ⇄ Umpolen)</strong>');
+      else if (uPol < ledSpec.uf) items.push('Unter Schwellenspannung (' + fmtNum(ledSpec.uf, 1) + ' V) – dunkel');
+      else {
+        items.push('Lichtstrom: ca. ' + Math.round(lInfo.phiRel * 100) + ' %');
+        if (I * comp.dir < 0.005) items.push('Leuchtet schwach (geringer Strom)');
+        else if (I * comp.dir <= 0.03) items.push('<strong style="color:#00766c">Optimaler Bereich (5–25 mA)</strong>');
+        else items.push('<strong style="color:#b42318">Warnung: Strom sehr hoch (max. 45 mA!)</strong>');
+      }
+    } else if (comp.type === 'bulb') {
+      var pNenn = Math.max(0.2, comp.ratedP || 2.0);
+      var uNenn = comp.ratedV || 6.0;
+      var rCalc = bulbResistance(comp);
+      var bInfo = bulbOptical(P, pNenn);
+      items.push('Nennwerte: ' + fmtNum(uNenn, 1) + ' V / ' + fmtNum(pNenn, pNenn < 10 ? 1 : 0) + ' W (R ≈ ' + fmtNum(rCalc, rCalc < 10 ? 2 : 1) + ' Ω)');
+      items.push('Lichtstrom: ca. ' + Math.round(bInfo.phiRel * 100) + ' %');
+      if (bInfo.pRel < 0.05) items.push('Dunkel (Spannung zu gering)');
+      else if (bInfo.pRel < 0.35) items.push('<strong style="color:#995900">Glimmt nur schwach (weit unter Nennspannung)</strong>');
+      else if (bInfo.pRel < 0.80) items.push('<strong style="color:#995900">Leuchtet dunkler (unter Nennspannung)</strong>');
+      else if (bInfo.pRel <= 1.15) items.push('<strong style="color:#00766c">Leuchtet normal (im Nennbereich)</strong>');
+      else items.push('<strong style="color:#b42318">Zu hell / überlastet (brennt ab ' + formatPower(pNenn * 1.5) + ' durch!)</strong>');
+    }
+    measEl.innerHTML = items.map(function(txt){ return '<span class="meas-item">' + txt + '</span>'; }).join('');
+  }
+
+  function addSliderControl(host, labelText, min, max, step, value, fmtFn, onChange){
+    var lbl = document.createElement('label');
+    lbl.innerHTML = '<strong>' + labelText + '</strong>';
+    var btnMinus = document.createElement('button');
+    btnMinus.type = 'button'; btnMinus.textContent = '−'; btnMinus.setAttribute('aria-label', 'Wert verringern');
+    var rng = document.createElement('input');
+    rng.type = 'range'; rng.min = min; rng.max = max; rng.step = step; rng.value = value;
+    rng.setAttribute('aria-label', labelText);
+    var btnPlus = document.createElement('button');
+    btnPlus.type = 'button'; btnPlus.textContent = '+'; btnPlus.setAttribute('aria-label', 'Wert erhöhen');
+    var badge = document.createElement('span');
+    badge.className = 'val-badge';
+    badge.textContent = fmtFn(value);
+
+    function apply(v, fromSlider){
+      var clamped = Math.max(min, Math.min(max, Math.round(v / step) * step));
+      clamped = Math.round(clamped * 1000) / 1000;
+      if (clamped !== parseFloat(value)) pushHistory(fromSlider ? 700 : 0);
+      value = clamped;
+      rng.value = clamped;
+      badge.textContent = fmtFn(clamped);
+      onChange(clamped);
+    }
+    rng.oninput = function(){ apply(parseFloat(rng.value), true); };
+    btnMinus.onclick = function(){ apply(parseFloat(rng.value) - step, false); };
+    btnPlus.onclick = function(){ apply(parseFloat(rng.value) + step, false); };
+
+    host.appendChild(lbl);
+    host.appendChild(btnMinus);
+    host.appendChild(rng);
+    host.appendChild(btnPlus);
+    host.appendChild(badge);
+  }
+
+  function updateStatusBar(){
+    var warnBar = document.getElementById('board-warn-bar');
+    var pill = document.getElementById('status-pill');
+    var btnRep = document.getElementById('btn-reparieren');
+    var hasBurned = Object.keys(state.comps).some(function(k){ return !!state.comps[k].burned; });
+    if (btnRep) btnRep.hidden = !hasBurned;
+    var warnings = state.sim.warnings;
+    if (warnings.length) {
+      if (warnBar) warnBar.hidden = false;
+      pill.className = 'status-pill warn';
+      pill.textContent = '⚠ ' + warnings[0];
+    } else {
+      if (warnBar) warnBar.hidden = true;
+      pill.textContent = '';
+    }
+  }
+
+  function renderMeasPanel(){
+    var chipsHost = document.getElementById('meter-chips');
+    var tblHost = document.getElementById('meas-table-wrap');
+    if (!chipsHost || !tblHost) return;
+    chipsHost.innerHTML = '';
+
+    var meterKeys = Object.keys(state.meterLabels);
+    if (!meterKeys.length) {
+      var info = document.createElement('span');
+      info.style.color = 'var(--muted)';
+      info.style.fontSize = '.93rem';
+      info.textContent = 'Setze mindestens ein Amperemeter oder Voltmeter ein, um Messwerte in die Tabelle aufzunehmen.';
+      chipsHost.appendChild(info);
+    } else {
+      var lbl = document.createElement('span');
+      lbl.innerHTML = '<strong>Messgeräte für Tabelle:</strong>';
+      chipsHost.appendChild(lbl);
+      meterKeys.forEach(function(k){
+        var c = state.comps[k];
+        var ml = state.meterLabels[k];
+        var active = state.selectedMeters[k] !== false;
+        var valNow = (c.type === 'ammeter')
+          ? (c.burned ? 'defekt' : formatAmmeterReading(state.sim.currents[k] || 0, c.range || '1A'))
+          : formatVoltmeterReading(state.sim.voltages[k] || 0, c.range || '20V');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'meter-chip';
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.textContent = ml.text + ' (' + valNow + ')';
+        b.onclick = function(){
+          state.selectedMeters[k] = !active;
+          renderMeasPanel();
+        };
+        chipsHost.appendChild(b);
+      });
+    }
+
+    if (!state.measRows.length) {
+      tblHost.innerHTML = '<p style="margin:0;color:var(--muted);font-size:.93rem">Noch keine Messwerte aufgenommen. Wähle oben die gewünschten Messgeräte und tippe auf „＋ Messwert aufnehmen“.</p>';
+      return;
+    }
+
+    // Alle in den Zeilen vorkommenden Spalten sammeln
+    var colNames = [];
+    state.measRows.forEach(function(row){
+      row.forEach(function(entry){
+        if (colNames.indexOf(entry.label) < 0) colNames.push(entry.label);
+      });
+    });
+
+    var headCells = '<th>Nr.</th>' + colNames.map(function(cn){ return '<th>' + cn + '</th>'; }).join('') + '<th></th>';
+    var bodyRows = state.measRows.map(function(row, idx){
+      var valByCol = {};
+      row.forEach(function(entry){ valByCol[entry.label] = entry.val; });
+      var tds = colNames.map(function(cn){ return '<td>' + (valByCol[cn] || '–') + '</td>'; }).join('');
+      return '<tr><td>' + (idx + 1) + '</td>' + tds + '<td><button type="button" class="btn-del-row btn-danger" data-del-row="' + idx + '" aria-label="Zeile löschen">✕</button></td></tr>';
+    }).join('');
+
+    tblHost.innerHTML = '<table class="meas-tbl"><thead><tr>' + headCells + '</tr></thead><tbody>' + bodyRows + '</tbody></table>';
+    tblHost.querySelectorAll('[data-del-row]').forEach(function(btn){
+      btn.onclick = function(){
+        var rIdx = parseInt(btn.getAttribute('data-del-row'), 10);
+        state.measRows.splice(rIdx, 1);
+        renderMeasPanel();
+      };
+    });
+  }
+
+  function recordMeasurement(){
+    var meterKeys = Object.keys(state.meterLabels).filter(function(k){
+      return state.selectedMeters[k] !== false;
+    });
+    if (!meterKeys.length) return;
+    var row = meterKeys.map(function(k){
+      var c = state.comps[k];
+      var ml = state.meterLabels[k];
+      var colTitle = (c.type === 'ammeter') ? ('I (' + ml.text + ')') : ('U (' + ml.text + ')');
+      var val = (c.type === 'ammeter')
+        ? (c.burned ? 'Sicherung!' : formatAmmeterReading(state.sim.currents[k] || 0, c.range || '1A'))
+        : formatVoltmeterReading(state.sim.voltages[k] || 0, c.range || '20V');
+      return { label: colTitle, val: val };
+    });
+    state.measRows.push(row);
+    renderMeasPanel();
+  }
+
+  function recalcAndRender(){
+    updateMeterLabels();
+    solveCircuit();
+    drawBoard();
+    renderInspector();
+    renderMeasPanel();
+  }
+
+  /* =========================================================================
+     9. VORLAGEN (SOFORT STARTBARE SCHALTKREISE)
+     ========================================================================= */
+  function setEdge(r1, c1, r2, c2, comp){
+    state.comps[edgeKey(r1, c1, r2, c2)] = comp;
+  }
+
+  function loadPreset(name, recordHistory){
+    if (recordHistory) pushHistory();
+    state.comps = {};
+    state.markers = {};
+    state.selectedKey = null;
+
+    if (name === 'einfach') {
+      // Rechteck (r=1..3, c=2..6): Batterie links, Schalter oben, Lampe rechts, Draht unten
+      setEdge(1, 2, 2, 2, { type: 'battery', voltage: 4.5, dir: 1 });
+      setEdge(2, 2, 3, 2, createComp('wire'));
+      setEdge(1, 2, 1, 3, createComp('wire'));
+      setEdge(1, 3, 1, 4, { type: 'switch', closed: true, dir: 1 });
+      setEdge(1, 4, 1, 5, createComp('wire'));
+      setEdge(1, 5, 1, 6, createComp('wire'));
+      setEdge(1, 6, 2, 6, { type: 'bulb', ratedV: 6.0, ratedP: 2.0, dir: 1 });
+      setEdge(2, 6, 3, 6, createComp('wire'));
+      setEdge(3, 2, 3, 3, createComp('wire'));
+      setEdge(3, 3, 3, 4, createComp('ammeter', 1));
+      setEdge(3, 4, 3, 5, createComp('wire'));
+      setEdge(3, 5, 3, 6, createComp('wire'));
+      state.selectedKey = edgeKey(1, 6, 2, 6);
+    } else if (name === 'reihe') {
+      // Zwei Glühlampen in Reihe + Amperemeter + Voltmeter parallel zu Lampe 1
+      setEdge(1, 1, 2, 1, { type: 'battery', voltage: 6.0, dir: 1 });
+      setEdge(2, 1, 3, 1, createComp('wire'));
+      setEdge(1, 1, 1, 2, createComp('wire'));
+      setEdge(1, 2, 1, 3, { type: 'bulb', ratedV: 6.0, ratedP: 2.0, dir: 1 });
+      setEdge(1, 3, 1, 4, createComp('wire'));
+      setEdge(1, 4, 1, 5, { type: 'bulb', ratedV: 6.0, ratedP: 1.0, dir: 1 });
+      setEdge(1, 5, 1, 6, createComp('wire'));
+      setEdge(1, 6, 2, 6, createComp('ammeter'));
+      setEdge(2, 6, 3, 6, createComp('wire'));
+      for (var c = 1; c < 6; c++) setEdge(3, c, 3, c + 1, createComp('wire'));
+      // Voltmeter parallel über Lampe 1 (r=0, c=2..3)
+      setEdge(0, 2, 1, 2, createComp('wire'));
+      setEdge(0, 2, 0, 3, createComp('voltmeter'));
+      setEdge(0, 3, 1, 3, createComp('wire'));
+      state.selectedKey = edgeKey(1, 4, 1, 5);
+    } else if (name === 'parallel') {
+      // Zwei parallele Zweige mit unterschiedlichen Lampen + Amperemeter
+      setEdge(1, 1, 2, 1, { type: 'battery', voltage: 4.5, dir: 1 });
+      setEdge(2, 1, 3, 1, createComp('wire'));
+      setEdge(1, 1, 1, 2, createComp('ammeter'));
+      setEdge(1, 2, 1, 3, createComp('wire'));
+      setEdge(1, 3, 1, 4, createComp('wire'));
+      setEdge(1, 4, 1, 5, createComp('wire'));
+      setEdge(1, 5, 1, 6, createComp('wire'));
+      // Zweig 1 (c=4): Lampe 6 V / 2 W (18 Ohm)
+      setEdge(1, 4, 2, 4, { type: 'bulb', ratedV: 6.0, ratedP: 2.0, dir: 1 });
+      setEdge(2, 4, 3, 4, createComp('ammeter'));
+      // Zweig 2 (c=6): Lampe 6 V / 1 W (36 Ohm)
+      setEdge(1, 6, 2, 6, { type: 'bulb', ratedV: 6.0, ratedP: 1.0, dir: 1 });
+      setEdge(2, 6, 3, 6, createComp('ammeter'));
+      for (var cp = 1; cp < 6; cp++) setEdge(3, cp, 3, cp + 1, createComp('wire'));
+      state.selectedKey = edgeKey(1, 6, 2, 6);
+    } else if (name === 'teiler') {
+      // Spannungsteiler: 6,0 V + R1 (100 Ohm) + R2 (200 Ohm) in Reihe + V parallel zu R2 + A in Reihe
+      setEdge(1, 1, 2, 1, { type: 'battery', voltage: 6.0, dir: 1 });
+      setEdge(2, 1, 3, 1, createComp('wire'));
+      setEdge(1, 1, 1, 2, createComp('ammeter'));
+      setEdge(1, 2, 1, 3, { type: 'resistor', resistance: 100, dir: 1 });
+      setEdge(1, 3, 1, 4, createComp('wire'));
+      setEdge(1, 4, 1, 5, { type: 'resistor', resistance: 200, dir: 1 });
+      setEdge(1, 5, 1, 6, createComp('wire'));
+      setEdge(1, 6, 2, 6, createComp('wire'));
+      setEdge(2, 6, 3, 6, createComp('wire'));
+      for (var ct = 1; ct < 6; ct++) setEdge(3, ct, 3, ct + 1, createComp('wire'));
+      // Voltmeter parallel zu R2 (r=0, c=4..5)
+      setEdge(0, 4, 1, 4, createComp('wire'));
+      setEdge(0, 4, 0, 5, createComp('voltmeter'));
+      setEdge(0, 5, 1, 5, createComp('wire'));
+      state.selectedKey = edgeKey(1, 4, 1, 5);
+    } else if (name === 'led') {
+      // 4,5-V-Batterie + Schalter + 220-Ohm-Vorwiderstand + rote LED + Amperemeter
+      setEdge(1, 2, 2, 2, { type: 'battery', voltage: 4.5, dir: 1 });
+      setEdge(2, 2, 3, 2, createComp('wire'));
+      setEdge(1, 2, 1, 3, { type: 'switch', closed: true, dir: 1 });
+      setEdge(1, 3, 1, 4, { type: 'resistor', resistance: 220, dir: 1 });
+      setEdge(1, 4, 1, 5, createComp('wire'));
+      setEdge(1, 5, 2, 5, { type: 'led', color: 'rot', dir: 1 });
+      setEdge(2, 5, 3, 5, createComp('wire'));
+      setEdge(3, 2, 3, 3, createComp('wire'));
+      setEdge(3, 3, 3, 4, createComp('ammeter'));
+      setEdge(3, 4, 3, 5, createComp('wire'));
+      state.selectedKey = edgeKey(1, 5, 2, 5);
+    }
+    recalcAndRender();
+  }
+
+  /* =========================================================================
+     10. UI-INITIALISIERUNG
+     ========================================================================= */
+  function setTool(id){
+    state.tool = id;
+    document.querySelectorAll('.tool-btn,.marker-btn').forEach(function(x){
+      x.setAttribute('aria-pressed', x.dataset.tool === id ? 'true' : 'false');
+    });
+  }
+
+  var toolList = document.getElementById('tool-list');
+  TOOLS.forEach(function(t){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tool-btn';
+    b.dataset.tool = t.id;
+    b.setAttribute('aria-pressed', t.id === state.tool ? 'true' : 'false');
+    b.innerHTML = '<span class="tool-ico" aria-hidden="true">' + t.ico + '</span><span>' + t.name + '</span>';
+    b.onclick = function(){ setTool(t.id); };
+    toolList.appendChild(b);
+  });
+
+  var markerList = document.getElementById('marker-list');
+  ['gelb', 'blau', 'pink'].forEach(function(ck){
+    var sp = MARKER_COLORS[ck];
+    var mb = document.createElement('button');
+    mb.type = 'button';
+    mb.className = 'marker-btn';
+    mb.dataset.tool = 'marker_' + ck;
+    mb.setAttribute('aria-pressed', 'false');
+    mb.innerHTML = '<span class="marker-dot" style="background:' + sp.hex + '" aria-hidden="true"></span><span>' + sp.name + '</span>';
+    mb.onclick = function(){ setTool('marker_' + ck); };
+    markerList.appendChild(mb);
+  });
+  var mbClear = document.createElement('button');
+  mbClear.type = 'button';
+  mbClear.className = 'marker-btn btn-danger';
+  mbClear.textContent = '✕ Löschen';
+  mbClear.title = 'Alle Textmarker-Linien entfernen';
+  mbClear.onclick = function(){
+    if (!Object.keys(state.markers).length) return;
+    pushHistory();
+    state.markers = {};
+    drawBoard();
+  };
+  markerList.appendChild(mbClear);
+
+  var btnPlan = document.getElementById('btn-ansicht-plan');
+  var btnModell = document.getElementById('btn-ansicht-modell');
+  var legende = document.getElementById('modell-legende');
+
+  function setMode(m){
+    state.mode = m;
+    btnPlan.setAttribute('aria-pressed', m === 'plan' ? 'true' : 'false');
+    btnModell.setAttribute('aria-pressed', m === 'modell' ? 'true' : 'false');
+    legende.hidden = (m !== 'modell');
+    drawBoard();
+  }
+  btnPlan.onclick = function(){ setMode('plan'); };
+  btnModell.onclick = function(){ setMode('modell'); };
+
+  var btnWerte = document.getElementById('btn-werte-toggle');
+  btnWerte.onclick = function(){
+    state.showValues = !state.showValues;
+    btnWerte.setAttribute('aria-pressed', state.showValues ? 'true' : 'false');
+    drawBoard();
+  };
+
+  var btnUndo = document.getElementById('btn-undo');
+  var btnRedo = document.getElementById('btn-redo');
+  if (btnUndo) btnUndo.onclick = doUndo;
+  if (btnRedo) btnRedo.onclick = doRedo;
+
+  document.addEventListener('keydown', function(ev){
+    if (!(ev.ctrlKey || ev.metaKey) || ev.altKey) return;
+    var k = (ev.key || '').toLowerCase();
+    if (k === 'z' && !ev.shiftKey) {
+      ev.preventDefault();
+      doUndo();
+    } else if (k === 'y' || (k === 'z' && ev.shiftKey)) {
+      ev.preventDefault();
+      doRedo();
+    }
+  });
+
+  var selVorlage = document.getElementById('sel-vorlage');
+  selVorlage.onchange = function(){ loadPreset(selVorlage.value, true); };
+  var btnRep = document.getElementById('btn-reparieren');
+  if (btnRep) {
+    btnRep.onclick = function(){
+      pushHistory();
+      Object.keys(state.comps).forEach(function(k){
+        state.comps[k].burned = false;
+        state.comps[k].burnReason = '';
+        if (state.comps[k].type === 'battery' && state.comps[k].realMode) {
+          state.comps[k].soc = 1.0;
+          state.comps[k].temp = 22;
+        }
+      });
+      recalcAndRender();
+    };
+  }
+  document.getElementById('btn-leeren').onclick = function(){
+    selVorlage.value = 'leer';
+    loadPreset('leer', true);
+  };
+
+  var btnRecRow = document.getElementById('btn-rec-row');
+  var btnClearTbl = document.getElementById('btn-clear-tbl');
+  if (btnRecRow) btnRecRow.onclick = recordMeasurement;
+  if (btnClearTbl) btnClearTbl.onclick = function(){ state.measRows = []; renderMeasPanel(); };
+
+  loadPreset('einfach', false);
+  updateUndoButtons();
+  window.requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
