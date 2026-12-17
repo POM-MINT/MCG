@@ -2,20 +2,19 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="2026 · Version 1.24">
+<meta name="version" content="2026 · Version 1.25">
 <title>Schaltkreis-Baukasten · Physik Klasse 10</title>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "name": "Schaltkreis-Baukasten mit Eimerchen-Modell (Physik Klasse 10)",
+  "name": "Schaltkreis-Baukasten mit Eimerchen- und Federmodell (Physik Klasse 10)",
   "educationalLevel": "Klasse 10 (Sek I)",
   "learningResourceType": "Simulation",
   "dateCreated": "2026-12-15",
-  "dateModified": "2026-12-15",
-  "version": "1.24",
+  "dateModified": "2026-12-16",
+  "version": "1.25",
   "inLanguage": "de",
   "creator": {"@type": "Organization", "name": "MINT-Lernwerkstatt"}
 }
@@ -99,6 +98,24 @@
     .tool-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
   }
   .tool-btn{justify-content:flex-start;text-align:left;min-height:2.4rem;padding:4px 8px;font-size:.9rem}
+  .tool-btn.is-draggable{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  .tool-btn.is-draggable:active{cursor:grabbing}
+  .tool-btn.trash-hot{
+    background:var(--warn-soft);border-color:var(--warn);color:var(--warn);
+    box-shadow:inset 0 0 0 2px var(--warn);font-weight:700;transform:scale(1.03);
+  }
+  .palette-ghost{
+    position:fixed;left:0;top:0;z-index:999;pointer-events:none;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 12px;border-radius:10px;
+    background:#e5f3ff;border:2px solid var(--accent);color:var(--accent);
+    font-size:.92rem;font-weight:700;box-shadow:0 8px 20px rgba(16,100,172,.22);
+    transform:translate(-50%,-115%);white-space:nowrap;
+  }
+  .palette-ghost.is-trash{
+    background:var(--warn-soft);border-color:var(--warn);color:var(--warn);
+    box-shadow:0 8px 20px rgba(180,35,24,.22);
+  }
   .tool-ico{width:26px;height:20px;flex:0 0 26px;display:inline-flex;align-items:center;justify-content:center}
   .marker-box{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
   .marker-box h3{margin:0 0 5px;font-size:.88rem;color:var(--muted)}
@@ -176,16 +193,36 @@
     margin-top:12px;background:#fffaf0;border:1.5px solid #e6c98e;border-left:5px solid var(--amber);
     border-radius:12px;padding:12px 14px;font-size:.95rem;
   }
-  .legend h3{margin:0 0 6px;font-size:1rem;color:var(--amber)}
+  .legend.is-plus{
+    background:#f7faff;border-color:#bfd6ec;border-left-color:var(--accent);
+  }
+  .legend-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;
+  }
+  .legend h3{margin:0;font-size:1rem;color:var(--amber)}
+  .legend.is-plus h3{color:var(--accent)}
+  .model-switch{display:inline-flex;flex-wrap:wrap;gap:6px}
+  .model-switch button{min-height:2.4rem;padding:.3rem .75rem;font-size:.9rem}
+  .model-switch .btn-plus[aria-pressed="true"]{
+    background:var(--accent-soft);border-color:var(--accent);
+    box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent);font-weight:700;
+  }
   .legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+  .spring-card{
+    background:#fff;border:1px solid #d5e2ee;border-radius:10px;
+    padding:8px 10px;margin:0 0 10px;
+  }
+  .spring-card svg{width:100%;height:auto;display:block;max-width:780px;margin:0 auto}
+  .spring-caption{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
   details.grenzen{margin-top:10px;background:#fff;border:1px solid #e6d5b3;border-radius:9px;padding:8px 12px}
+  .legend.is-plus details.grenzen{border-color:#d5e2ee}
   details.grenzen summary{cursor:pointer;font-weight:650;min-height:36px;display:flex;align-items:center}
 
   @media print{
     body{background:#fff;font-size:10.5pt}
     header{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 8px}
     header p{color:#333}
-    .btn-print,.top-bar,.panel,.inspector button,.meas-panel button,.meter-chips{display:none!important}
+    .btn-print,.top-bar,.panel,.inspector button,.meas-panel button,.meter-chips,.model-switch{display:none!important}
     .workspace{display:block}
     .board-wrap,.inspector,.meas-panel,.legend{break-inside:avoid}
   }
@@ -196,7 +233,7 @@
   <div class="head-top">
     <div class="head-title">
       <h1>⚡ Schaltkreis-Baukasten</h1>
-      <span class="head-meta">Physik Klasse 10 · 2026 · Version 1.24</span>
+      <span class="head-meta">Physik Klasse 10 · 2026 · Version 1.25</span>
     </div>
     <button type="button" class="btn-print" style="min-height:2.3rem;padding:.3rem .75rem;font-size:.9rem" onclick="window.print()">Drucken / PDF</button>
   </div>
@@ -229,7 +266,7 @@
     <aside class="panel" aria-label="Bauteil-Auswahl">
       <h2>Baukasten</h2>
       <div id="tool-list" class="tool-grid"></div>
-      <div class="marker-box" aria-label="Textmarker zum Nachzeichnen von Stromkreisen">
+      <div id="marker-box" class="marker-box" aria-label="Textmarker zum Nachzeichnen von Stromkreisen">
         <h3>🖍 Textmarker (Nachzeichnen)</h3>
         <div id="marker-list" class="marker-row"></div>
       </div>
@@ -272,18 +309,88 @@
         </div>
       </details>
 
-      <!-- Legende zum Eimerchen-Modell -->
+      <!-- Legende zum Modell (Eimerchen + Weiterentwicklung Modell Plus) -->
       <section id="modell-legende" class="legend" hidden>
-        <h3>🪣 So liest du das Eimerchen-Modell</h3>
-        <div class="legend-grid">
-          <div><strong>Füllstand der Eimerchen ≙ Energie pro Ladung (Spannung):</strong> In der Elektronenpumpe (Batterie) werden die Eimerchen randvoll gefüllt. An Glühlampe, Widerstand oder LED geben sie Energie ab und werden leerer.</div>
-          <div><strong>Tempo &amp; Anzahl pro Sekunde ≙ Stromstärke I:</strong> Je mehr Eimerchen pro Sekunde vorbeiziehen, desto größer ist die Stromstärke. Im unverzweigten Kreis ziehen sie überall gleich schnell – <em>Ladung wird nur verschoben, nie verbraucht</em>.</div>
-          <div><strong>Richtung:</strong> Die Eimerchen zeigen den <strong>Elektronenfluss</strong> (vom Minuspol durch den Stromkreis zum Pluspol). Bei offenem Schalter bleiben sie stehen.</div>
+        <div class="legend-head">
+          <h3 id="modell-titel">🪣 So liest du das Eimerchen-Modell</h3>
+          <div class="model-switch" role="group" aria-label="Modell-Stufe wählen">
+            <button type="button" id="btn-var-eimer" class="btn-model" aria-pressed="true">🪣 Eimerchen</button>
+            <button type="button" id="btn-var-federn" class="btn-plus" aria-pressed="false">🌀 Modell Plus (Federn &amp; e⁻)</button>
+          </div>
         </div>
-        <details class="grenzen">
-          <summary>Wo endet dieses Modell? (Modellgrenzen)</summary>
-          <p style="margin:6px 0 0">Im echten Kupferdraht gibt es keine Eimer: Elektronen driften dort sogar sehr langsam (Bruchteile von Millimetern pro Sekunde), während der elektrische Antrieb sich fast mit Lichtgeschwindigkeit durch den ganzen Kreis ausbreitet. Das Modell hilft dir aber genau dabei, <strong>Stromstärke</strong> (wie viele pro Sekunde) und <strong>Spannung</strong> (wie voll bzw. wie groß der Füllstandsunterschied) sauber auseinanderzuhalten.</p>
-        </details>
+
+        <div id="legende-eimer">
+          <div class="legend-grid">
+            <div><strong>Füllstand der Eimerchen ≙ Energie pro Ladung (Spannung):</strong> In der Elektronenpumpe (Batterie) werden die Eimerchen randvoll gefüllt. An Glühlampe, Widerstand oder LED geben sie Energie ab und werden leerer.</div>
+            <div><strong>Tempo &amp; Anzahl pro Sekunde ≙ Stromstärke I:</strong> Je mehr Eimerchen pro Sekunde vorbeiziehen, desto größer ist die Stromstärke. Im unverzweigten Kreis ziehen sie überall gleich schnell – <em>Ladung wird nur verschoben, nie verbraucht</em>.</div>
+            <div><strong>Richtung:</strong> Die Eimerchen zeigen den <strong>Elektronenfluss</strong> (vom Minuspol durch den Stromkreis zum Pluspol). Bei offenem Schalter bleiben sie stehen.</div>
+          </div>
+          <details class="grenzen">
+            <summary>Wo endet dieses Modell? (Modellgrenzen)</summary>
+            <p style="margin:6px 0 0">Im echten Kupferdraht gibt es keine Eimer: Elektronen driften dort sogar sehr langsam (Bruchteile von Millimetern pro Sekunde), während der elektrische Antrieb sich fast mit Lichtgeschwindigkeit durch den ganzen Kreis ausbreitet. Und bei zwei Lampen in Reihe stellt sich die Frage: <em>Woher „weiß“ das Eimerchen vor der ersten Lampe, dass es nur einen Teil abgeben darf?</em> Genau dafür gibt es oben <strong>Modell Plus (Federn &amp; e⁻)</strong>.</p>
+          </details>
+        </div>
+
+        <div id="legende-federn" hidden>
+          <div class="spring-card">
+            <svg viewBox="0 0 760 156" role="img" aria-label="Erklärbild Federmodell: entspannte Federn (Blau, Bezug 0 V), leicht gespannte Federn (Gelb-Orange, 2 V Unterschied) und stark gespannte Federn (Rot, 4 V Unterschied)">
+              <title>Erklärbild: Gespannte Federn zwischen Elektronen</title>
+              <!-- Zeile 1: entspannt (Blau, 0 V Bezug) -->
+              <rect x="6" y="8" width="520" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <path d="M 52,28 L 62,21 L 74,35 L 86,21 L 98,35 L 110,21 L 122,35 L 134,21 L 146,35 L 156,28" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M 186,28 L 196,21 L 208,35 L 220,21 L 232,35 L 244,21 L 256,35 L 268,21 L 280,35 L 290,28" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M 320,28 L 330,21 L 342,35 L 354,21 L 366,35 L 378,21 L 390,35 L 402,21 L 414,35 L 424,28" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="38" cy="28" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="38" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="171" cy="28" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="171" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="305" cy="28" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="305" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="439" cy="28" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="439" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <text x="540" y="25" font-size="13.5" font-weight="700" fill="#1d4ed8">Blau · entspannt</text>
+              <text x="540" y="42" font-size="12" fill="#475569">Bezug am Pluspol (0 V)</text>
+
+              <!-- Zeile 2: wenig gespannt (Gelb/Orange, 2 V Unterschied zu Blau) -->
+              <rect x="6" y="58" width="520" height="40" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M 52,78 L 58,69 L 66,87 L 74,69 L 82,87 L 90,69 L 98,87 L 106,69 L 114,87 L 122,78" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M 152,78 L 158,69 L 166,87 L 174,69 L 182,87 L 190,69 L 198,87 L 206,69 L 214,87 L 222,78" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M 252,78 L 258,69 L 266,87 L 274,69 L 282,87 L 290,69 L 298,87 L 306,69 L 314,87 L 322,78" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M 352,78 L 358,69 L 366,87 L 374,69 L 382,87 L 390,69 L 398,87 L 406,69 L 414,87 L 422,78" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="38" cy="78" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="38" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="137" cy="78" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="137" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="237" cy="78" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="237" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="337" cy="78" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="337" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="437" cy="78" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="437" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <text x="540" y="75" font-size="13.5" font-weight="700" fill="#b45309">Gelb/Orange · mittel gespannt</text>
+              <text x="540" y="92" font-size="12" fill="#475569">Unterschied zu Blau: z. B. 2 V</text>
+
+              <!-- Zeile 3: stark gespannt (Rot, 4 V Unterschied zu Blau) -->
+              <rect x="6" y="108" width="520" height="40" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <path d="M 52,128 L 56,118 L 62,138 L 68,118 L 74,138 L 80,118 L 86,138 L 92,118 L 98,128" fill="none" stroke="#b91c1c" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M 128,128 L 132,118 L 138,138 L 144,118 L 150,138 L 156,118 L 162,138 L 168,118 L 174,128" fill="none" stroke="#b91c1c" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M 204,128 L 208,118 L 214,138 L 220,118 L 226,138 L 232,118 L 238,138 L 244,118 L 250,128" fill="none" stroke="#b91c1c" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M 280,128 L 284,118 L 290,138 L 296,118 L 302,138 L 308,118 L 314,138 L 320,118 L 326,128" fill="none" stroke="#b91c1c" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M 356,128 L 360,118 L 366,138 L 372,118 L 378,138 L 384,118 L 390,138 L 396,118 L 402,128" fill="none" stroke="#b91c1c" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M 432,128 L 436,118 L 442,138 L 448,118 L 454,138 L 460,118 L 466,138 L 472,118 L 478,128" fill="none" stroke="#b91c1c" stroke-width="2.3" stroke-linejoin="round"/>
+              <circle cx="38" cy="128" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="38" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="113" cy="128" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="113" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="189" cy="128" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="189" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="265" cy="128" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="265" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="341" cy="128" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="341" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="417" cy="128" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="417" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <circle cx="493" cy="128" r="13" fill="#1e3a5f" stroke="#fff" stroke-width="2"/><text x="493" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">e⁻</text>
+              <text x="540" y="125" font-size="13.5" font-weight="700" fill="#b91c1c">Rot · stark gespannt</text>
+              <text x="540" y="142" font-size="12" fill="#475569">Unterschied zu Blau: z. B. 4 V</text>
+            </svg>
+            <p class="spring-caption"><strong>So entsteht Spannung:</strong> Die Energie steckt in den gespannten Federn zwischen den Elektronen (nicht im einzelnen Teilchen). Entscheidend ist immer der <strong>Unterschied</strong> zwischen zwei Farben (z. B. Rot → Gelb = 2 V und Gelb → Blau = 2 V).</p>
+          </div>
+          <div class="legend-grid">
+            <div><strong>Leiterfarbe ≙ Federspannung (Potenzial):</strong> Am Minuspol drückt die Elektronenpumpe die Federn stark zusammen (<strong>Rot</strong>). An Lampen oder Widerständen entspannen sie sich stufenweise (<strong>Gelb/Orange</strong>) bis zum Pluspol (<strong>Blau</strong>).</div>
+            <div><strong>Warum „wissen“ die Teilchen voneinander?</strong> Über die Federn spüren die Elektronen einander im ganzen Stromkreis. Deshalb stellt sich bei zwei Lampen in Reihe automatisch eine mittlere Spannung dazwischen ein.</div>
+            <div><strong>Tempo der e⁻-Kreise ≙ Stromstärke I:</strong> Die Elektronen ziehen gleichmäßig durch den Draht – du kannst sie zählen. Bei offenem Schalter stehen sie still, aber die Federspannung bleibt bis zum Schalter erhalten.</div>
+          </div>
+          <details class="grenzen">
+            <summary>Wo endet auch dieses Modell? (Modellgrenzen)</summary>
+            <p style="margin:6px 0 0">Im echten Metalldraht gibt es keine mechanischen Federn – die Elektronen stoßen sich elektrisch ab (elektrisches Feld). Außerdem liegen die Elektronen im Draht praktisch überall gleich dicht beieinander (daher behalten die e⁻-Kreise auf der Platte überall denselben Abstand; nur die Farbe zeigt die Federspannung) und driften in Wirklichkeit extrem langsam.</p>
+          </details>
+        </div>
       </section>
     </div>
   </div>
@@ -357,7 +464,7 @@
     { id: 'led',     name: 'LED',                ico: '<svg width="26" height="20" viewBox="0 0 26 20"><line x1="1" y1="11" x2="8" y2="11" stroke="#243847" stroke-width="2"/><polygon points="8,5 8,17 17,11" fill="#e53935" stroke="#243847" stroke-width="1.7"/><line x1="17" y1="5" x2="17" y2="17" stroke="#243847" stroke-width="2.2"/><line x1="17" y1="11" x2="25" y2="11" stroke="#243847" stroke-width="2"/></svg>' },
     { id: 'ammeter', name: 'Amperemeter (A)',    ico: '<svg width="26" height="20" viewBox="0 0 26 20"><line x1="1" y1="10" x2="6" y2="10" stroke="#243847" stroke-width="2"/><line x1="20" y1="10" x2="25" y2="10" stroke="#243847" stroke-width="2"/><circle cx="13" cy="10" r="7.5" fill="#e5f3ff" stroke="#1064ac" stroke-width="2"/><text x="13" y="13.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1064ac">A</text></svg>' },
     { id: 'voltmeter',name:'Voltmeter (V)',      ico: '<svg width="26" height="20" viewBox="0 0 26 20"><line x1="1" y1="10" x2="6" y2="10" stroke="#243847" stroke-width="2"/><line x1="20" y1="10" x2="25" y2="10" stroke="#243847" stroke-width="2"/><circle cx="13" cy="10" r="7.5" fill="#fff0d9" stroke="#995900" stroke-width="2"/><text x="13" y="13.5" text-anchor="middle" font-size="10" font-weight="700" fill="#995900">V</text></svg>' },
-    { id: 'erase',   name: 'Radiergummi',        ico: '<svg width="26" height="20" viewBox="0 0 26 20"><g transform="rotate(-25 13 10)"><rect x="3" y="5" width="11" height="10" rx="2" fill="#f472b6" stroke="#243847" stroke-width="1.6"/><rect x="13" y="5" width="9" height="10" rx="2" fill="#ffffff" stroke="#243847" stroke-width="1.6"/></g></svg>' }
+    { id: 'erase',   name: 'Papierkorb',         ico: '<svg width="26" height="20" viewBox="0 0 26 20"><path d="M9 4.5 V3.2 C9 2.5 9.5 2 10.2 2 H15.8 C16.5 2 17 2.5 17 3.2 V4.5" fill="none" stroke="#243847" stroke-width="1.7" stroke-linecap="round"/><line x1="5.5" y1="5" x2="20.5" y2="5" stroke="#243847" stroke-width="2" stroke-linecap="round"/><path d="M7.5 5.5 L8.8 17 C8.9 17.6 9.4 18 10 18 H16 C16.6 18 17.1 17.6 17.2 17 L18.5 5.5 Z" fill="#fee4e2" stroke="#b42318" stroke-width="1.7" stroke-linejoin="round"/><line x1="11" y1="8.2" x2="11.4" y2="15" stroke="#b42318" stroke-width="1.4" stroke-linecap="round"/><line x1="15" y1="8.2" x2="14.6" y2="15" stroke="#b42318" stroke-width="1.4" stroke-linecap="round"/></svg>' }
   ];
 
   var BULB_PRESETS = [
@@ -455,16 +562,17 @@
 
   var state = {
     tool: 'select',
-    mode: 'plan',      // 'plan' | 'modell'
+    mode: 'plan',          // 'plan' | 'modell'
+    modelVariant: 'eimer', // 'eimer' | 'federn'
     showValues: true,
-    fastTime: false,   // Standard: Echtzeit (1x); optional Zeitraffer (1s = 30 min)
+    fastTime: false,       // Standard: Echtzeit (1x); optional Zeitraffer (1s = 30 min)
     selectedKey: null,
-    comps: {},         // edgeKey -> component object
-    markers: {},       // edgeKey -> array of marker color keys, e.g. ['gelb','blau']
-    meterLabels: {},   // edgeKey -> { base: 'A'|'V', idx: null|1|2..., text: 'A'|'A₁' }
-    selectedMeters: {},// edgeKey -> boolean (false = abgewählt, undefined/true = ausgewählt)
-    measRows: [],      // [{ cols: [{ label, val }] }]
-    sim: { potentials: {}, currents: {}, voltages: {}, minV: 0, maxV: 1, warnings: [] }
+    comps: {},             // edgeKey -> component object
+    markers: {},           // edgeKey -> array of marker color keys, e.g. ['gelb','blau']
+    meterLabels: {},       // edgeKey -> { base: 'A'|'V', idx: null|1|2..., text: 'A'|'A₁' }
+    selectedMeters: {},    // edgeKey -> boolean (false = abgewählt, undefined/true = ausgewählt)
+    measRows: [],          // [{ cols: [{ label, val }] }]
+    sim: { potentials: {}, nodeHasSource: {}, hasSource: false, currents: {}, voltages: {}, minV: 0, maxV: 1, warnings: [] }
   };
 
   var SUB_DIGITS = ['₀','₁','₂','₃','₄','₅','₆','₇','₈','₉'];
@@ -671,6 +779,8 @@
 
     var visited = new Array(N);
     var groundNodes = {};
+    var nodeHasSource = {};
+    var anySource = false;
     // Bevorzuge Minuspol einer Batterie als Masse (0 V) in jeder Komponente
     for (i = 0; i < N; i++) {
       if (visited[i]) continue;
@@ -688,14 +798,18 @@
       var refNode = compNodes[0];
       var inComp = {};
       compNodes.forEach(function(idx){ inComp[idx] = true; });
+      var compHasBat = false;
       for (var ei = 0; ei < activeEdges.length; ei++) {
         var ae = activeEdges[ei];
         if (ae.comp.type === 'battery' && inComp[ae.n1] && inComp[ae.n2]) {
           // Minuspol wählen: bei dir=1 ist n1=Plus, n2=Minus; bei dir=-1 ist n1=Minus, n2=Plus
           refNode = (ae.comp.dir === 1) ? ae.n2 : ae.n1;
+          var bpCheck = batteryParams(ae.comp);
+          if (bpCheck.u0 > 0.05) { compHasBat = true; anySource = true; }
           break;
         }
       }
+      compNodes.forEach(function(idx){ nodeHasSource[nodeList[idx]] = compHasBat; });
       groundNodes[refNode] = true;
     }
 
@@ -890,6 +1004,8 @@
 
     return {
       potentials: potentials,
+      nodeHasSource: nodeHasSource,
+      hasSource: anySource && (maxV - minV >= 0.05),
       currents: currents,
       voltages: voltages,
       minV: minV,
@@ -1049,37 +1165,44 @@
       }, gridG);
     }
 
-    // 1b. Textmarker-Linien (hinter den Bauteilen; mehrere Farben parallel nebeneinander!)
-    var markG = svgEl('g', { id: 'layer-markers', 'pointer-events': 'none' }, svg);
-    Object.keys(state.markers).forEach(function(k){
-      var cols = state.markers[k];
-      if (!cols || !cols.length) return;
-      var e = EDGE_MAP[k];
-      if (!e) return;
-      var p1 = nodePos(e.r1, e.c1);
-      var p2 = nodePos(e.r2, e.c2);
-      var n = cols.length;
-      // Normalenvektor senkrecht zur Kante für parallele Farblinien
-      var nx = e.horiz ? 0 : 1;
-      var ny = e.horiz ? 1 : 0;
-      var width = (n === 1) ? 14 : (n === 2 ? 8.5 : 6);
-      var spacing = (n === 1) ? 0 : (n === 2 ? 9.5 : 7);
-      for (var mi = 0; mi < n; mi++) {
-        var sp = MARKER_COLORS[cols[mi]];
-        if (!sp) continue;
-        var off = (mi - (n - 1) / 2) * spacing;
-        svgEl('line', {
-          x1: (p1.x + nx * off).toFixed(1),
-          y1: (p1.y + ny * off).toFixed(1),
-          x2: (p2.x + nx * off).toFixed(1),
-          y2: (p2.y + ny * off).toFixed(1),
-          stroke: sp.hex,
-          'stroke-width': width,
-          'stroke-opacity': 0.5,
-          'stroke-linecap': 'round'
-        }, markG);
-      }
-    });
+    // 1b. Textmarker-Linien (nur im reinen Schaltplanmodus sichtbar)
+    if (state.mode === 'plan') {
+      var markG = svgEl('g', { id: 'layer-markers', 'pointer-events': 'none' }, svg);
+      Object.keys(state.markers).forEach(function(k){
+        var cols = state.markers[k];
+        if (!cols || !cols.length) return;
+        var e = EDGE_MAP[k];
+        if (!e) return;
+        var p1 = nodePos(e.r1, e.c1);
+        var p2 = nodePos(e.r2, e.c2);
+        var n = cols.length;
+        // Normalenvektor senkrecht zur Kante für parallele Farblinien
+        var nx = e.horiz ? 0 : 1;
+        var ny = e.horiz ? 1 : 0;
+        var width = (n === 1) ? 14 : (n === 2 ? 8.5 : 6);
+        var spacing = (n === 1) ? 0 : (n === 2 ? 9.5 : 7);
+        for (var mi = 0; mi < n; mi++) {
+          var sp = MARKER_COLORS[cols[mi]];
+          if (!sp) continue;
+          var off = (mi - (n - 1) / 2) * spacing;
+          svgEl('line', {
+            x1: (p1.x + nx * off).toFixed(1),
+            y1: (p1.y + ny * off).toFixed(1),
+            x2: (p2.x + nx * off).toFixed(1),
+            y2: (p2.y + ny * off).toFixed(1),
+            stroke: sp.hex,
+            'stroke-width': width,
+            'stroke-opacity': 0.5,
+            'stroke-linecap': 'round'
+          }, markG);
+        }
+      });
+    }
+
+    // 1c. Potenzialfärbung (nur im Modell Plus: Federn & e⁻)
+    if (state.mode === 'modell' && state.modelVariant === 'federn') {
+      drawPotentialLayer(svg);
+    }
 
     // 2. Eingebaute Bauteile
     var compG = svgEl('g', { id: 'layer-comps', 'pointer-events': 'none' }, svg);
@@ -1110,8 +1233,8 @@
       }
     }
 
-    // 5. Schwebendes Bauteil beim Drag
-    if (dragState && dragState.moved) {
+    // 5. Schwebendes Bauteil beim Drag (entfällt, da HTML-Ghost auch über den Plattenrand zum Papierkorb sichtbar bleibt)
+    if (false && dragState && dragState.moved) {
       var ghostG = svgEl('g', { id: 'layer-ghost', 'pointer-events': 'none', opacity: '0.88' }, svg);
       var pillBg = svgEl('rect', {
         x: dragState.curX - 44, y: dragState.curY - 18, width: 88, height: 36, rx: 10,
@@ -1333,16 +1456,86 @@
   }
 
   /* =========================================================================
-     7. EIMERCHEN-MODELL (ANIMATION ENTLANG ALLER STROMZWEIGE)
+     7. EIMERCHEN-MODELL & MODELL PLUS (POTENZIALFÄRBUNG + e⁻-KREISE)
      ========================================================================= */
+  // Farbskala Federspannung p in [0..1]: 0 = entspannt (Blau, Pluspol), 0.5 = mittel (Gelb-Orange), 1 = stark gespannt (Rot, Minuspol)
+  function potentialColor(p){
+    var x = Math.max(0, Math.min(1, p));
+    var stops = [
+      { t: 0.0, r: 37,  g: 99,  b: 235 }, // Blau (#2563eb)
+      { t: 0.5, r: 245, g: 158, b: 11  }, // Gelb-Orange (#f59e0b)
+      { t: 1.0, r: 220, g: 38,  b: 38  }  // Rot (#dc2626)
+    ];
+    var a = stops[0], b = stops[1];
+    if (x >= 0.5) { a = stops[1]; b = stops[2]; }
+    var f = (x - a.t) / (b.t - a.t);
+    var r = Math.round(a.r + (b.r - a.r) * f);
+    var g = Math.round(a.g + (b.g - a.g) * f);
+    var bl = Math.round(a.b + (b.b - a.b) * f);
+    return 'rgb(' + r + ',' + g + ',' + bl + ')';
+  }
+
+  function drawPotentialLayer(parentSvg){
+    var defs = svgEl('defs', {}, parentSvg);
+    var potG = svgEl('g', { id: 'layer-potential', 'pointer-events': 'none' }, parentSvg);
+    var spanV = Math.max(0.1, state.sim.maxV - state.sim.minV);
+    var gradIdx = 0;
+
+    Object.keys(state.comps).forEach(function(k){
+      var comp = state.comps[k];
+      var e = EDGE_MAP[k];
+      if (!e) return;
+      var p1 = nodePos(e.r1, e.c1);
+      var p2 = nodePos(e.r2, e.c2);
+      var k1 = e.r1 + ',' + e.c1;
+      var k2 = e.r2 + ',' + e.c2;
+      var has1 = !!(state.sim.hasSource && state.sim.nodeHasSource && state.sim.nodeHasSource[k1]);
+      var has2 = !!(state.sim.hasSource && state.sim.nodeHasSource && state.sim.nodeHasSource[k2]);
+      var c1 = has1 ? potentialColor(1 - ((state.sim.potentials[k1] || 0) - state.sim.minV) / spanV) : '#cbd5e1';
+      var c2 = has2 ? potentialColor(1 - ((state.sim.potentials[k2] || 0) - state.sim.minV) / spanV) : '#cbd5e1';
+
+      // Bei offenem Schalter oder Voltmeter oder durchgebranntem Bauteil: zwei getrennte Anschluss-Stücke einfärben
+      if ((comp.type === 'switch' && !comp.closed) || comp.type === 'voltmeter' || comp.burned) {
+        var dx = p2.x - p1.x, dy = p2.y - p1.y;
+        svgEl('line', {
+          x1: p1.x, y1: p1.y, x2: (p1.x + dx * 0.30).toFixed(1), y2: (p1.y + dy * 0.30).toFixed(1),
+          stroke: c1, 'stroke-width': 13, 'stroke-opacity': has1 ? 0.55 : 0.35, 'stroke-linecap': 'round'
+        }, potG);
+        svgEl('line', {
+          x1: (p2.x - dx * 0.30).toFixed(1), y1: (p2.y - dy * 0.30).toFixed(1), x2: p2.x, y2: p2.y,
+          stroke: c2, 'stroke-width': 13, 'stroke-opacity': has2 ? 0.55 : 0.35, 'stroke-linecap': 'round'
+        }, potG);
+        return;
+      }
+
+      var strokeVal = c1;
+      if (c1 !== c2) {
+        var gid = 'pot-grad-' + (gradIdx++);
+        var lg = svgEl('linearGradient', {
+          id: gid, gradientUnits: 'userSpaceOnUse',
+          x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y
+        }, defs);
+        svgEl('stop', { offset: '15%', 'stop-color': c1 }, lg);
+        svgEl('stop', { offset: '85%', 'stop-color': c2 }, lg);
+        strokeVal = 'url(#' + gid + ')';
+      }
+      svgEl('line', {
+        x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+        stroke: strokeVal, 'stroke-width': 13, 'stroke-opacity': (has1 || has2) ? 0.55 : 0.35, 'stroke-linecap': 'round'
+      }, potG);
+    });
+  }
+
   function prepareBuckets(){
     var keys = Object.keys(state.comps);
     var spanV = Math.max(0.1, state.sim.maxV - state.sim.minV);
+    var isFedern = (state.modelVariant === 'federn');
 
     keys.forEach(function(k){
       var comp = state.comps[k];
       if (comp.type === 'voltmeter') return; // Voltmeter zieht praktisch keinen Strom
       if (comp.type === 'switch' && !comp.closed) return;
+      if (comp.burned) return;
 
       var e = EDGE_MAP[k];
       var I = state.sim.currents[k] || 0; // konventionell n1 -> n2
@@ -1360,28 +1553,42 @@
         var tv = vStart; vStart = vEnd; vEnd = tv;
       }
 
-      // Anzahl der Eimerchen pro Kante (1 bei kleinem Strom, bis 3 bei großem Strom)
-      var count = absI < 0.0005 ? 1 : (absI < 0.06 ? 1 : (absI < 0.35 ? 2 : 3));
+      // Im Federmodell: feste Anzahl (2 e⁻-Kreise pro Kante = überall gleicher Abstand), Tempo zeigt Stromstärke!
+      // Im Eimerchen-Modell: 1 bis 3 Eimerchen pro Kante.
+      var count = isFedern ? 2 : (absI < 0.0005 ? 1 : (absI < 0.06 ? 1 : (absI < 0.35 ? 2 : 3)));
       // Geschwindigkeit (Kantenlängen pro Sekunde), logarithmisch-sanft skaliert
       var speed = absI < 0.0005 ? 0 : Math.min(2.2, 0.14 + 0.55 * Math.pow(absI, 0.45));
 
       for (var bi = 0; bi < count; bi++) {
         var grp = svgEl('g', {}, bucketLayer);
-        // Eimerkörper (kleines Trapez)
-        svgEl('path', {
-          d: 'M -6,-5 L 6,-5 L 4.5,6 L -4.5,6 Z',
-          fill: '#ffffff', stroke: '#5c3c00', 'stroke-width': 1.5
-        }, grp);
-        // Füllung (wird dynamisch in Höhe angepasst)
-        var fillRect = svgEl('rect', {
-          x: -4.4, y: -4, width: 8.8, height: 9, rx: 1,
-          fill: '#f59e0b'
-        }, grp);
-        // Henkel
-        svgEl('path', {
-          d: 'M -5,-5 Q 0,-10 5,-5',
-          fill: 'none', stroke: '#5c3c00', 'stroke-width': 1.2
-        }, grp);
+        var fillRect = null;
+        if (isFedern) {
+          svgEl('circle', {
+            cx: 0, cy: 0, r: 7.5,
+            fill: '#1e3a5f', stroke: '#ffffff', 'stroke-width': 1.6
+          }, grp);
+          var etxt = svgEl('text', {
+            x: 0, y: 3, 'text-anchor': 'middle',
+            'font-size': 8.8, 'font-weight': '700', fill: '#ffffff'
+          }, grp);
+          etxt.textContent = 'e⁻';
+        } else {
+          // Eimerkörper (kleines Trapez)
+          svgEl('path', {
+            d: 'M -6,-5 L 6,-5 L 4.5,6 L -4.5,6 Z',
+            fill: '#ffffff', stroke: '#5c3c00', 'stroke-width': 1.5
+          }, grp);
+          // Füllung (wird dynamisch in Höhe angepasst)
+          fillRect = svgEl('rect', {
+            x: -4.4, y: -4, width: 8.8, height: 9, rx: 1,
+            fill: '#f59e0b'
+          }, grp);
+          // Henkel
+          svgEl('path', {
+            d: 'M -5,-5 Q 0,-10 5,-5',
+            fill: 'none', stroke: '#5c3c00', 'stroke-width': 1.2
+          }, grp);
+        }
 
         bucketItems.push({
           grp: grp,
@@ -1392,7 +1599,7 @@
           // am Pluspol (hohes Potential) LEER (0.08)!
           fillStart: 1 - (vStart - state.sim.minV) / spanV,
           fillEnd: 1 - (vEnd - state.sim.minV) / spanV,
-          phase: bi / count,
+          phase: (bi + 0.5) / count,
           speed: speed
         });
       }
@@ -1409,11 +1616,13 @@
       var y = b.y1 + (b.y2 - b.y1) * t;
       b.grp.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')');
 
-      var lvl = b.fillStart + (b.fillEnd - b.fillStart) * t;
-      lvl = Math.max(0.06, Math.min(1, lvl));
-      var h = 9.2 * lvl;
-      b.fillRect.setAttribute('y', (5.2 - h).toFixed(1));
-      b.fillRect.setAttribute('height', h.toFixed(1));
+      if (b.fillRect) {
+        var lvl = b.fillStart + (b.fillEnd - b.fillStart) * t;
+        lvl = Math.max(0.06, Math.min(1, lvl));
+        var h = 9.2 * lvl;
+        b.fillRect.setAttribute('y', (5.2 - h).toFixed(1));
+        b.fillRect.setAttribute('height', h.toFixed(1));
+      }
     }
   }
 
@@ -1616,6 +1825,26 @@
     onEdgeClick(key);
   });
 
+  var boardDragGhost = null;
+  function getTrashBtn(){
+    return document.querySelector('.tool-btn[data-tool="erase"]');
+  }
+  function pointOverTrash(clientX, clientY){
+    var tb = getTrashBtn();
+    if (!tb) return false;
+    var r = tb.getBoundingClientRect();
+    return clientX >= r.left - 10 && clientX <= r.right + 10 &&
+           clientY >= r.top - 10 && clientY <= r.bottom + 10;
+  }
+  function clearBoardDragVisuals(){
+    if (boardDragGhost && boardDragGhost.parentNode) {
+      boardDragGhost.parentNode.removeChild(boardDragGhost);
+    }
+    boardDragGhost = null;
+    var tb = getTrashBtn();
+    if (tb) tb.classList.remove('trash-hot');
+  }
+
   svg.addEventListener('pointermove', function(ev){
     if (markerStroke && ev.pointerId === markerStroke.pointerId) {
       var mpt = clientToSvg(ev.clientX, ev.clientY);
@@ -1633,9 +1862,26 @@
     dragState.curY = pt.y;
     if (!dragState.moved && Math.hypot(pt.x - dragState.startX, pt.y - dragState.startY) > 10) {
       dragState.moved = true;
+      var g = document.createElement('div');
+      g.className = 'palette-ghost';
+      g.textContent = compTitle(dragState.comp).split(' ')[0];
+      document.body.appendChild(g);
+      boardDragGhost = g;
     }
     if (dragState.moved) {
-      dragState.targetKey = nearestEdge(pt);
+      var overTrash = pointOverTrash(ev.clientX, ev.clientY);
+      dragState.overTrash = overTrash;
+      var tb = getTrashBtn();
+      if (tb) tb.classList.toggle('trash-hot', overTrash);
+      if (boardDragGhost) {
+        boardDragGhost.style.left = ev.clientX + 'px';
+        boardDragGhost.style.top = ev.clientY + 'px';
+        boardDragGhost.classList.toggle('is-trash', overTrash);
+        boardDragGhost.textContent = overTrash
+          ? '🗑️ Löschen'
+          : compTitle(dragState.comp).split(' ')[0];
+      }
+      dragState.targetKey = overTrash ? null : (pointOverBoard(ev.clientX, ev.clientY) ? nearestEdge(pt) : null);
       drawBoard();
     }
   });
@@ -1650,9 +1896,15 @@
     var ds = dragState;
     dragState = null;
     svg.classList.remove('is-dragging');
+    clearBoardDragVisuals();
     try { svg.releasePointerCapture(ev.pointerId); } catch (e) {}
     if (ds.moved) {
-      if (ds.targetKey && ds.targetKey !== ds.fromKey) {
+      if (ev.type === 'pointerup' && ds.overTrash && state.comps[ds.fromKey]) {
+        pushHistory();
+        delete state.comps[ds.fromKey];
+        if (state.selectedKey === ds.fromKey) state.selectedKey = null;
+        recalcAndRender();
+      } else if (ds.targetKey && ds.targetKey !== ds.fromKey) {
         moveOrSwapEdge(ds.fromKey, ds.targetKey);
       } else {
         drawBoard();
@@ -2314,15 +2566,115 @@
     });
   }
 
+  var DRAGGABLE_TOOLS = {
+    wire: true, battery: true, switch: true, bulb: true,
+    resistor: true, led: true, ammeter: true, voltmeter: true
+  };
+  var paletteDrag = null;
+  var suppressToolClickUntil = 0;
+
+  function removePaletteGhost(){
+    if (paletteDrag && paletteDrag.ghostEl && paletteDrag.ghostEl.parentNode) {
+      paletteDrag.ghostEl.parentNode.removeChild(paletteDrag.ghostEl);
+    }
+  }
+
+  function pointOverBoard(clientX, clientY){
+    var rect = svg.getBoundingClientRect();
+    return clientX >= rect.left - 16 && clientX <= rect.right + 16 &&
+           clientY >= rect.top - 16 && clientY <= rect.bottom + 16;
+  }
+
+  window.addEventListener('pointermove', function(ev){
+    if (!paletteDrag || ev.pointerId !== paletteDrag.pointerId) return;
+    var dist = Math.hypot(ev.clientX - paletteDrag.startX, ev.clientY - paletteDrag.startY);
+    if (!paletteDrag.moved && dist > 8) {
+      paletteDrag.moved = true;
+      var g = document.createElement('div');
+      g.className = 'palette-ghost';
+      g.innerHTML = '<span class="tool-ico" aria-hidden="true">' + paletteDrag.tool.ico + '</span><span>' + paletteDrag.tool.name + '</span>';
+      document.body.appendChild(g);
+      paletteDrag.ghostEl = g;
+      svg.classList.add('is-dragging');
+    }
+    if (!paletteDrag.moved) return;
+
+    paletteDrag.ghostEl.style.left = ev.clientX + 'px';
+    paletteDrag.ghostEl.style.top = ev.clientY + 'px';
+
+    var tKey = null;
+    if (pointOverBoard(ev.clientX, ev.clientY)) {
+      var pt = clientToSvg(ev.clientX, ev.clientY);
+      tKey = nearestEdge(pt);
+    }
+    var prevKey = dragState ? dragState.targetKey : null;
+    dragState = {
+      fromPalette: true,
+      fromKey: null,
+      compType: paletteDrag.tool.id,
+      moved: true,
+      targetKey: tKey
+    };
+    if (tKey !== prevKey) {
+      drawBoard();
+    }
+  });
+
+  function finishPaletteDrag(ev){
+    if (!paletteDrag || ev.pointerId !== paletteDrag.pointerId) return;
+    var pd = paletteDrag;
+    var targetKey = (dragState && dragState.fromPalette) ? dragState.targetKey : null;
+    removePaletteGhost();
+    paletteDrag = null;
+    if (dragState && dragState.fromPalette) dragState = null;
+    svg.classList.remove('is-dragging');
+
+    if (pd.moved) {
+      suppressToolClickUntil = Date.now() + 350;
+      if (ev.type === 'pointerup' && targetKey) {
+        pushHistory();
+        state.comps[targetKey] = createComp(pd.tool.id);
+        state.selectedKey = targetKey;
+        setTool('select');
+        recalcAndRender();
+      } else {
+        drawBoard();
+      }
+    }
+  }
+  window.addEventListener('pointerup', finishPaletteDrag);
+  window.addEventListener('pointercancel', finishPaletteDrag);
+
   var toolList = document.getElementById('tool-list');
   TOOLS.forEach(function(t){
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'tool-btn';
+    b.className = 'tool-btn' + (DRAGGABLE_TOOLS[t.id] ? ' is-draggable' : '');
     b.dataset.tool = t.id;
     b.setAttribute('aria-pressed', t.id === state.tool ? 'true' : 'false');
+    if (DRAGGABLE_TOOLS[t.id]) {
+      b.title = t.name + ' (antippen oder direkt auf die Platte ziehen)';
+    } else if (t.id === 'erase') {
+      b.title = 'Papierkorb (Bauteil hierher ziehen oder antippen zum Wegtippen)';
+    }
     b.innerHTML = '<span class="tool-ico" aria-hidden="true">' + t.ico + '</span><span>' + t.name + '</span>';
-    b.onclick = function(){ setTool(t.id); };
+    b.onclick = function(){
+      if (Date.now() < suppressToolClickUntil) return;
+      setTool(t.id);
+    };
+    if (DRAGGABLE_TOOLS[t.id]) {
+      b.addEventListener('pointerdown', function(ev){
+        if (ev.button !== undefined && ev.button !== 0) return;
+        paletteDrag = {
+          pointerId: ev.pointerId,
+          tool: t,
+          startX: ev.clientX,
+          startY: ev.clientY,
+          moved: false,
+          ghostEl: null
+        };
+      });
+    }
     toolList.appendChild(b);
   });
 
@@ -2354,12 +2706,38 @@
   var btnPlan = document.getElementById('btn-ansicht-plan');
   var btnModell = document.getElementById('btn-ansicht-modell');
   var legende = document.getElementById('modell-legende');
+  var markerBox = document.getElementById('marker-box');
+  var btnVarEimer = document.getElementById('btn-var-eimer');
+  var btnVarFedern = document.getElementById('btn-var-federn');
+  var legEimer = document.getElementById('legende-eimer');
+  var legFedern = document.getElementById('legende-federn');
+  var modellTitel = document.getElementById('modell-titel');
+
+  function setModelVariant(v){
+    state.modelVariant = (v === 'federn') ? 'federn' : 'eimer';
+    var isPlus = (state.modelVariant === 'federn');
+    btnVarEimer.setAttribute('aria-pressed', isPlus ? 'false' : 'true');
+    btnVarFedern.setAttribute('aria-pressed', isPlus ? 'true' : 'false');
+    legEimer.hidden = isPlus;
+    legFedern.hidden = !isPlus;
+    legende.classList.toggle('is-plus', isPlus);
+    modellTitel.textContent = isPlus
+      ? '🌀 Modell Plus: Gespannte Federn & Elektronen'
+      : '🪣 So liest du das Eimerchen-Modell';
+    drawBoard();
+  }
+  btnVarEimer.onclick = function(){ setModelVariant('eimer'); };
+  btnVarFedern.onclick = function(){ setModelVariant('federn'); };
 
   function setMode(m){
     state.mode = m;
     btnPlan.setAttribute('aria-pressed', m === 'plan' ? 'true' : 'false');
     btnModell.setAttribute('aria-pressed', m === 'modell' ? 'true' : 'false');
     legende.hidden = (m !== 'modell');
+    if (markerBox) markerBox.hidden = (m !== 'plan');
+    if (m !== 'plan' && state.tool.indexOf('marker_') === 0) {
+      setTool('select');
+    }
     drawBoard();
   }
   btnPlan.onclick = function(){ setMode('plan'); };

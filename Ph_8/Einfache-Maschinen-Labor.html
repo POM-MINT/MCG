@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="version" content="2026 · Version 1.0">
+<title>Einfache Maschinen · Physik-Labor (6 Werkzeuge)</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Einfache Maschinen – Interaktives Physik-Labor (Tasche/Lose Rolle, Feste Rolle/Atwood, Flaschenzug, Schiefe Ebene, Hebel, Seilwinde)",
+  "educationalLevel": "Klasse 8–EF (Sek I/II)",
+  "learningResourceType": "Simulation",
+  "dateCreated": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "version": "1.0",
+  "inLanguage": "de",
+  "creator": {"@type": "Organization", "name": "MINT-Lernwerkstatt"}
+}
+</script>
+<style>
+  :root{
+    --bg:#f8f7f3; --card:#ffffff; --ink:#243847; --muted:#4f6270;
+    --head:#203c4a; --line:#d6dfe2;
+    --accent:#1064ac; --accent-soft:#e5f3ff;
+    --teal:#00766c; --teal-soft:#dcf6ef;
+    --amber:#995900; --amber-soft:#fff0d9;
+    --warn:#b42318; --warn-soft:#fee4e2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+
+  header{background:var(--head);color:#fff;padding:10px max(3%,(100% - 1140px)/2)}
+  .head-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.88rem;color:#cfe0ea}
+  .head-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+  header h1{margin:0;font-size:clamp(1.15rem,2.3vw,1.5rem)}
+  button{
+    font:inherit;color:var(--ink);background:#fff;border:1px solid #70808c;border-radius:9px;
+    padding:7px 12px;min-height:44px;cursor:pointer;touch-action:manipulation;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  }
+  button:hover{background:var(--accent-soft);border-color:var(--accent)}
+  button[aria-pressed="true"],button[aria-current="true"]{
+    background:var(--accent-soft);border-color:var(--accent);
+    box-shadow:inset 0 0 0 2px var(--accent);font-weight:700;color:var(--head);
+  }
+  .btn-print{background:#fff;color:var(--head);border-color:#fff;font-weight:650;min-height:38px;padding:4px 12px;font-size:.9rem}
+
+  main{max-width:1140px;margin:0 auto;padding:12px 14px 30px}
+
+  .mode-bar{
+    display:flex;flex-wrap:wrap;gap:6px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:8px;margin-bottom:12px;
+  }
+  .mode-btn{flex:1 1 155px;font-size:.92rem;padding:6px 10px}
+
+  .lab-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:12px;align-items:start}
+  @media (max-width:860px){.lab-grid{grid-template-columns:1fr}}
+
+  .stage-card,.ctrl-card{
+    background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;
+  }
+  .stage-card svg{width:100%;height:auto;display:block;background:#fcfcfa;border:1px solid #e6ecee;border-radius:10px}
+  .stage-note{margin:8px 0 0;font-size:.93rem;color:var(--muted)}
+
+  .ctrl-card h2{margin:0 0 8px;font-size:1.05rem;color:var(--head)}
+  .ctrl-row{margin:10px 0}
+  .ctrl-row label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:.93rem;margin-bottom:4px}
+  .ctrl-row input[type="range"]{width:100%;height:32px;accent-color:var(--accent);cursor:pointer}
+  .toggle-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .toggle-row button{flex:1 1 120px;font-size:.88rem;min-height:42px}
+  .sub-switch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .sub-switch button{flex:1 1 130px;font-size:.89rem}
+
+  .bilanz{
+    margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;
+  }
+  .b-box{
+    background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);
+    border-radius:11px;padding:10px 12px;
+  }
+  .b-box.teal{border-top-color:var(--teal)}
+  .b-box.amber{border-top-color:var(--amber)}
+  .b-lbl{font-size:.86rem;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.02em}
+  .b-val{font-size:1.25rem;font-weight:800;color:var(--head);margin:2px 0}
+  .b-sub{font-size:.88rem;color:var(--muted)}
+
+  details.grenzen{
+    margin-top:12px;background:#fffaf0;border:1px solid #e6c98e;border-left:5px solid var(--amber);
+    border-radius:10px;padding:9px 13px;font-size:.93rem;
+  }
+  details.grenzen summary{cursor:pointer;font-weight:700;color:var(--amber);min-height:36px;display:flex;align-items:center}
+
+  @media print{
+    body{background:#fff;font-size:10pt}
+    header{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 8px}
+    .head-top{color:#333}
+    .btn-print,.mode-bar,.toggle-row,.sub-switch,.ctrl-row input[type="range"]{display:none!important}
+    .lab-grid{grid-template-columns:1fr}
+    .stage-card,.ctrl-card,.b-box{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-top">
+    <div class="head-title">
+      <h1>⚙️ Einfache Maschinen – Physik-Labor</h1>
+      <span>Physik Klasse 8–EF · 2026 · Version 1.0</span>
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">Drucken / PDF</button>
+  </div>
+</header>
+
+<main>
+  <div class="mode-bar" role="navigation" aria-label="Maschine wählen">
+    <button type="button" class="mode-btn" data-mode="lose" aria-current="true">👜 Tasche → Lose Rolle</button>
+    <button type="button" class="mode-btn" data-mode="atwood" aria-current="false">⚖️ Feste Rolle / Atwood</button>
+    <button type="button" class="mode-btn" data-mode="flaschenzug" aria-current="false">⛓️ Flaschenzug</button>
+    <button type="button" class="mode-btn" data-mode="ebene" aria-current="false">📐 Schiefe Ebene</button>
+    <button type="button" class="mode-btn" data-mode="hebel" aria-current="false">⚖️ Hebel</button>
+    <button type="button" class="mode-btn" data-mode="winde" aria-current="false">🌀 Seilwinde</button>
+  </div>
+
+  <div class="lab-grid">
+    <section class="stage-card" aria-label="Interaktive Darstellung">
+      <svg id="stage" viewBox="0 0 640 390" role="img" aria-label="Interaktive Grafik zu einfachen Maschinen"></svg>
+      <p id="stage-note" class="stage-note"></p>
+    </section>
+
+    <aside class="ctrl-card" aria-label="Einstellungen">
+      <h2 id="ctrl-title">Einstellungen</h2>
+      <div id="sub-switch" class="sub-switch"></div>
+      <div id="ctrl-sliders"></div>
+      <div class="toggle-row">
+        <button type="button" id="btn-forces" aria-pressed="true">↕️ Kraftpfeile</button>
+        <button type="button" id="btn-system" aria-pressed="false">⬚ Systemgrenze</button>
+      </div>
+      <div id="atwood-ctrl" class="toggle-row" hidden>
+        <button type="button" id="btn-play">▶ Start / Pause</button>
+        <button type="button" id="btn-reset">↺ Zurücksetzen</button>
+      </div>
+    </aside>
+  </div>
+
+  <section id="bilanz" class="bilanz" aria-live="polite"></section>
+
+  <details class="grenzen">
+    <summary>Goldene Regel der Mechanik &amp; Modellgrenzen</summary>
+    <p id="grenzen-text" style="margin:6px 0 0"></p>
+  </details>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var G = 9.81;
+
+  var st = {
+    mode: 'lose',
+    showForces: true,
+    showSystem: false,
+    // Gemeinsam
+    m: 20,       // Last in kg (Standard 20 kg -> ~196 N)
+    h: 0.6,      // Hubhöhe in m (0..1.2)
+    // Lose Rolle: 'tasche' | 'rolle'
+    loseVariant: 'tasche',
+    // Atwood / Feste Rolle
+    m2: 20,      // Gegengewicht in kg
+    atwoodRunning: false,
+    atwoodY: 0,  // Verschiebung in m (-0.8 .. +0.8)
+    atwoodV: 0,
+    // Flaschenzug
+    strands: 4,  // tragende Seile: 2, 3, 4, 6
+    // Schiefe Ebene
+    angle: 25,   // Grad (10..50)
+    // Hebel
+    arm1: 1.0,   // Lastarm in m (0.4..2.0)
+    arm2: 2.0,   // Kraftarm in m (0.4..2.4)
+    // Seilwinde
+    rTrommel: 0.10, // m
+    rKurbel: 0.30   // m
+  };
+
+  var svg = document.getElementById('stage');
+  var stageNote = document.getElementById('stage-note');
+  var ctrlTitle = document.getElementById('ctrl-title');
+  var subSwitch = document.getElementById('sub-switch');
+  var ctrlSliders = document.getElementById('ctrl-sliders');
+  var bilanz = document.getElementById('bilanz');
+  var grenzenText = document.getElementById('grenzen-text');
+  var btnForces = document.getElementById('btn-forces');
+  var btnSystem = document.getElementById('btn-system');
+  var atwoodCtrl = document.getElementById('atwood-ctrl');
+  var btnPlay = document.getElementById('btn-play');
+  var btnReset = document.getElementById('btn-reset');
+
+  function fmt(v, dec){ return v.toFixed(dec).replace('.', ','); }
+  function el(tag, attrs, parent){
+    var n = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function(k){ n.setAttribute(k, String(attrs[k])); });
+    }
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function arrow(parent, x1, y1, x2, y2, color, label, lxOff, lyOff){
+    el('line', { x1:x1, y1:y1, x2:x2, y2:y2, stroke:color, 'stroke-width':3.4, 'stroke-linecap':'round' }, parent);
+    var ang = Math.atan2(y2 - y1, x2 - x1);
+    var sz = 10;
+    var ax1 = x2 - sz * Math.cos(ang - 0.42), ay1 = y2 - sz * Math.sin(ang - 0.42);
+    var ax2 = x2 - sz * Math.cos(ang + 0.42), ay2 = y2 - sz * Math.sin(ang + 0.42);
+    el('polygon', { points: x2+','+y2+' '+ax1.toFixed(1)+','+ay1.toFixed(1)+' '+ax2.toFixed(1)+','+ay2.toFixed(1), fill:color }, parent);
+    if (label) {
+      var t = el('text', {
+        x: (x1 + x2) / 2 + (lxOff || 0),
+        y: (y1 + y2) / 2 + (lyOff || 0),
+        fill: color, 'font-size': 13, 'font-weight': '700'
+      }, parent);
+      t.textContent = label;
+    }
+  }
+
+  function addSlider(label, min, max, step, val, unit, dec, onChange){
+    var row = document.createElement('div');
+    row.className = 'ctrl-row';
+    var lbl = document.createElement('label');
+    var s1 = document.createElement('span'); s1.textContent = label;
+    var s2 = document.createElement('span'); s2.textContent = fmt(val, dec) + ' ' + unit;
+    lbl.appendChild(s1); lbl.appendChild(s2);
+    var inp = document.createElement('input');
+    inp.type = 'range'; inp.min = String(min); inp.max = String(max); inp.step = String(step); inp.value = String(val);
+    inp.oninput = function(){
+      var nv = parseFloat(inp.value);
+      s2.textContent = fmt(nv, dec) + ' ' + unit;
+      onChange(nv);
+      renderAll();
+    };
+    row.appendChild(lbl); row.appendChild(inp);
+    ctrlSliders.appendChild(row);
+  }
+
+  function buildControls(){
+    subSwitch.innerHTML = '';
+    ctrlSliders.innerHTML = '';
+    atwoodCtrl.hidden = (st.mode !== 'atwood');
+
+    if (st.mode === 'lose') {
+      ctrlTitle.textContent = 'Tasche → Lose Rolle';
+      [['tasche','👜 2 Personen (Tasche)'], ['rolle','🪝 Haken + Lose Rolle']].forEach(function(pair){
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = pair[1];
+        b.setAttribute('aria-pressed', st.loseVariant === pair[0] ? 'true' : 'false');
+        b.onclick = function(){ st.loseVariant = pair[0]; buildControls(); renderAll(); };
+        subSwitch.appendChild(b);
+      });
+      addSlider('Lastmasse m', 5, 50, 5, st.m, 'kg', 0, function(v){ st.m = v; });
+      addSlider('Hubhöhe h', 0, 1.0, 0.05, st.h, 'm', 2, function(v){ st.h = v; });
+    } else if (st.mode === 'atwood') {
+      ctrlTitle.textContent = 'Feste Rolle & Atwoodsche Fallmaschine';
+      addSlider('Linke Masse m₁ (Last)', 5, 50, 5, st.m, 'kg', 0, function(v){ st.m = v; });
+      addSlider('Rechte Masse m₂ (Zug)', 5, 50, 5, st.m2, 'kg', 0, function(v){ st.m2 = v; });
+    } else if (st.mode === 'flaschenzug') {
+      ctrlTitle.textContent = 'Flaschenzug';
+      [2, 3, 4, 6].forEach(function(n){
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = n + ' tragende Seile';
+        b.setAttribute('aria-pressed', st.strands === n ? 'true' : 'false');
+        b.onclick = function(){ st.strands = n; buildControls(); renderAll(); };
+        subSwitch.appendChild(b);
+      });
+      addSlider('Lastmasse m', 10, 100, 10, st.m, 'kg', 0, function(v){ st.m = v; });
+      addSlider('Hubhöhe h', 0, 1.0, 0.05, st.h, 'm', 2, function(v){ st.h = v; });
+    } else if (st.mode === 'ebene') {
+      ctrlTitle.textContent = 'Schiefe Ebene (Rampe)';
+      addSlider('Lastmasse m', 10, 80, 5, st.m, 'kg', 0, function(v){ st.m = v; });
+      addSlider('Neigungswinkel α', 10, 50, 1, st.angle, '°', 0, function(v){ st.angle = v; });
+      addSlider('Zielhöhe h', 0.2, 1.2, 0.05, st.h, 'm', 2, function(v){ st.h = v; });
+    } else if (st.mode === 'hebel') {
+      ctrlTitle.textContent = 'Zweiseitiger Hebel';
+      addSlider('Lastmasse m₁ (links)', 10, 80, 5, st.m, 'kg', 0, function(v){ st.m = v; });
+      addSlider('Lastarm l₁', 0.4, 2.0, 0.1, st.arm1, 'm', 1, function(v){ st.arm1 = v; });
+      addSlider('Kraftarm l₂', 0.4, 2.4, 0.1, st.arm2, 'm', 1, function(v){ st.arm2 = v; });
+      addSlider('Hubhöhe h der Last', 0, 0.5, 0.05, st.h, 'm', 2, function(v){ st.h = v; });
+    } else if (st.mode === 'winde') {
+      ctrlTitle.textContent = 'Seilwinde (Wellrad)';
+      addSlider('Lastmasse m', 10, 80, 5, st.m, 'kg', 0, function(v){ st.m = v; });
+      addSlider('Trommelradius r', 0.05, 0.20, 0.01, st.rTrommel, 'm', 2, function(v){ st.rTrommel = v; });
+      addSlider('Kurbelradius R', 0.15, 0.50, 0.01, st.rKurbel, 'm', 2, function(v){ st.rKurbel = v; });
+      addSlider('Hubhöhe h', 0, 1.0, 0.05, st.h, 'm', 2, function(v){ st.h = v; });
+    }
+  }
+
+  function renderBilanz(items){
+    bilanz.innerHTML = '';
+    items.forEach(function(it){
+      var box = document.createElement('div');
+      box.className = 'b-box' + (it.cls ? ' ' + it.cls : '');
+      var l = document.createElement('div'); l.className = 'b-lbl'; l.textContent = it.lbl;
+      var v = document.createElement('div'); v.className = 'b-val'; v.textContent = it.val;
+      var s = document.createElement('div'); s.className = 'b-sub'; s.textContent = it.sub;
+      box.appendChild(l); box.appendChild(v); box.appendChild(s);
+      bilanz.appendChild(box);
+    });
+  }
+
+  function renderAll(){
+    svg.innerHTML = '';
+    var fg = st.m * G;
+
+    if (st.mode === 'lose') {
+      var fz = fg / 2;
+      var sZug = 2 * st.h;
+      var yBase = 265 - st.h * 90;
+
+      if (st.loseVariant === 'tasche') {
+        // Decke / Hände
+        el('text', { x: 185, y: 42, 'text-anchor':'middle', 'font-size':14, 'font-weight':'700', fill:'#1064ac' }, svg).textContent = 'Person 1 (links)';
+        el('text', { x: 455, y: 42, 'text-anchor':'middle', 'font-size':14, 'font-weight':'700', fill:'#00766c' }, svg).textContent = 'Person 2 (rechts)';
+        // Henkel
+        el('line', { x1: 255, y1: yBase - 85, x2: 255, y2: yBase, stroke:'#70808c', 'stroke-width':5, 'stroke-linecap':'round' }, svg);
+        el('line', { x1: 385, y1: yBase - 85, x2: 385, y2: yBase, stroke:'#70808c', 'stroke-width':5, 'stroke-linecap':'round' }, svg);
+        el('circle', { cx: 255, cy: yBase - 88, r: 10, fill:'#e5f3ff', stroke:'#1064ac', 'stroke-width':2.5 }, svg);
+        el('circle', { cx: 385, cy: yBase - 88, r: 10, fill:'#dcf6ef', stroke:'#00766c', 'stroke-width':2.5 }, svg);
+        // Tasche
+        el('rect', { x: 235, y: yBase, width: 170, height: 78, rx: 14, fill:'#fff0d9', stroke:'#995900', 'stroke-width':2.8 }, svg);
+        el('text', { x: 320, y: yBase + 44, 'text-anchor':'middle', 'font-size':16, 'font-weight':'700', fill:'#243847' }, svg).textContent = 'Tasche (' + st.m + ' kg)';
+
+        if (st.showSystem) {
+          el('rect', { x: 222, y: yBase - 14, width: 196, height: 104, rx: 16, fill:'none', stroke:'#432483', 'stroke-width':2.2, 'stroke-dasharray':'7 5' }, svg);
+          el('text', { x: 426, y: yBase + 8, 'font-size':12.5, 'font-weight':'700', fill:'#432483' }, svg).textContent = 'System: Tasche';
+        }
+        if (st.showForces) {
+          var len = Math.min(82, 32 + fz * 0.16);
+          arrow(svg, 255, yBase, 255, yBase - len, '#1064ac', 'F₁ = ' + fmt(fz, 1) + ' N', -96, 4);
+          arrow(svg, 385, yBase, 385, yBase - len, '#00766c', 'F₂ = ' + fmt(fz, 1) + ' N', 12, 4);
+          arrow(svg, 320, yBase + 78, 320, yBase + 78 + Math.min(92, 36 + fg * 0.12), '#b42318', 'F_G = ' + fmt(fg, 1) + ' N', 12, 6);
+        }
+        stageNote.textContent = 'Zwei Personen tragen symmetrisch zusammen: F₁ + F₂ = F_G. Frage an die Klasse: Kann ein fester Haken Person 2 ersetzen?';
+      } else {
+        // Decke & Haken links
+        el('rect', { x: 140, y: 20, width: 360, height: 14, rx: 4, fill:'#4f6270' }, svg);
+        el('circle', { cx: 280, cy: 38, r: 6, fill:'#995900' }, svg);
+        el('text', { x: 245, y: 58, 'text-anchor':'end', 'font-size':13, 'font-weight':'700', fill:'#995900' }, svg).textContent = 'Fester Haken';
+        // Seil links (Haken -> Rolle) & rechts (Rolle -> Hand)
+        var rY = yBase - 24;
+        el('line', { x1: 280, y1: 38, x2: 280, y2: rY, stroke:'#5c3c00', 'stroke-width':3.5 }, svg);
+        el('line', { x1: 360, y1: rY, x2: 360, y2: 56, stroke:'#1064ac', 'stroke-width':3.5 }, svg);
+        // Lose Rolle
+        el('circle', { cx: 320, cy: rY, r: 40, fill:'#eef4f8', stroke:'#243847', 'stroke-width':3 }, svg);
+        el('circle', { cx: 320, cy: rY, r: 7, fill:'#243847' }, svg);
+        el('line', { x1: 320, y1: rY + 7, x2: 320, y2: yBase + 22, stroke:'#243847', 'stroke-width':3.5 }, svg);
+        // Last
+        el('rect', { x: 268, y: yBase + 22, width: 104, height: 62, rx: 10, fill:'#fff0d9', stroke:'#995900', 'stroke-width':2.6 }, svg);
+        el('text', { x: 320, y: yBase + 58, 'text-anchor':'middle', 'font-size':15, 'font-weight':'700', fill:'#243847' }, svg).textContent = st.m + ' kg';
+        // Weg-Hinweis
+        el('text', { x: 475, y: 95, 'font-size':13, 'font-weight':'700', fill:'#1064ac' }, svg).textContent = 'Seilzug s = ' + fmt(sZug, 2) + ' m';
+        el('text', { x: 475, y: 115, 'font-size':12.5, fill:'#4f6270' }, svg).textContent = '(beide Seile je ' + fmt(st.h, 2) + ' m kürzer)';
+
+        if (st.showSystem) {
+          el('rect', { x: 256, y: rY - 48, width: 128, height: 144, rx: 16, fill:'none', stroke:'#432483', 'stroke-width':2.2, 'stroke-dasharray':'7 5' }, svg);
+          el('text', { x: 392, y: rY - 26, 'font-size':12.5, 'font-weight':'700', fill:'#432483' }, svg).textContent = '2 tragende Seile';
+        }
+        if (st.showForces) {
+          var len2 = Math.min(82, 30 + fz * 0.16);
+          arrow(svg, 280, rY - 24, 280, rY - 24 - len2, '#995900', 'F_Haken = ' + fmt(fz, 1) + ' N', -126, 4);
+          arrow(svg, 360, rY - 24, 360, rY - 24 - len2, '#1064ac', 'F_Zug = ' + fmt(fz, 1) + ' N', 12, 4);
+          arrow(svg, 320, yBase + 84, 320, yBase + 84 + Math.min(72, 28 + fg * 0.1), '#b42318', 'F_G = ' + fmt(fg, 1) + ' N', 12, 4);
+        }
+        stageNote.textContent = 'Umkehrung der Tasche: Der Haken ersetzt Person 2. Weil das Seil um die Rolle läuft, verkürzen sich beim Heben um h beide Stränge → s = 2·h.';
+      }
+      renderBilanz([
+        { lbl: 'Zugkraft (eine Hand)', val: fmt(fz, 1) + ' N', sub: 'Halbe Gewichtskraft (F_G / 2)', cls: '' },
+        { lbl: 'Zugweg am Seil', val: fmt(sZug, 2) + ' m', sub: 'Doppelter Hubweg (2 · ' + fmt(st.h, 2) + ' m)', cls: 'teal' },
+        { lbl: 'Hubarbeit W = F · s', val: fmt(fg * st.h, 1) + ' J', sub: 'Gleich groß: ' + fmt(fz, 1) + ' N · ' + fmt(sZug, 2) + ' m', cls: 'amber' }
+      ]);
+      grenzenText.textContent = 'Idealisiert: Seil und Rolle sind gewichtslos und reibungsfrei, beide Seilstränge stehen senkrecht. Im echten Versuch erhöht das Eigengewicht der Rolle (plus Reibung) die benötigte Zugkraft.';
+    }
+
+    else if (st.mode === 'atwood') {
+      var fg1 = st.m * G, fg2 = st.m2 * G;
+      var fRes = fg2 - fg1; // positiv = rechts sinkt
+      var a = fRes / (st.m + st.m2);
+      var y1 = 210 - st.atwoodY * 95;
+      var y2 = 210 + st.atwoodY * 95;
+
+      // Decke & Feste Rolle
+      el('rect', { x: 180, y: 18, width: 280, height: 14, rx: 4, fill:'#4f6270' }, svg);
+      el('line', { x1: 320, y1: 32, x2: 320, y2: 88, stroke:'#243847', 'stroke-width':4 }, svg);
+      el('circle', { cx: 320, cy: 88, r: 42, fill:'#eef4f8', stroke:'#243847', 'stroke-width':3 }, svg);
+      el('circle', { cx: 320, cy: 88, r: 7, fill:'#243847' }, svg);
+      // Seile
+      el('line', { x1: 278, y1: 88, x2: 278, y2: y1, stroke:'#5c3c00', 'stroke-width':3.4 }, svg);
+      el('line', { x1: 362, y1: 88, x2: 362, y2: y2, stroke:'#5c3c00', 'stroke-width':3.4 }, svg);
+      // Massen
+      el('rect', { x: 244, y: y1, width: 68, height: 54, rx: 9, fill:'#fff0d9', stroke:'#995900', 'stroke-width':2.5 }, svg);
+      el('text', { x: 278, y: y1 + 32, 'text-anchor':'middle', 'font-size':14, 'font-weight':'700', fill:'#243847' }, svg).textContent = 'm₁=' + st.m + ' kg';
+      el('rect', { x: 328, y: y2, width: 68, height: 54, rx: 9, fill:'#e5f3ff', stroke:'#1064ac', 'stroke-width':2.5 }, svg);
+      el('text', { x: 362, y: y2 + 32, 'text-anchor':'middle', 'font-size':14, 'font-weight':'700', fill:'#243847' }, svg).textContent = 'm₂=' + st.m2 + ' kg';
+
+      if (st.showSystem) {
+        el('rect', { x: 234, y: y1 - 12, width: 88, height: 76, rx: 12, fill:'none', stroke:'#432483', 'stroke-width':2.2, 'stroke-dasharray':'7 5' }, svg);
+        el('text', { x: 112, y: y1 + 26, 'font-size':12.5, 'font-weight':'700', fill:'#432483' }, svg).textContent = 'Nur 1 tragendes Seil!';
+      }
+      if (st.showForces) {
+        var fSeil = (2 * st.m * st.m2 * G) / (st.m + st.m2);
+        arrow(svg, 278, y1 + 54, 278, y1 + 54 + Math.min(72, 24 + fg1 * 0.1), '#b42318', 'F_G1=' + fmt(fg1, 0) + ' N', -108, 4);
+        arrow(svg, 278, y1, 278, y1 - Math.min(68, 24 + fSeil * 0.1), '#00766c', 'F_Seil=' + fmt(fSeil, 0) + ' N', -112, 4);
+        arrow(svg, 362, y2 + 54, 362, y2 + 54 + Math.min(72, 24 + fg2 * 0.1), '#1064ac', 'F_G2=' + fmt(fg2, 0) + ' N', 12, 4);
+        arrow(svg, 362, y2, 362, y2 - Math.min(68, 24 + fSeil * 0.1), '#00766c', 'F_Seil=' + fmt(fSeil, 0) + ' N', 12, 4);
+      }
+      stageNote.textContent = Math.abs(fRes) < 0.05
+        ? 'Kräftegleichgewicht (m₁ = m₂): Die feste Rolle spart keine Kraft, sondern lenkt sie nur um (s_Zug = h).'
+        : 'Atwoodsche Fallmaschine (m₁ ≠ m₂): Die Gewichtsdifferenz beschleunigt beide Massen gemeinsam mit a = ' + fmt(Math.abs(a), 2) + ' m/s².';
+      renderBilanz([
+        { lbl: 'Kräftebilanz ΔF', val: fmt(Math.abs(fRes), 1) + ' N', sub: Math.abs(fRes) < 0.05 ? 'Im Gleichgewicht!' : (fRes > 0 ? 'Rechts schwerer' : 'Links schwerer'), cls: '' },
+        { lbl: 'Beschleunigung a', val: fmt(Math.abs(a), 2) + ' m/s²', sub: 'a = |m₂ − m₁|·g / (m₁ + m₂)', cls: 'teal' },
+        { lbl: 'Seilkraft F_Seil', val: fmt((2 * st.m * st.m2 * G) / (st.m + st.m2), 1) + ' N', sub: 'Trägt an genau 1 Seilstrang', cls: 'amber' }
+      ]);
+      grenzenText.textContent = 'Idealisiert: Vernachlässigt das Trägheitsmoment der festen Rolle, Seilmasse und Lagerreibung. Bei gleichen Massen herrscht Kräftegleichgewicht (Ruhe oder gleichförmige Bewegung).';
+    }
+
+    else if (st.mode === 'flaschenzug') {
+      var n = st.strands;
+      var fzF = fg / n;
+      var sF = n * st.h;
+      var topY = 66, botY = 235 - st.h * 82;
+
+      el('rect', { x: 160, y: 18, width: 320, height: 14, rx: 4, fill:'#4f6270' }, svg);
+      // Feste Flasche oben & lose Flasche unten
+      el('rect', { x: 252, y: 32, width: 136, height: 42, rx: 10, fill:'#eef4f8', stroke:'#243847', 'stroke-width':2.5 }, svg);
+      el('rect', { x: 252, y: botY, width: 136, height: 42, rx: 10, fill:'#eef4f8', stroke:'#243847', 'stroke-width':2.5 }, svg);
+      // Tragende Seile
+      for (var i = 0; i < n; i++) {
+        var sx = 266 + (108 / Math.max(1, n - 1)) * i;
+        el('line', { x1: sx, y1: topY + 8, x2: sx, y2: botY, stroke:'#5c3c00', 'stroke-width':3 }, svg);
+      }
+      // Freies Zugseil rechts
+      el('line', { x1: 388, y1: 54, x2: 455, y2: 145 + st.h * 28, stroke:'#1064ac', 'stroke-width':3.4 }, svg);
+      // Last
+      el('line', { x1: 320, y1: botY + 42, x2: 320, y2: botY + 62, stroke:'#243847', 'stroke-width':3.5 }, svg);
+      el('rect', { x: 266, y: botY + 62, width: 108, height: 56, rx: 10, fill:'#fff0d9', stroke:'#995900', 'stroke-width':2.6 }, svg);
+      el('text', { x: 320, y: botY + 95, 'text-anchor':'middle', 'font-size':15, 'font-weight':'700', fill:'#243847' }, svg).textContent = st.m + ' kg';
+
+      if (st.showSystem) {
+        el('rect', { x: 240, y: botY - 12, width: 160, height: 142, rx: 16, fill:'none', stroke:'#432483', 'stroke-width':2.3, 'stroke-dasharray':'7 5' }, svg);
+        el('text', { x: 408, y: botY + 8, 'font-size':13, 'font-weight':'700', fill:'#432483' }, svg).textContent = n + ' Seile geschnitten!';
+      }
+      if (st.showForces) {
+        arrow(svg, 455, 145 + st.h * 28, 480, 185 + st.h * 28, '#1064ac', 'F_Zug = ' + fmt(fzF, 1) + ' N', 10, 4);
+        arrow(svg, 320, botY + 118, 320, botY + 162, '#b42318', 'F_G = ' + fmt(fg, 1) + ' N', 12, 4);
+      }
+      stageNote.textContent = 'Zähle die Seilabschnitte, die an der beweglichen unteren Flasche ziehen: ' + n + ' Stränge teilen sich die Last → F_Zug = F_G / ' + n + ', dafür s_Zug = ' + n + ' · h.';
+      renderBilanz([
+        { lbl: 'Zugkraft F_Zug', val: fmt(fzF, 1) + ' N', sub: 'Geteilt durch ' + n + ' tragende Seile', cls: '' },
+        { lbl: 'Seilweg s_Zug', val: fmt(sF, 2) + ' m', sub: n + ' · ' + fmt(st.h, 2) + ' m Hubhöhe', cls: 'teal' },
+        { lbl: 'Arbeit W = F · s', val: fmt(fg * st.h, 1) + ' J', sub: 'Unabhängig von der Seilzahl', cls: 'amber' }
+      ]);
+      grenzenText.textContent = 'Im realen Flaschenzug kommt mit jeder zusätzlichen Rolle spürbare Seil- und Lagerreibung hinzu – ab ca. 6–8 Rollen frisst die Reibung einen großen Teil des Gewinns auf.';
+    }
+
+    else if (st.mode === 'ebene') {
+      var rad = st.angle * Math.PI / 180;
+      var fh = fg * Math.sin(rad);
+      var fn = fg * Math.cos(rad);
+      var lRampe = st.h / Math.sin(rad);
+      // Geometrie der Rampe
+      var x0 = 90, y0 = 330;
+      var baseLen = 430;
+      var hPx = Math.min(240, baseLen * Math.tan(rad));
+      var xTop = x0 + hPx / Math.tan(rad);
+      var yTop = y0 - hPx;
+      el('polygon', { points: x0+','+y0+' '+xTop.toFixed(1)+','+y0+' '+xTop.toFixed(1)+','+yTop.toFixed(1), fill:'#eef4f8', stroke:'#243847', 'stroke-width':2.6 }, svg);
+      el('text', { x: x0 + 52, y: y0 - 12, 'font-size':13.5, 'font-weight':'700', fill:'#243847' }, svg).textContent = 'α = ' + st.angle + '°';
+      el('text', { x: xTop + 10, y: (y0 + yTop) / 2, 'font-size':13.5, 'font-weight':'700', fill:'#00766c' }, svg).textContent = 'h = ' + fmt(st.h, 2) + ' m';
+
+      // Wagen / Klotz in Rampenmitte
+      var cx = (x0 + xTop) / 2, cy = (y0 + yTop) / 2;
+      var grp = el('g', { transform: 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') rotate(' + (-st.angle) + ')' }, svg);
+      el('rect', { x: -34, y: -42, width: 68, height: 40, rx: 7, fill:'#fff0d9', stroke:'#995900', 'stroke-width':2.4 }, grp);
+      el('text', { x: 0, y: -17, 'text-anchor':'middle', 'font-size':13.5, 'font-weight':'700', fill:'#243847' }, grp).textContent = st.m + ' kg';
+      if (st.showSystem) {
+        el('rect', { x: -42, y: -50, width: 84, height: 56, rx: 10, fill:'none', stroke:'#432483', 'stroke-width':2.2, 'stroke-dasharray':'6 4' }, grp);
+      }
+      if (st.showForces) {
+        var scale = 95 / Math.max(100, fg);
+        var pxFg = Math.max(48, fg * scale);
+        var pxFh = pxFg * Math.sin(rad);
+        var pxFn = pxFg * Math.cos(rad);
+        // F_G senkrecht nach unten
+        arrow(svg, cx, cy - 20, cx, cy - 20 + pxFg, '#b42318', 'F_G=' + fmt(fg, 0) + ' N', 10, 12);
+        // F_H parallel abwärts & F_Zug aufwärts
+        var ux = Math.cos(rad), uy = -Math.sin(rad);
+        arrow(svg, cx, cy - 20, cx + ux * pxFh, cy - 20 + uy * pxFh, '#1064ac', 'F_Zug=' + fmt(fh, 0) + ' N', 8, -14);
+        // F_N senkrecht in Rampe
+        var nx = Math.sin(rad), ny = Math.cos(rad);
+        arrow(svg, cx, cy - 20, cx + nx * pxFn, cy - 20 + ny * pxFn, '#00766c', 'F_N=' + fmt(fn, 0) + ' N', 10, 6);
+      }
+      stageNote.textContent = 'Je flacher die Rampe (kleinerer Winkel α), desto kleiner die Hangabtriebskraft F_H = F_G · sin(α) – aber desto länger der Weg l.';
+      renderBilanz([
+        { lbl: 'Hangabtriebs- / Zugkraft', val: fmt(fh, 1) + ' N', sub: 'F_H = F_G · sin(' + st.angle + '°)', cls: '' },
+        { lbl: 'Rampenlänge l', val: fmt(lRampe, 2) + ' m', sub: 'Für Zielhöhe h = ' + fmt(st.h, 2) + ' m', cls: 'teal' },
+        { lbl: 'Hubarbeit W = F · l', val: fmt(fg * st.h, 1) + ' J', sub: 'Normalkraft F_N = ' + fmt(fn, 1) + ' N', cls: 'amber' }
+      ]);
+      grenzenText.textContent = 'Idealisiert ohne Roll- oder Gleitreibung. Im echten Versuch (z. B. beim Ziehen schwerer Steine auf einer Rampe) kommt eine zusätzliche Reibungskraft entgegen der Bewegungsrichtung hinzu.';
+    }
+
+    else if (st.mode === 'hebel') {
+      var f2 = fg * (st.arm1 / st.arm2);
+      var s2 = st.h * (st.arm2 / st.arm1);
+      var pxPerM = 115;
+      var pivX = 320, pivY = 235;
+      var xL = pivX - st.arm1 * pxPerM;
+      var xR = pivX + st.arm2 * pxPerM;
+      var tilt = Math.min(14, st.h * 22);
+      var radT = tilt * Math.PI / 180;
+
+      // Drehpunkt
+      el('polygon', { points: pivX+','+pivY+' '+(pivX-22)+','+(pivY+46)+' '+(pivX+22)+','+(pivY+46), fill:'#4f6270' }, svg);
+      // Hebelbalken
+      var yL = pivY - Math.sin(radT) * (st.arm1 * pxPerM);
+      var yR = pivY + Math.sin(radT) * (st.arm2 * pxPerM);
+      el('line', { x1: xL, y1: yL, x2: xR, y2: yR, stroke:'#243847', 'stroke-width':10, 'stroke-linecap':'round' }, svg);
+      el('circle', { cx: pivX, cy: pivY, r: 7, fill:'#fff', stroke:'#243847', 'stroke-width':3 }, svg);
+      // Last links
+      el('rect', { x: xL - 28, y: yL - 52, width: 56, height: 46, rx: 8, fill:'#fff0d9', stroke:'#995900', 'stroke-width':2.4 }, svg);
+      el('text', { x: xL, y: yL - 24, 'text-anchor':'middle', 'font-size':13.5, 'font-weight':'700', fill:'#243847' }, svg).textContent = st.m + ' kg';
+      // Maßlinien
+      el('text', { x: (xL + pivX) / 2, y: pivY + 66, 'text-anchor':'middle', 'font-size':13, 'font-weight':'700', fill:'#995900' }, svg).textContent = 'l₁ = ' + fmt(st.arm1, 1) + ' m';
+      el('text', { x: (pivX + xR) / 2, y: pivY + 66, 'text-anchor':'middle', 'font-size':13, 'font-weight':'700', fill:'#1064ac' }, svg).textContent = 'l₂ = ' + fmt(st.arm2, 1) + ' m';
+
+      if (st.showSystem) {
+        el('rect', { x: xL - 36, y: Math.min(yL, yR) - 62, width: (xR - xL) + 72, height: Math.abs(yR - yL) + 110, rx: 14, fill:'none', stroke:'#432483', 'stroke-width':2.2, 'stroke-dasharray':'7 5' }, svg);
+      }
+      if (st.showForces) {
+        arrow(svg, xL, yL, xL, yL + Math.min(82, 30 + fg * 0.08), '#b42318', 'F₁=' + fmt(fg, 0) + ' N', -86, 8);
+        arrow(svg, xR, yR, xR, yR + Math.min(82, 26 + f2 * 0.08), '#1064ac', 'F₂=' + fmt(f2, 0) + ' N', 10, 8);
+      }
+      stageNote.textContent = 'Hebelgesetz im Gleichgewicht: F₁ · l₁ = F₂ · l₂. Doppelter Kraftarm halbiert die benötigte Kraft – verdoppelt aber den Druckweg.';
+      renderBilanz([
+        { lbl: 'Benötigte Kraft F₂', val: fmt(f2, 1) + ' N', sub: 'F₂ = F₁ · (l₁ / l₂)', cls: '' },
+        { lbl: 'Druckweg s₂', val: fmt(s2, 2) + ' m', sub: 'Für Hubhöhe h = ' + fmt(st.h, 2) + ' m', cls: 'teal' },
+        { lbl: 'Drehmoment M', val: fmt(fg * st.arm1, 1) + ' N·m', sub: 'Links = Rechts = ' + fmt(f2 * st.arm2, 1) + ' N·m', cls: 'amber' }
+      ]);
+      grenzenText.textContent = 'Idealisiert für einen leichten, starren Balken ohne Lagerreibung. Bei realen Brechstangen oder Balken wirkt zusätzlich das Eigengewicht des Hebels mit.';
+    }
+
+    else if (st.mode === 'winde') {
+      var fK = fg * (st.rTrommel / st.rKurbel);
+      var sK = st.h * (st.rKurbel / st.rTrommel);
+      var umdreh = st.h / (2 * Math.PI * st.rTrommel);
+      var cxW = 310, cyW = 148;
+      var rPx = Math.max(22, st.rTrommel * 240);
+      var RPx = Math.max(58, st.rKurbel * 240);
+      var kAng = umdreh * 2 * Math.PI;
+      var kx = cxW + Math.cos(kAng) * RPx;
+      var ky = cyW + Math.sin(kAng) * RPx;
+      var loadY = 305 - st.h * 82;
+
+      // Kurbelkreis & Kurbelarm
+      el('circle', { cx: cxW, cy: cyW, r: RPx, fill:'none', stroke:'#cbd5e1', 'stroke-width':2, 'stroke-dasharray':'6 5' }, svg);
+      el('line', { x1: cxW, y1: cyW, x2: kx, y2: ky, stroke:'#1064ac', 'stroke-width':6, 'stroke-linecap':'round' }, svg);
+      el('circle', { cx: kx, cy: ky, r: 9, fill:'#1064ac', stroke:'#fff', 'stroke-width':2 }, svg);
+      // Trommel
+      el('circle', { cx: cxW, cy: cyW, r: rPx, fill:'#fff0d9', stroke:'#995900', 'stroke-width':3 }, svg);
+      el('circle', { cx: cxW, cy: cyW, r: 6, fill:'#243847' }, svg);
+      // Seil & Last
+      el('line', { x1: cxW - rPx, y1: cyW, x2: cxW - rPx, y2: loadY, stroke:'#5c3c00', 'stroke-width':3.4 }, svg);
+      el('rect', { x: cxW - rPx - 36, y: loadY, width: 72, height: 52, rx: 9, fill:'#fff0d9', stroke:'#995900', 'stroke-width':2.5 }, svg);
+      el('text', { x: cxW - rPx, y: loadY + 31, 'text-anchor':'middle', 'font-size':14, 'font-weight':'700', fill:'#243847' }, svg).textContent = st.m + ' kg';
+
+      el('text', { x: 470, y: 78, 'font-size':13, 'font-weight':'700', fill:'#1064ac' }, svg).textContent = 'Kurbelradius R = ' + fmt(st.rKurbel, 2) + ' m';
+      el('text', { x: 470, y: 98, 'font-size':13, 'font-weight':'700', fill:'#995900' }, svg).textContent = 'Trommelradius r = ' + fmt(st.rTrommel, 2) + ' m';
+      el('text', { x: 470, y: 118, 'font-size':12.5, fill:'#4f6270' }, svg).textContent = 'Umdrehungen: ' + fmt(umdreh, 1);
+
+      if (st.showSystem) {
+        el('circle', { cx: cxW, cy: cyW, r: RPx + 12, fill:'none', stroke:'#432483', 'stroke-width':2.2, 'stroke-dasharray':'7 5' }, svg);
+      }
+      if (st.showForces) {
+        arrow(svg, cxW - rPx, loadY + 52, cxW - rPx, loadY + 94, '#b42318', 'F_G=' + fmt(fg, 0) + ' N', 10, 4);
+        var tx = -Math.sin(kAng) * 52, ty = Math.cos(kAng) * 52;
+        arrow(svg, kx, ky, kx + tx, ky + ty, '#1064ac', 'F_K=' + fmt(fK, 0) + ' N', 10, 0);
+      }
+      stageNote.textContent = 'Die Seilwinde wirkt wie ein endloser Hebel: Kurbelradius R ist der Kraftarm, Trommelradius r ist der Lastarm → F_Kurbel = F_G · (r / R).';
+      renderBilanz([
+        { lbl: 'Kurbelkraft F_Kurbel', val: fmt(fK, 1) + ' N', sub: 'Übersetzung R / r = ' + fmt(st.rKurbel / st.rTrommel, 2), cls: '' },
+        { lbl: 'Kurbelweg s_Kurbel', val: fmt(sK, 2) + ' m', sub: fmt(umdreh, 1) + ' Umdrehungen für h = ' + fmt(st.h, 2) + ' m', cls: 'teal' },
+        { lbl: 'Hubarbeit W = F · s', val: fmt(fg * st.h, 1) + ' J', sub: 'F_K · s_K = F_G · h', cls: 'amber' }
+      ]);
+      grenzenText.textContent = 'Idealisiert ohne Lagerreibung und ohne wachsenden Trommeldurchmesser durch mehrere aufgerollte Seillagen.';
+    }
+  }
+
+  // Events
+  document.querySelectorAll('.mode-btn').forEach(function(b){
+    b.onclick = function(){
+      st.mode = b.dataset.mode;
+      st.atwoodRunning = false;
+      document.querySelectorAll('.mode-btn').forEach(function(x){
+        x.setAttribute('aria-current', x.dataset.mode === st.mode ? 'true' : 'false');
+      });
+      buildControls();
+      renderAll();
+    };
+  });
+  btnForces.onclick = function(){
+    st.showForces = !st.showForces;
+    btnForces.setAttribute('aria-pressed', st.showForces ? 'true' : 'false');
+    renderAll();
+  };
+  btnSystem.onclick = function(){
+    st.showSystem = !st.showSystem;
+    btnSystem.setAttribute('aria-pressed', st.showSystem ? 'true' : 'false');
+    renderAll();
+  };
+  btnPlay.onclick = function(){
+    st.atwoodRunning = !st.atwoodRunning;
+    btnPlay.setAttribute('aria-pressed', st.atwoodRunning ? 'true' : 'false');
+  };
+  btnReset.onclick = function(){
+    st.atwoodRunning = false; st.atwoodY = 0; st.atwoodV = 0;
+    btnPlay.setAttribute('aria-pressed', 'false');
+    renderAll();
+  };
+
+  var lastTs = 0;
+  function tick(ts){
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(0.04, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (st.mode === 'atwood' && st.atwoodRunning) {
+      var a = ((st.m2 - st.m) * G) / (st.m + st.m2);
+      st.atwoodV += a * dt * 0.45;
+      st.atwoodY += st.atwoodV * dt;
+      if (st.atwoodY > 0.72) { st.atwoodY = 0.72; st.atwoodV = 0; st.atwoodRunning = false; btnPlay.setAttribute('aria-pressed', 'false'); }
+      if (st.atwoodY < -0.72) { st.atwoodY = -0.72; st.atwoodV = 0; st.atwoodRunning = false; btnPlay.setAttribute('aria-pressed', 'false'); }
+      renderAll();
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  buildControls();
+  renderAll();
+  window.requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
